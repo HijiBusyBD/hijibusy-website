@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!--
+    HijiBusy Favicon — v2
+    Brand colours: Blue #0B2D7B, Orange #FF7A00
+  -->
+  <defs>
+    <linearGradient id="arc-fav" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7A00" />
+      <stop offset="100%" stop-color="#FFC107" />
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="64" height="64" rx="14" fill="#0B2D7B" />
+  <!-- H icon mark in white -->
+  <rect x="14" y="18" width="8" height="28" rx="4" fill="#FFFFFF" />
+  <rect x="42" y="18" width="8" height="28" rx="4" fill="#FFFFFF" />
+  <rect x="14" y="28" width="36" height="8" rx="4" fill="#FFFFFF" />
+  <!-- Orange arc above H -->
+  <path d="M 14 22 Q 32 8 50 22" stroke="url(#arc-fav)" stroke-width="4.5" fill="none" stroke-linecap="round" />
+  <!-- Orange dot at arc apex -->
+  <circle cx="32" cy="10" r="3.5" fill="#FF7A00" />
+</svg>

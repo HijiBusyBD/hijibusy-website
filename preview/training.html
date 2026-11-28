@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practical Technology Academy | HijiBusy (হিজিবিজি)</title>
+  <meta name="description" content="Hands-on, lab-based IT training in Bangladesh: Artificial Intelligence & GenAI, AWS Cloud Computing, Linux & DevOps, and Computer Fundamentals.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23101B35'/><circle cx='18' cy='18' r='6' fill='%232563EB'/><circle cx='18' cy='46' r='6' fill='%2306B6D4'/><circle cx='46' cy='18' r='6' fill='%233B82F6'/><circle cx='46' cy='46' r='6' fill='%232563EB'/><rect x='25' y='25' width='14' height='14' rx='3' fill='%232563EB' transform='rotate(45 32 32)'/><circle cx='32' cy='32' r='3' fill='%23FFFFFF'/></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { navy:{900:"#0B1224",800:"#101B35",700:"#1A2B52",600:"#273F73"},electric:{50:"#EFF6FF",100:"#DBEAFE",200:"#BFDBFE",500:"#3B82F6",600:"#2563EB",700:"#1D4ED8"},cyan:{accent:"#06B6D4",light:"#E0F7FA",dark:"#0891B2"},surface:{light:"#F5F7FB",white:"#FFFFFF"},brandText:{dark:"#172033"}}, fontFamily:{sans:["'Plus Jakarta Sans'","system-ui","sans-serif"],bengali:["'Hind Siliguri'","'Noto Sans Bengali'","sans-serif"]}}}
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background-color: #F5F7FB; color: #172033; }
+    .font-bengali { font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; }
+    body.lang-bn [data-en] { display: none; }
+    body.lang-bn [data-bn] { display: inline; }
+    body:not(.lang-bn) [data-bn] { display: none; }
+    body:not(.lang-bn) [data-en] { display: inline; }
+    .lang-toggle { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+    .lang-toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .lang-track { width: 44px; height: 24px; background: #CBD5E1; border-radius: 12px; transition: background 0.2s; position: relative; }
+    .lang-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: white; border-radius: 50%; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+    .lang-toggle input:checked + .lang-track { background: #2563EB; }
+    .lang-toggle input:checked + .lang-track::after { transform: translateX(20px); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- TOP BAR -->
+  <div class="bg-navy-800 text-white text-xs py-1.5 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
+      <span class="font-bold text-cyan-accent">HijiBusy | <span class="font-bengali">হিজিবিজি</span> • Practical Tech Academy &amp; IT Labs</span>
+      <div class="flex items-center gap-4">
+        <a href="tel:+8801608567339" class="text-slate-300 hover:text-white flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-cyan-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+880 1608-567339</a>
+        <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20enroll%20in%20a%20training%20course." target="_blank" class="text-emerald-400 hover:text-emerald-300 font-medium">WhatsApp Enrollment</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="inline-flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-navy-800 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 48 48" fill="none" class="w-7 h-7"><circle cx="12" cy="12" r="4.5" fill="#2563EB"/><circle cx="12" cy="36" r="4.5" fill="#06B6D4"/><circle cx="36" cy="12" r="4.5" fill="#3B82F6"/><circle cx="36" cy="36" r="4.5" fill="#2563EB"/><path d="M12 12 L24 24 M12 36 L24 24 M36 12 L24 24 M36 36 L24 24" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/><rect x="18" y="18" width="12" height="12" rx="3" fill="#2563EB" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="2.5" fill="#FFFFFF"/></svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-baseline gap-2"><span class="text-xl font-extrabold tracking-tight text-navy-800">Hiji<span class="text-electric-600">Busy</span></span><span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-dark border border-cyan-200/50 font-bengali">হিজিবিজি</span></div>
+            <span class="text-[10px] font-semibold tracking-wider uppercase text-slate-500">Business &amp; Technology Center</span>
+          </div>
+        </a>
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <a href="index.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">Home</a>
+          <a href="about.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">About</a>
+          <a href="products.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">Products</a>
+          <a href="services.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">Services</a>
+          <a href="training.html" class="px-3 py-2 text-sm font-semibold text-electric-600 bg-electric-50 rounded-lg">Training</a>
+          <a href="digital-services.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">Digital Services</a>
+          <a href="contact.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">Contact</a>
+        </nav>
+        <div class="hidden sm:flex items-center gap-3">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50">
+            <span class="text-xs font-bold text-slate-700">EN</span>
+            <label class="lang-toggle"><input type="checkbox" id="lang-toggle-input"><span class="lang-track"></span></label>
+            <span class="text-xs font-bold text-slate-500 font-bengali">বাং</span>
+          </div>
+          <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%20Team%2C%20I%20want%20to%20enroll%20in%20a%20training%20course." target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+            Enroll on WhatsApp
+          </a>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 text-slate-700 lg:hidden rounded-lg hover:bg-slate-100"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2">
+      <a href="index.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Home</a>
+      <a href="about.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">About</a>
+      <a href="products.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Products</a>
+      <a href="services.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Services</a>
+      <a href="training.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold text-electric-600 bg-electric-50">Training</a>
+      <a href="digital-services.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Digital Services</a>
+      <a href="contact.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Contact</a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="flex-1 py-12 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-electric-50 border border-electric-200/60 text-xs font-semibold text-electric-700">
+          <span data-en>Practical Tech Education</span>
+          <span data-bn class="font-bengali">ব্যবহারিক প্রযুক্তি শিক্ষা</span>
+          <span>•</span>
+          <span class="font-bengali text-cyan-dark">ছোট ব্যাচ ও সরাসরি ল্যাব</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-navy-800 tracking-tight leading-tight">
+          <span data-en>Hands-On Technology Training Programs</span>
+          <span data-bn class="font-bengali">হাতে-কলমে প্রযুক্তি প্রশিক্ষণ কার্যক্রম</span>
+        </h1>
+        <p class="text-lg text-slate-600 leading-relaxed">
+          No dry slides or outdated theory. Learn by doing on real servers, cloud environments, hardware benches, and AI agents. Small batches (10–12 students maximum) ensure personal mentorship.
+        </p>
+      </div>
+
+      <!-- Lab Highlights -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 text-electric-600 flex items-center justify-center font-bold text-xl flex-shrink-0">🖥️</div>
+          <div>
+            <h3 class="font-bold text-navy-800 text-sm">Dedicated Hardware Labs</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Every student gets a dedicated workstation, high-speed dual monitors, and hands-on assembly components.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-dark flex items-center justify-center font-bold text-xl flex-shrink-0">☁️</div>
+          <div>
+            <h3 class="font-bold text-navy-800 text-sm">Live Cloud &amp; AI Sandboxes</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Practice directly on AWS consoles and local LLM toolchains with real API keys and sandbox environments.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xl flex-shrink-0">📜</div>
+          <div>
+            <h3 class="font-bold text-navy-800 text-sm">Certificate &amp; Project Portfolio</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Graduate with a verified completion certificate and an actual portfolio project to showcase to employers.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Courses -->
+      <div class="space-y-10">
+        <div class="text-center">
+          <h2 class="text-3xl font-extrabold text-navy-800">
+            <span data-en>Featured Course Tracks</span>
+            <span data-bn class="font-bengali">কোর্সসমূহ ও বিস্তারিত সিলেবাস</span>
+          </h2>
+          <p class="text-sm text-slate-600 mt-2">Click Enroll on WhatsApp to reserve your seat in the upcoming batch.</p>
+        </div>
+
+        <!-- Course 1: AI & GenAI -->
+        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-card hover:shadow-cardHover transition-all">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="text-xs font-bold text-electric-700 bg-electric-50 px-3 py-1 rounded-full border border-electric-200">Track 01 • Modern AI</span>
+                <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full font-medium">6 Weeks • 12 Live Sessions</span>
+                <span class="text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full font-semibold border border-emerald-200">New Batch Enrolling</span>
+              </div>
+              <h3 class="text-2xl font-bold text-navy-800">Artificial Intelligence &amp; Generative AI Systems</h3>
+              <p class="text-sm font-semibold text-cyan-dark font-bengali">আর্টিফিশিয়াল ইন্টেলিজেন্স ও জেনারেটিভ এআই সিস্টেম</p>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Harness the power of Large Language Models (LLMs), prompt engineering, generative design, and autonomous AI agents. Build custom automated business workflows, automated research assistants, and multimodal pipelines.
+              </p>
+              <div class="space-y-2 pt-2">
+                <p class="text-xs font-bold text-navy-800 uppercase tracking-wider">Detailed Curriculum Modules:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 1:</strong> Foundations of LLMs &amp; Transformer Architectures</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 2:</strong> Advanced Prompt Engineering &amp; Few-Shot Learning</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 3:</strong> Context Windows &amp; RAG (Retrieval Augmented Generation)</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 4:</strong> Automating Document Analysis &amp; Data Extraction</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 5:</strong> Autonomous Agents &amp; Tool Calling</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 6:</strong> Capstone: Building a Production AI Knowledge Agent</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 bg-surface-light rounded-2xl p-6 border border-slate-200 space-y-4">
+              <h4 class="font-bold text-navy-800 text-sm border-b border-slate-200 pb-2">Batch Details &amp; Admission</h4>
+              <div class="text-xs space-y-2 text-slate-600">
+                <div class="flex justify-between"><span>Schedule:</span><span class="font-semibold text-navy-800">Fri &amp; Sat Evenings</span></div>
+                <div class="flex justify-between"><span>Prerequisite:</span><span class="font-semibold text-navy-800">Basic computer literacy</span></div>
+                <div class="flex justify-between"><span>Batch Size:</span><span class="font-semibold text-navy-800">Max 10 Students</span></div>
+                <div class="flex justify-between"><span>Lab Access:</span><span class="font-semibold text-emerald-700">Full Practice Lab Access</span></div>
+              </div>
+              <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%20Team%2C%20I%20am%20interested%20in%20enrolling%20in%20the%20AI%20and%20Generative%20AI%20Course." target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+                <span>Enroll in AI Track via WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 2: Cloud & AWS -->
+        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-card hover:shadow-cardHover transition-all">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="text-xs font-bold text-cyan-800 bg-cyan-50 px-3 py-1 rounded-full border border-cyan-200">Track 02 • Cloud &amp; Infrastructure</span>
+                <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full font-medium">8 Weeks • 16 Live Sessions</span>
+                <span class="text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full font-semibold border border-emerald-200">Certification Prep Included</span>
+              </div>
+              <h3 class="text-2xl font-bold text-navy-800">Cloud Computing &amp; AWS Cloud Engineering</h3>
+              <p class="text-sm font-semibold text-cyan-dark font-bengali">ক্লাউড কম্পিউটিং ও এডব্লিউএস ক্লাউড ইঞ্জিনিয়ারিং</p>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Master enterprise cloud infrastructure using Amazon Web Services. Hands-on configuration of EC2 virtual servers, S3 storage buckets, VPC secure networks, IAM permissions, and automated scaling architectures.
+              </p>
+              <div class="space-y-2 pt-2">
+                <p class="text-xs font-bold text-navy-800 uppercase tracking-wider">Detailed Curriculum Modules:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 1:</strong> Cloud Concepts, Virtualization &amp; Data Centers</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 2:</strong> Identity &amp; Access Management (IAM) &amp; Security</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 3:</strong> Elastic Compute Cloud (EC2) &amp; Auto Scaling</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 4:</strong> Cloud Storage: S3, EBS, EFS &amp; Backup Policies</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 5:</strong> Virtual Private Cloud (VPC), Subnets &amp; Gateways</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 6:</strong> CloudWatch, Cost Optimization &amp; AWS Exam Prep</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 bg-surface-light rounded-2xl p-6 border border-slate-200 space-y-4">
+              <h4 class="font-bold text-navy-800 text-sm border-b border-slate-200 pb-2">Batch Details &amp; Admission</h4>
+              <div class="text-xs space-y-2 text-slate-600">
+                <div class="flex justify-between"><span>Schedule:</span><span class="font-semibold text-navy-800">Two Evenings / Week</span></div>
+                <div class="flex justify-between"><span>Prerequisite:</span><span class="font-semibold text-navy-800">Basic networking knowledge</span></div>
+                <div class="flex justify-between"><span>Batch Size:</span><span class="font-semibold text-navy-800">Max 10 Students</span></div>
+                <div class="flex justify-between"><span>Lab Environment:</span><span class="font-semibold text-cyan-dark">Real AWS Free Tier Sandbox</span></div>
+              </div>
+              <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%20Team%2C%20I%20am%20interested%20in%20enrolling%20in%20the%20Cloud%20Computing%20and%20AWS%20Course." target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+                <span>Enroll in Cloud Track via WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 3: Linux & DevOps -->
+        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-card hover:shadow-cardHover transition-all">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="text-xs font-bold text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">Track 03 • Systems &amp; Automation</span>
+                <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full font-medium">8 Weeks • 16 Live Sessions</span>
+                <span class="text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full font-semibold border border-emerald-200">Bootcamp Format</span>
+              </div>
+              <h3 class="text-2xl font-bold text-navy-800">Linux System Administration &amp; DevOps Toolchain</h3>
+              <p class="text-sm font-semibold text-cyan-dark font-bengali">লিনাক্স সিস্টেম অ্যাডমিনিস্ট্রেশন ও ডেভঅপস</p>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Take full control of the terminal. From Bash shell scripting and user permissions to Docker containers, Git workflows, and CI/CD pipelines. Essential for any aspiring backend developer, DevOps engineer, or system admin.
+              </p>
+              <div class="space-y-2 pt-2">
+                <p class="text-xs font-bold text-navy-800 uppercase tracking-wider">Detailed Curriculum Modules:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 1:</strong> Linux Filesystem, SSH, Package Management</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 2:</strong> Bash Shell Scripting &amp; Task Automation</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 3:</strong> Networking, Firewalls (UFW), Reverse Proxies</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 4:</strong> Docker Containerization &amp; Multi-Container Compose</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 5:</strong> Git Collaborative Workflows &amp; Branching</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 6:</strong> CI/CD Pipelines &amp; Automated Production Deployment</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 bg-surface-light rounded-2xl p-6 border border-slate-200 space-y-4">
+              <h4 class="font-bold text-navy-800 text-sm border-b border-slate-200 pb-2">Batch Details &amp; Admission</h4>
+              <div class="text-xs space-y-2 text-slate-600">
+                <div class="flex justify-between"><span>Schedule:</span><span class="font-semibold text-navy-800">Sat &amp; Mon Evenings</span></div>
+                <div class="flex justify-between"><span>Prerequisite:</span><span class="font-semibold text-navy-800">Basic computer comfort</span></div>
+                <div class="flex justify-between"><span>Batch Size:</span><span class="font-semibold text-navy-800">Max 10 Students</span></div>
+                <div class="flex justify-between"><span>Environment:</span><span class="font-semibold text-indigo-700">Ubuntu/Debian Cloud VM</span></div>
+              </div>
+              <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%20Team%2C%20I%20am%20interested%20in%20enrolling%20in%20the%20Linux%20and%20DevOps%20Course." target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+                <span>Enroll in Linux Track via WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course 4: Fundamentals -->
+        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-card hover:shadow-cardHover transition-all">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Track 04 • Core Foundations</span>
+                <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full font-medium">4 Weeks • 8 Live Sessions</span>
+                <span class="text-xs text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full font-semibold border border-blue-200">Zero Prerequisites</span>
+              </div>
+              <h3 class="text-2xl font-bold text-navy-800">Practical Computer Fundamentals &amp; IT Literacy</h3>
+              <p class="text-sm font-semibold text-cyan-dark font-bengali">কম্পিউটার ফান্ডামেন্টালস ও আইটি লিটারেসি</p>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                The perfect foundation for students, job applicants, and professionals. Master Windows 11, Microsoft Office (Word, Excel, PowerPoint), fast typing (Bangla Bijoy &amp; English), cloud storage, email communication, and safe internet browsing.
+              </p>
+              <div class="space-y-2 pt-2">
+                <p class="text-xs font-bold text-navy-800 uppercase tracking-wider">Detailed Curriculum Modules:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 1:</strong> Computer Hardware, Ports, CPU, RAM &amp; Storage</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 2:</strong> Windows 11 Navigation, File Organization &amp; Shortcuts</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 3:</strong> Microsoft Word &amp; CV/Document Design Formatting</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 4:</strong> Microsoft Excel: Formulas, Charts, Calculations</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 5:</strong> PowerPoint Presentations &amp; Visual Communication</div>
+                  <div class="p-2.5 rounded-lg bg-surface-light border border-slate-200"><strong>Mod 6:</strong> Cloud Backup (Drive), Email Etiquette &amp; Security</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 bg-surface-light rounded-2xl p-6 border border-slate-200 space-y-4">
+              <h4 class="font-bold text-navy-800 text-sm border-b border-slate-200 pb-2">Batch Details &amp; Admission</h4>
+              <div class="text-xs space-y-2 text-slate-600">
+                <div class="flex justify-between"><span>Schedule:</span><span class="font-semibold text-navy-800">Morning &amp; Evening Batches</span></div>
+                <div class="flex justify-between"><span>Prerequisite:</span><span class="font-semibold text-navy-800">None (Beginner-friendly)</span></div>
+                <div class="flex justify-between"><span>Batch Size:</span><span class="font-semibold text-navy-800">Max 12 Students</span></div>
+                <div class="flex justify-between"><span>Equipment:</span><span class="font-semibold text-emerald-700">1:1 Individual PC</span></div>
+              </div>
+              <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%20Team%2C%20I%20am%20interested%20in%20enrolling%20in%20the%20Computer%20Fundamentals%20Course." target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+                <span>Enroll in Fundamentals via WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-800">Frequently Asked Questions</h2>
+          <p class="text-sm text-slate-600 mt-1">Everything you need to know about joining a course at HijiBusy.</p>
+        </div>
+        <div class="max-w-3xl mx-auto space-y-3">
+          <div class="p-4 rounded-xl bg-surface-light border border-slate-200">
+            <h3 class="font-bold text-navy-800 text-sm mb-1">Do I need to bring my own laptop?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">No, HijiBusy provides full lab workstations with all necessary software and tools installed. However, bringing your own laptop is welcome if you prefer practicing on your personal machine.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-light border border-slate-200">
+            <h3 class="font-bold text-navy-800 text-sm mb-1">Do you provide course completion certificates?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Yes! All students who complete the required sessions and capstone project receive an official HijiBusy Certificate of Completion that you can add to your CV and LinkedIn.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-surface-light border border-slate-200">
+            <h3 class="font-bold text-navy-800 text-sm mb-1">How can I pay the course fee?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">We support bKash, Nagad, Rocket, bank transfer, and cash at our center. Flexible two-installment payment options are available for 8-week courses.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-800 text-slate-300 border-t border-slate-800 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-slate-700/80">
+        <div class="col-span-2"><div class="flex items-center gap-2 mb-3"><span class="text-xl font-extrabold text-white">Hiji<span class="text-electric-600">Busy</span></span><span class="text-xs font-semibold px-2 py-0.5 rounded bg-cyan-900/60 text-cyan-300 border border-cyan-700 font-bengali">হিজিবিজি</span></div><p class="text-sm text-slate-400 max-w-sm">Integrated Business &amp; Technology Center. Admissions Hotline: <a href="tel:+8801608567339" class="text-white">+880 1608-567339</a></p></div>
+        <div><h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Pages</h4><ul class="space-y-2 text-sm text-slate-400"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="about.html" class="hover:text-white">About</a></li><li><a href="products.html" class="hover:text-white">Products</a></li><li><a href="services.html" class="hover:text-white">Services</a></li><li><a href="training.html" class="hover:text-white">Training</a></li><li><a href="digital-services.html" class="hover:text-white">Digital Services</a></li><li><a href="contact.html" class="hover:text-white">Contact</a></li></ul></div>
+        <div><h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Contact</h4><ul class="space-y-2 text-sm text-slate-400"><li><a href="tel:+8801608567339" class="hover:text-white">+880 1608-567339</a></li><li><a href="https://wa.me/8801608567339" target="_blank" class="text-emerald-400">WhatsApp Chat</a></li><li>hijibusy.com.bd</li></ul></div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4"><p>&copy; 2026 HijiBusy (হিজিবিজি) — hijibusy.com.bd. All rights reserved.</p><p>Technology, Learning &amp; Digital Solutions • Bangladesh</p></div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%20Team%2C%20I%20want%20to%20enroll%20in%20a%20course." target="_blank" class="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-xl hover:scale-105 transition-all">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+    <span class="text-xs font-bold hidden sm:inline-block">Enroll via WhatsApp</span>
+  </a>
+
+  <script>
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => { document.getElementById('mobile-menu').classList.toggle('hidden'); });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
+    const toggle = document.getElementById('lang-toggle-input');
+    function setLang(bn) { bn ? document.body.classList.add('lang-bn') : document.body.classList.remove('lang-bn'); toggle.checked = bn; localStorage.setItem('hijibusy-lang', bn ? 'bn' : 'en'); }
+    toggle.addEventListener('change', () => setLang(toggle.checked));
+    if (localStorage.getItem('hijibusy-lang') === 'bn') setLang(true);
+  </script>
+</body>
+</html>

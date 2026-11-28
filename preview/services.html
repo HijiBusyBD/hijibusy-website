@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware Repair &amp; IT Services | HijiBusy (হিজিবিজি)</title>
+  <meta name="description" content="HijiBusy offers professional laptop repair, desktop servicing, mobile device repair, networking setup, software installation, and printer servicing with free diagnosis.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23101B35'/><circle cx='18' cy='18' r='6' fill='%232563EB'/><circle cx='18' cy='46' r='6' fill='%2306B6D4'/><circle cx='46' cy='18' r='6' fill='%233B82F6'/><circle cx='46' cy='46' r='6' fill='%232563EB'/><rect x='25' y='25' width='14' height='14' rx='3' fill='%232563EB' transform='rotate(45 32 32)'/><circle cx='32' cy='32' r='3' fill='%23FFFFFF'/></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { navy:{900:"#0B1224",800:"#101B35",700:"#1A2B52",600:"#273F73"},electric:{50:"#EFF6FF",100:"#DBEAFE",200:"#BFDBFE",500:"#3B82F6",600:"#2563EB",700:"#1D4ED8"},cyan:{accent:"#06B6D4",light:"#E0F7FA",dark:"#0891B2"},surface:{light:"#F5F7FB",white:"#FFFFFF"},brandText:{dark:"#172033"}}, fontFamily:{sans:["'Plus Jakarta Sans'","system-ui","sans-serif"],bengali:["'Hind Siliguri'","'Noto Sans Bengali'","sans-serif"]}}}
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background-color: #F5F7FB; color: #172033; }
+    .font-bengali { font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; }
+    body.lang-bn [data-en] { display: none; }
+    body.lang-bn [data-bn] { display: inline; }
+    body:not(.lang-bn) [data-bn] { display: none; }
+    body:not(.lang-bn) [data-en] { display: inline; }
+    .lang-toggle { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+    .lang-toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .lang-track { width: 44px; height: 24px; background: #CBD5E1; border-radius: 12px; transition: background 0.2s; position: relative; }
+    .lang-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: white; border-radius: 50%; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+    .lang-toggle input:checked + .lang-track { background: #2563EB; }
+    .lang-toggle input:checked + .lang-track::after { transform: translateX(20px); }
+    .device-btn { transition: all 0.15s; }
+    .device-btn.active { background: #2563EB; color: white; border-color: #2563EB; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- TOP BAR -->
+  <div class="bg-navy-800 text-white text-xs py-1.5 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
+      <span class="font-bold text-cyan-accent">HijiBusy | <span class="font-bengali">হিজিবিজি</span> • Technology, Learning &amp; Digital Solutions</span>
+      <div class="flex items-center gap-4">
+        <a href="tel:+8801608567339" class="text-slate-300 hover:text-white flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-cyan-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+880 1608-567339</a>
+        <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20need%20a%20repair%20service." target="_blank" class="text-emerald-400 hover:text-emerald-300 font-medium">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="inline-flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-navy-800 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 48 48" fill="none" class="w-7 h-7"><circle cx="12" cy="12" r="4.5" fill="#2563EB"/><circle cx="12" cy="36" r="4.5" fill="#06B6D4"/><circle cx="36" cy="12" r="4.5" fill="#3B82F6"/><circle cx="36" cy="36" r="4.5" fill="#2563EB"/><path d="M12 12 L24 24 M12 36 L24 24 M36 12 L24 24 M36 36 L24 24" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/><rect x="18" y="18" width="12" height="12" rx="3" fill="#2563EB" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="2.5" fill="#FFFFFF"/></svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-baseline gap-2"><span class="text-xl font-extrabold tracking-tight text-navy-800">Hiji<span class="text-electric-600">Busy</span></span><span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-dark border border-cyan-200/50 font-bengali">হিজিবিজি</span></div>
+            <span class="text-[10px] font-semibold tracking-wider uppercase text-slate-500">Business &amp; Technology Center</span>
+          </div>
+        </a>
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <a href="index.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">Home</a>
+          <a href="about.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">About</a>
+          <a href="products.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">Products</a>
+          <a href="services.html" class="px-3 py-2 text-sm font-semibold text-electric-600 bg-electric-50 rounded-lg">Services</a>
+          <a href="training.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">Training</a>
+          <a href="digital-services.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">Digital Services</a>
+          <a href="contact.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg">Contact</a>
+        </nav>
+        <div class="hidden sm:flex items-center gap-3">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50">
+            <span class="text-xs font-bold text-slate-700">EN</span>
+            <label class="lang-toggle"><input type="checkbox" id="lang-toggle-input"><span class="lang-track"></span></label>
+            <span class="text-xs font-bold text-slate-500 font-bengali">বাং</span>
+          </div>
+          <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%20Team%2C%20I%20need%20a%20repair%20service." target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+            Book Service
+          </a>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 text-slate-700 lg:hidden rounded-lg hover:bg-slate-100"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2">
+      <a href="index.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Home</a>
+      <a href="about.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">About</a>
+      <a href="products.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Products</a>
+      <a href="services.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold text-electric-600 bg-electric-50">Services</a>
+      <a href="training.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Training</a>
+      <a href="digital-services.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Digital Services</a>
+      <a href="contact.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Contact</a>
+    </div>
+  </header>
+
+  <main class="flex-1 py-12 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200/60 text-xs font-semibold text-cyan-dark">
+          <span data-en>Professional IT Repair &amp; Servicing</span>
+          <span data-bn class="font-bengali">পেশাদার আইটি মেরামত ও সার্ভিসিং</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-navy-800 tracking-tight">
+          <span data-en>Hardware Repair &amp; IT Services</span>
+          <span data-bn class="font-bengali">হার্ডওয়্যার মেরামত ও আইটি সেবা</span>
+        </h1>
+        <p class="text-lg text-slate-600">Free initial diagnosis • Transparent pricing • No fix, no fee policy</p>
+        <div class="flex flex-wrap gap-3 justify-center">
+          <span class="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Free Diagnosis
+          </span>
+          <span class="flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-200">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Transparent Quotes
+          </span>
+          <span class="flex items-center gap-1.5 text-xs font-semibold text-cyan-700 bg-cyan-50 px-3 py-1.5 rounded-lg border border-cyan-200">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Service Warranty
+          </span>
+        </div>
+      </div>
+
+      <!-- REPAIR TURNAROUND ESTIMATOR -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-lg">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold text-cyan-dark uppercase tracking-widest bg-cyan-50 px-3 py-1 rounded-md border border-cyan-200/60 inline-block mb-2">Interactive Tool</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-800">
+            <span data-en>Repair Turnaround &amp; Cost Estimator</span>
+            <span data-bn class="font-bengali">মেরামত সময় ও খরচ অনুমানকারী</span>
+          </h2>
+          <p class="text-sm text-slate-600 mt-2">Select your device and issue to get an instant estimate. Contact us for a precise quote.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="space-y-5">
+            <div>
+              <p class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">Step 1: Select Device</p>
+              <div class="flex flex-wrap gap-2" id="device-selector">
+                <button class="device-btn active px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 flex items-center gap-2" data-device="Laptop">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3"/></svg>
+                  <span data-en>Laptop</span><span data-bn class="font-bengali">ল্যাপটপ</span>
+                </button>
+                <button class="device-btn px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 flex items-center gap-2" data-device="PC">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4" stroke-linecap="round"/></svg>
+                  <span data-en>PC / Desktop</span><span data-bn class="font-bengali">ডেস্কটপ পিসি</span>
+                </button>
+                <button class="device-btn px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 flex items-center gap-2" data-device="Phone">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+                  <span data-en>Phone / Tablet</span><span data-bn class="font-bengali">ফোন / ট্যাবলেট</span>
+                </button>
+                <button class="device-btn px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 flex items-center gap-2" data-device="Printer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  <span data-en>Printer</span><span data-bn class="font-bengali">প্রিন্টার</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">Step 2: Select Issue</p>
+              <select id="issue-selector" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:outline-none focus:border-electric-600">
+                <option value="screen">Screen / Display Damage</option>
+                <option value="battery">Battery / Power Issue</option>
+                <option value="motherboard">Motherboard / Hardware Failure</option>
+                <option value="software">Software / OS / Virus</option>
+                <option value="upgrade">Upgrade (RAM/SSD/Storage)</option>
+                <option value="network">Network / Wi-Fi Issue</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+            </div>
+            <a id="est-whatsapp" href="#" target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+              <span data-en>Get Free Quote on WhatsApp</span>
+              <span data-bn class="font-bengali">হোয়াটসঅ্যাপে বিনামূল্যে কোটেশন পান</span>
+            </a>
+          </div>
+          <div class="bg-electric-50 rounded-2xl border border-electric-200 p-6 space-y-4">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-xl bg-electric-600 flex items-center justify-center">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-electric-700 uppercase tracking-wide">Your Repair Estimate</p>
+                <p id="est-device" class="text-sm font-bold text-navy-800">Laptop — Screen / Display Damage</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-white rounded-xl p-3 border border-electric-200">
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Turnaround</p>
+                <p id="est-time" class="text-sm font-extrabold text-navy-800">Same-Day to 24 Hours</p>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-electric-200">
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Warranty</p>
+                <p id="est-warranty" class="text-sm font-extrabold text-navy-800">30 Days</p>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-electric-200">
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Starting Cost</p>
+                <p id="est-cost" class="text-sm font-extrabold text-emerald-700">৳800 onwards</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-xl p-4 border border-slate-200">
+              <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">Expert Advice</p>
+              <p id="est-advice" class="text-xs text-slate-700 leading-relaxed">Bring your laptop in for a free diagnosis. We provide transparent pricing before any work begins. Screen replacements use OEM-compatible displays.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Categories -->
+      <div>
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-extrabold text-navy-800">
+            <span data-en>All Service Categories</span>
+            <span data-bn class="font-bengali">সকল সার্ভিস বিভাগ</span>
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Laptop -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm space-y-4 hover:border-cyan-accent transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-dark flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1">
+                  <h3 class="text-lg font-bold text-navy-800">Computer &amp; Laptop Servicing</h3>
+                  <span class="text-[10px] font-semibold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">Same-Day to 48 Hours</span>
+                </div>
+                <p class="text-xs font-semibold text-slate-500 font-bengali mb-2">কম্পিউটার ও ল্যাপটপ সার্ভিসিং</p>
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">Comprehensive chip-level motherboards, display hinge repairs, broken screen replacements, thermal servicing, and keyboard repairs for all major laptop brands.</p>
+                <ul class="text-xs text-slate-600 space-y-1.5">
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Chip-level motherboard repair &amp; short-circuit fixing</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Screen / LCD replacement (FHD, IPS, OLED)</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Battery replacement &amp; charging port DC-jack fixes</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Full internal dust cleaning &amp; thermal paste re-application</li>
+                </ul>
+              </div>
+            </div>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20need%20laptop%20repair%20service." target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-cyan-dark hover:bg-cyan-800 text-white font-semibold text-xs transition-all">Book Laptop Service →</a>
+          </div>
+
+          <!-- Mobile -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm space-y-4 hover:border-indigo-300 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18h3"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1">
+                  <h3 class="text-lg font-bold text-navy-800">Mobile Device Servicing</h3>
+                  <span class="text-[10px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">2 to 24 Hours</span>
+                </div>
+                <p class="text-xs font-semibold text-slate-500 font-bengali mb-2">মোবাইল ডিভাইস সার্ভিসিং</p>
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">Expert diagnostics and repairs for smartphones and tablets. Screen replacements, battery swaps, audio issues, and water damage recovery.</p>
+                <ul class="text-xs text-slate-600 space-y-1.5">
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Original display and touch-digitizer replacement</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> High-capacity battery replacements with health warranty</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> OS boot-loop recovery, software flashing &amp; unlocking</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Micro-soldering &amp; logic board troubleshooting</li>
+                </ul>
+              </div>
+            </div>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20need%20mobile%20device%20repair." target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition-all">Book Mobile Repair →</a>
+          </div>
+
+          <!-- Hardware Upgrades -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm space-y-4 hover:border-electric-300 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 text-electric-600 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1">
+                  <h3 class="text-lg font-bold text-navy-800">Hardware Troubleshooting &amp; Upgrades</h3>
+                  <span class="text-[10px] font-semibold text-electric-700 bg-electric-50 px-2 py-0.5 rounded border border-electric-200">Same-Day</span>
+                </div>
+                <p class="text-xs font-semibold text-slate-500 font-bengali mb-2">হার্ডওয়্যার সমস্যা সমাধান ও আপগ্রেড</p>
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">System slowing down? We diagnose bottleneck components and provide certified SSD speed upgrades, RAM expansions, and GPU installations.</p>
+                <ul class="text-xs text-slate-600 space-y-1.5">
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> HDD to ultra-fast NVMe/SATA SSD migration with zero data loss</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> RAM capacity &amp; dual-channel speed upgrades</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> BIOS chip flashing &amp; CMOS battery replacement</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Custom PC assembly &amp; cable management</li>
+                </ul>
+              </div>
+            </div>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20need%20hardware%20upgrade%20service." target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-electric-600 hover:bg-electric-700 text-white font-semibold text-xs transition-all">Book Hardware Service →</a>
+          </div>
+
+          <!-- Software -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm space-y-4 hover:border-emerald-300 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1">
+                  <h3 class="text-lg font-bold text-navy-800">Software Installation &amp; Configuration</h3>
+                  <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">1 to 3 Hours</span>
+                </div>
+                <p class="text-xs font-semibold text-slate-500 font-bengali mb-2">সফটওয়্যার ইনস্টলেশন ও কনফিগারেশন</p>
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">Clean OS installations, driver optimization, software configurations, data recovery, malware removal, and essential productivity suites.</p>
+                <ul class="text-xs text-slate-600 space-y-1.5">
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Genuine Windows 10/11 &amp; Linux distributions setup</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Virus, spyware &amp; ransomware deep removal</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Accidentally formatted partition data recovery</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Automated system backup &amp; cloud synchronization setup</li>
+                </ul>
+              </div>
+            </div>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20need%20software%20installation%20service." target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-all">Book Software Service →</a>
+          </div>
+
+          <!-- Networking -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm space-y-4 hover:border-cyan-300 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-dark flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1">
+                  <h3 class="text-lg font-bold text-navy-800">Networking &amp; IT Support</h3>
+                  <span class="text-[10px] font-semibold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">On-Site Scheduled</span>
+                </div>
+                <p class="text-xs font-semibold text-slate-500 font-bengali mb-2">নেটওয়ার্কিং ও আইটি সাপোর্ট</p>
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">Reliable internet and local network setups for homes, retail shops, coaching centers, and offices. Wi-Fi dead-zone elimination and secure firewall configs.</p>
+                <ul class="text-xs text-slate-600 space-y-1.5">
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Router, access point &amp; range extender configuration</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Office LAN structured cabling &amp; RJ45 termination</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Bandwidth management, QoS &amp; guest Wi-Fi segregation</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> On-site emergency network troubleshooting</li>
+                </ul>
+              </div>
+            </div>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20need%20networking%20setup%20or%20support." target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-cyan-dark hover:bg-cyan-800 text-white font-semibold text-xs transition-all">Book Networking Service →</a>
+          </div>
+
+          <!-- Printer -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm space-y-4 hover:border-rose-300 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline stroke-linecap="round" stroke-linejoin="round" points="6 9 6 2 18 2 18 9"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-3 mb-1">
+                  <h3 class="text-lg font-bold text-navy-800">Printer &amp; Peripheral Support</h3>
+                  <span class="text-[10px] font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">Same-Day to 24 Hours</span>
+                </div>
+                <p class="text-xs font-semibold text-slate-500 font-bengali mb-2">প্রিন্টার ও পেরিফেরাল সার্ভিস</p>
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">Servicing for laser printers, ink-tank printers, scanners, barcode readers, and receipt printers. Keep your document workflow moving.</p>
+                <ul class="text-xs text-slate-600 space-y-1.5">
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Ink-tank head cleaning, unclogging &amp; pipe priming</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Laserjet toner refilling, drum &amp; blade replacement</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Paper jam fixing &amp; roller replacement</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-500 font-bold">✓</span> Network printer sharing across multiple office computers</li>
+                </ul>
+              </div>
+            </div>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20need%20printer%20repair%20service." target="_blank" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition-all">Book Printer Service →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Process -->
+      <div class="bg-navy-800 text-white rounded-3xl p-8 sm:p-12">
+        <div class="text-center mb-10">
+          <h2 class="text-2xl font-extrabold text-white">Our Simple 4-Step Service Process</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="text-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-electric-600 text-white flex items-center justify-center font-bold text-xl mx-auto">1</div>
+            <h3 class="font-bold text-white">Contact Us</h3>
+            <p class="text-xs text-slate-400">Call or WhatsApp with your device issue details. We'll guide you on what to bring.</p>
+          </div>
+          <div class="text-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-cyan-dark text-white flex items-center justify-center font-bold text-xl mx-auto">2</div>
+            <h3 class="font-bold text-white">Free Diagnosis</h3>
+            <p class="text-xs text-slate-400">Our technician performs a thorough free diagnostic and identifies the exact fault.</p>
+          </div>
+          <div class="text-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-xl mx-auto">3</div>
+            <h3 class="font-bold text-white">Transparent Quote</h3>
+            <p class="text-xs text-slate-400">We provide a written quote. You approve before any repair begins. No surprises.</p>
+          </div>
+          <div class="text-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold text-xl mx-auto">4</div>
+            <h3 class="font-bold text-white">Repair &amp; Warranty</h3>
+            <p class="text-xs text-slate-400">Repair is completed with service warranty. We notify you when device is ready.</p>
+          </div>
+        </div>
+        <div class="text-center mt-8">
+          <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%20Team%2C%20I%20need%20to%20book%20a%20repair%20service." target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition-all">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+            Start a Repair — WhatsApp Now
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-800 text-slate-300 border-t border-slate-800 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-slate-700/80">
+        <div class="col-span-2"><div class="flex items-center gap-2 mb-3"><span class="text-xl font-extrabold text-white">Hiji<span class="text-electric-600">Busy</span></span><span class="text-xs font-semibold px-2 py-0.5 rounded bg-cyan-900/60 text-cyan-300 border border-cyan-700 font-bengali">হিজিবিজি</span></div><p class="text-sm text-slate-400 max-w-sm">Integrated Business &amp; Technology Center. Hotline: <a href="tel:+8801608567339" class="text-white">+880 1608-567339</a></p></div>
+        <div><h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Pages</h4><ul class="space-y-2 text-sm text-slate-400"><li><a href="index.html" class="hover:text-white">Home</a></li><li><a href="about.html" class="hover:text-white">About</a></li><li><a href="products.html" class="hover:text-white">Products</a></li><li><a href="services.html" class="hover:text-white">Services</a></li><li><a href="training.html" class="hover:text-white">Training</a></li><li><a href="digital-services.html" class="hover:text-white">Digital Services</a></li><li><a href="contact.html" class="hover:text-white">Contact</a></li></ul></div>
+        <div><h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Contact</h4><ul class="space-y-2 text-sm text-slate-400"><li><a href="tel:+8801608567339" class="hover:text-white">+880 1608-567339</a></li><li><a href="https://wa.me/8801608567339" target="_blank" class="text-emerald-400">WhatsApp Chat</a></li><li>hijibusy.com.bd</li></ul></div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4"><p>&copy; 2026 HijiBusy (হিজিবিজি) — hijibusy.com.bd. All rights reserved.</p><p>Technology, Learning &amp; Digital Solutions • Bangladesh</p></div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%20Team%2C%20I%20need%20a%20repair%20service." target="_blank" class="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-xl hover:scale-105 transition-all">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+    <span class="text-xs font-bold hidden sm:inline-block">Book Repair</span>
+  </a>
+
+  <script>
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => { document.getElementById('mobile-menu').classList.toggle('hidden'); });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
+    const toggle = document.getElementById('lang-toggle-input');
+    function setLang(bn) { bn ? document.body.classList.add('lang-bn') : document.body.classList.remove('lang-bn'); toggle.checked = bn; localStorage.setItem('hijibusy-lang', bn ? 'bn' : 'en'); }
+    toggle.addEventListener('change', () => setLang(toggle.checked));
+    if (localStorage.getItem('hijibusy-lang') === 'bn') setLang(true);
+
+    const estimatorData = {
+      Laptop: { screen:{time:'Same-Day to 24 Hours',warranty:'30 Days Service Warranty',cost:'৳800 onwards',advice:'Bring your laptop for a free diagnosis. We provide transparent pricing before any work begins. Screen replacements use OEM-compatible displays.'}, battery:{time:'2 to 4 Hours',warranty:'90 Days Battery Warranty',cost:'৳600 onwards',advice:'Battery health below 80% significantly affects performance. We use high-capacity cells matching your laptop model specs.'}, motherboard:{time:'24 to 72 Hours',warranty:'30 Days Repair Warranty',cost:'৳1500 onwards',advice:'Our chip-level technicians diagnose the exact fault before quoting. Free diagnosis — no fix, no charge policy applies.'}, software:{time:'1 to 3 Hours',warranty:'7 Days Software Warranty',cost:'৳300 onwards',advice:'We use genuine Windows licenses and perform a clean install with all drivers. Data backup is offered before reinstallation.'}, upgrade:{time:'Same-Day (1-2 Hours)',warranty:'1 Year on Parts',cost:'৳800 onwards (+ part cost)',advice:'SSD upgrades can make an old laptop feel brand new. We perform zero data-loss migration and verify speeds post-install.'}, network:{time:'1 to 2 Hours',warranty:'7 Days',cost:'৳200 onwards',advice:'Most Wi-Fi issues are driver or adapter related. We diagnose and fix adapter faults, driver corruption, and antenna cable damage.'}, other:{time:'2 to 24 Hours',warranty:'Varies by repair',cost:'Free Diagnosis',advice:'Bring your laptop and our technicians will perform a free initial diagnostic to identify the issue and provide a transparent quote.'} },
+      PC: { screen:{time:'1 to 4 Hours',warranty:'30 Days',cost:'৳400 onwards',advice:'Monitor cable, port or panel issues are quickly diagnosed. We test with spare monitors to isolate the fault.'}, battery:{time:'Same-Day',warranty:'1 Year',cost:'৳150 onwards',advice:'Desktop CMOS batteries are inexpensive to replace. BIOS date/time resets indicate a dead CMOS battery.'}, motherboard:{time:'24 to 48 Hours',warranty:'30 Days',cost:'৳2000 onwards',advice:'Desktop motherboard repairs cover power delivery faults, dead RAM slots, and BIOS chip issues. Full diagnostic included.'}, software:{time:'1 to 2 Hours',warranty:'7 Days',cost:'৳250 onwards',advice:'Clean OS installation with all drivers optimized. We also set up antivirus, Windows updates and essential software.'}, upgrade:{time:'Same-Day',warranty:'1 Year on Parts',cost:'৳500 onwards',advice:'RAM upgrades, SSD additions, GPU swaps, and PSU replacements significantly extend the useful life of a desktop PC.'}, network:{time:'1 to 2 Hours',warranty:'7 Days',cost:'৳300 onwards',advice:'We configure routers, troubleshoot LAN cards, and set up network shares for home and office desktops.'}, other:{time:'2 to 24 Hours',warranty:'Varies',cost:'Free Diagnosis',advice:'Bring your PC for a comprehensive free diagnosis. We will identify any hardware or software fault and quote transparently.'} },
+      Phone: { screen:{time:'1 to 4 Hours',warranty:'30 Days Screen Warranty',cost:'৳800 onwards',advice:'We use OEM-quality digitizers and displays. All screen repairs include a touch calibration test before handover.'}, battery:{time:'30 Minutes to 2 Hours',warranty:'90 Days Battery Warranty',cost:'৳400 onwards',advice:'Genuine high-capacity batteries matched to your model. We test charge cycles and thermal performance post-install.'}, motherboard:{time:'24 to 48 Hours',warranty:'15 Days',cost:'৳1000 onwards',advice:'Micro-soldering and IC replacement for phone boards. Water damage recovery also available. Free diagnosis applies.'}, software:{time:'30 Minutes to 2 Hours',warranty:'7 Days',cost:'৳200 onwards',advice:'Boot-loop recovery, OS flashing, pattern/PIN unlock (with proof of ownership), and factory reset services available.'}, upgrade:{time:'1 to 2 Hours',warranty:'30 Days',cost:'৳500 onwards',advice:'Storage expansion via OTG, cloud migration, or microSD setup. Data transfer to new devices also available.'}, network:{time:'1 to 3 Hours',warranty:'15 Days',cost:'৳300 onwards',advice:'Antenna, SIM tray, and Wi-Fi module repairs. IMEI and network registration issues also addressed.'}, other:{time:'1 to 24 Hours',warranty:'Varies',cost:'Free Diagnosis',advice:'Free diagnosis for all phone/tablet issues. We identify faults and provide a no-obligation quote before proceeding.'} },
+      Printer: { screen:{time:'Same-Day',warranty:'15 Days',cost:'৳400 onwards',advice:'Printer display panel repairs and control board issues resolved. We stock common spare parts for major brands.'}, battery:{time:'Same-Day',warranty:'30 Days',cost:'৳200 onwards',advice:'UPS battery replacement and power adapter repairs for printers. Surge protection recommendations included.'}, motherboard:{time:'24 to 48 Hours',warranty:'30 Days',cost:'৳800 onwards',advice:'Printer main board and formatter board repairs. We handle HP, Epson, Canon, and Brother printer electronics.'}, software:{time:'1 to 2 Hours',warranty:'7 Days',cost:'৳200 onwards',advice:'Driver installation, network printer sharing setup, and firmware updates for all major printer brands.'}, upgrade:{time:'Same-Day',warranty:'1 Year on Parts',cost:'৳600 onwards',advice:'Toner refill (laser), ink tank cleaning (Epson/Canon), drum unit, and blade replacement services available.'}, network:{time:'1 to 2 Hours',warranty:'7 Days',cost:'৳300 onwards',advice:'Wi-Fi printer setup, network printer sharing across offices, and troubleshooting connectivity issues.'}, other:{time:'Same-Day to 24 Hours',warranty:'Varies',cost:'Free Diagnosis',advice:'Paper jam fixing, roller replacement, head cleaning, and general servicing for all ink-jet and laser printers.'} }
+    };
+    let selectedDevice = 'Laptop', selectedIssue = 'screen';
+    function updateEstimate() {
+      const data = estimatorData[selectedDevice][selectedIssue];
+      const issueLabel = document.getElementById('issue-selector').options[document.getElementById('issue-selector').selectedIndex].text;
+      document.getElementById('est-device').textContent = `${selectedDevice} — ${issueLabel}`;
+      document.getElementById('est-time').textContent = data.time;
+      document.getElementById('est-warranty').textContent = data.warranty;
+      document.getElementById('est-cost').textContent = data.cost;
+      document.getElementById('est-advice').textContent = data.advice;
+      const waMsg = encodeURIComponent(`Hello HijiBusy, I need a quote for ${selectedDevice} ${issueLabel} repair.`);
+      document.getElementById('est-whatsapp').href = `https://wa.me/8801608567339?text=${waMsg}`;
+    }
+    document.getElementById('device-selector').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-device]');
+      if (!btn) return;
+      selectedDevice = btn.dataset.device;
+      document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateEstimate();
+    });
+    document.getElementById('issue-selector').addEventListener('change', (e) => { selectedIssue = e.target.value; updateEstimate(); });
+    updateEstimate();
+  </script>
+</body>
+</html>

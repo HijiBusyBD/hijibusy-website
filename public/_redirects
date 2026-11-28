@@ -1,0 +1,6 @@
+# Cloudflare Pages redirect rules
+# Redirect bare domain to www (or remove this block if you prefer bare domain)
+# https://www.hijibusy.com.bd/* -> handled by Cloudflare DNS CNAME
+
+# Catch-all: serve 404 page for unknown routes
+/*    /404/index.html    404

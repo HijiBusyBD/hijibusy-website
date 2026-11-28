@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts are injected by next/font in layout.tsx — no @import needed here. */
+
+:root {
+  --font-montserrat: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-bengali: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+
+  /* ── HijiBusy Brand Tokens v2 (Brand Identity Guidelines Board) ── */
+  /* Source: HijiBusy Brand Identity Recommendation board             */
+  --brand-blue: #0B2D7B;       /* HijiBusy Blue — primary             */
+  --brand-blue-dark: #081E55;  /* Deep navy — footer, dark bg         */
+  --brand-orange: #FF7A00;     /* HijiBusy Orange — CTA accent        */
+  --brand-yellow: #FFC107;     /* Accent Yellow — secondary only      */
+  --surface-page: #F4F7FB;     /* Light Gray — page background        */
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-montserrat);
+}
+
+body {
+  color: #0C1A3A;
+  background-color: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-bengali {
+  font-family: var(--font-bengali);
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+/* ── Focus styles ─────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Animations ───────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideDown {
+  animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping,
+  .animate-bounce,
+  .animate-pulse,
+  .animate-spin,
+  .animate-fadeIn,
+  .animate-slideDown {
+    animation: none !important;
+  }
+}
+
+/* ── Selection colour — orange highlight per brand palette ───────── */
+::selection {
+  background: #FF7A00;
+  color: #FFFFFF;
+}

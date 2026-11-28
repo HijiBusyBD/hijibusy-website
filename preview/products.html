@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products &amp; Technology Store | HijiBusy (হিজিবিজি)</title>
+  <meta name="description" content="Browse HijiBusy's full technology product catalog — laptops, desktops, networking equipment, peripherals, server components, and professional repair tools.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23101B35'/><circle cx='18' cy='18' r='6' fill='%232563EB'/><circle cx='18' cy='46' r='6' fill='%2306B6D4'/><circle cx='46' cy='18' r='6' fill='%233B82F6'/><circle cx='46' cy='46' r='6' fill='%232563EB'/><rect x='25' y='25' width='14' height='14' rx='3' fill='%232563EB' transform='rotate(45 32 32)'/><circle cx='32' cy='32' r='3' fill='%23FFFFFF'/></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { navy:{900:"#0B1224",800:"#101B35",700:"#1A2B52",600:"#273F73"},electric:{50:"#EFF6FF",100:"#DBEAFE",200:"#BFDBFE",500:"#3B82F6",600:"#2563EB",700:"#1D4ED8"},cyan:{accent:"#06B6D4",light:"#E0F7FA",dark:"#0891B2"},surface:{light:"#F5F7FB",white:"#FFFFFF"},brandText:{dark:"#172033"}}, fontFamily:{sans:["'Plus Jakarta Sans'","system-ui","sans-serif"],bengali:["'Hind Siliguri'","'Noto Sans Bengali'","sans-serif"]}}}
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background-color: #F5F7FB; color: #172033; }
+    .font-bengali { font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif; }
+    body.lang-bn [data-en] { display: none; }
+    body.lang-bn [data-bn] { display: inline; }
+    body:not(.lang-bn) [data-bn] { display: none; }
+    body:not(.lang-bn) [data-en] { display: inline; }
+    .lang-toggle { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+    .lang-toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .lang-track { width: 44px; height: 24px; background: #CBD5E1; border-radius: 12px; transition: background 0.2s; position: relative; }
+    .lang-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: white; border-radius: 50%; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+    .lang-toggle input:checked + .lang-track { background: #2563EB; }
+    .lang-toggle input:checked + .lang-track::after { transform: translateX(20px); }
+    .product-card { transition: all 0.2s; }
+    .product-card.hidden-item { display: none; }
+    .tab-btn.active { background: #2563EB; color: white; border-color: #2563EB; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- TOP BAR -->
+  <div class="bg-navy-800 text-white text-xs py-1.5 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex justify-between items-center gap-2">
+      <span class="font-bold text-cyan-accent">HijiBusy | <span class="font-bengali">হিজিবিজি</span> • Technology, Learning &amp; Digital Solutions</span>
+      <div class="flex items-center gap-4">
+        <a href="tel:+8801608567339" class="text-slate-300 hover:text-white flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-cyan-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+880 1608-567339</a>
+        <a href="https://wa.me/8801608567339" target="_blank" class="text-emerald-400 hover:text-emerald-300 font-medium">WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="inline-flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-navy-800 flex items-center justify-center group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 48 48" fill="none" class="w-7 h-7"><circle cx="12" cy="12" r="4.5" fill="#2563EB"/><circle cx="12" cy="36" r="4.5" fill="#06B6D4"/><circle cx="36" cy="12" r="4.5" fill="#3B82F6"/><circle cx="36" cy="36" r="4.5" fill="#2563EB"/><path d="M12 12 L24 24 M12 36 L24 24 M36 12 L24 24 M36 36 L24 24" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/><rect x="18" y="18" width="12" height="12" rx="3" fill="#2563EB" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="2.5" fill="#FFFFFF"/></svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-baseline gap-2"><span class="text-xl font-extrabold tracking-tight text-navy-800">Hiji<span class="text-electric-600">Busy</span></span><span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-dark border border-cyan-200/50 font-bengali">হিজিবিজি</span></div>
+            <span class="text-[10px] font-semibold tracking-wider uppercase text-slate-500">Business &amp; Technology Center</span>
+          </div>
+        </a>
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <a href="index.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg transition-colors">Home</a>
+          <a href="about.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg transition-colors">About</a>
+          <a href="products.html" class="px-3 py-2 text-sm font-semibold text-electric-600 bg-electric-50 rounded-lg">Products</a>
+          <a href="services.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg transition-colors">Services</a>
+          <a href="training.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg transition-colors">Training</a>
+          <a href="digital-services.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg transition-colors">Digital Services</a>
+          <a href="contact.html" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-electric-600 hover:bg-slate-50 rounded-lg transition-colors">Contact</a>
+        </nav>
+        <div class="hidden sm:flex items-center gap-3">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50">
+            <span class="text-xs font-bold text-slate-700">EN</span>
+            <label class="lang-toggle"><input type="checkbox" id="lang-toggle-input"><span class="lang-track"></span></label>
+            <span class="text-xs font-bold text-slate-500 font-bengali">বাং</span>
+          </div>
+          <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20a%20product." target="_blank" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+            Inquire on WhatsApp
+          </a>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 text-slate-700 lg:hidden rounded-lg hover:bg-slate-100"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-2">
+      <a href="index.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Home</a>
+      <a href="about.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">About</a>
+      <a href="products.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-semibold text-electric-600 bg-electric-50">Products</a>
+      <a href="services.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Services</a>
+      <a href="training.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Training</a>
+      <a href="digital-services.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Digital Services</a>
+      <a href="contact.html" class="mobile-link block px-4 py-2.5 rounded-xl text-base font-medium text-slate-800 hover:bg-slate-50">Contact</a>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="flex-1 py-12 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-50 border border-cyan-200/60 text-xs font-semibold text-cyan-dark">
+          <span data-en>Technology Store &amp; Product Catalog</span>
+          <span data-bn class="font-bengali">প্রযুক্তি স্টোর ও পণ্য ক্যাটালগ</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-navy-800 tracking-tight">
+          <span data-en>Products &amp; Technology Supplies</span>
+          <span data-bn class="font-bengali">পণ্য ও প্রযুক্তি সরঞ্জাম</span>
+        </h1>
+        <p class="text-lg text-slate-600 leading-relaxed">
+          Genuine warranty products sourced for reliability. Inquire on WhatsApp for real-time pricing and stock availability.
+        </p>
+      </div>
+
+      <!-- Search + Category Tabs -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="relative">
+          <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 15.803a7.5 7.5 0 0010.607 0z"/></svg>
+          <input type="text" id="product-search" placeholder="Search products... (e.g. laptop, router, SSD)" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-electric-600">
+        </div>
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-2" id="category-tabs">
+          <button class="tab-btn active px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 transition-all" data-cat="all">All Products</button>
+          <button class="tab-btn px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 transition-all" data-cat="computers">Computers &amp; Laptops</button>
+          <button class="tab-btn px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 transition-all" data-cat="mobile">Mobile &amp; Gadgets</button>
+          <button class="tab-btn px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 transition-all" data-cat="networking">Networking &amp; Infra</button>
+          <button class="tab-btn px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 transition-all" data-cat="tools">Tools &amp; Components</button>
+        </div>
+        <p id="product-count" class="text-xs text-slate-500"></p>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- COMPUTERS & LAPTOPS -->
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="computers" data-name="ultrabook pro business laptop intel core i5 16gb 512gb nvme windows 11 pro">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Computers &amp; Laptops</span>
+              <span class="text-[10px] font-semibold text-electric-700 bg-electric-50 px-2 py-0.5 rounded border border-electric-200">Student &amp; Office Choice</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">Business UltraBook 14&quot; (Intel Core i5 / 16GB RAM / 512GB NVMe)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Full HD IPS Anti-glare Display, Backlit Keyboard, All-day Battery, Windows 11 Pro</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ Official Brand Warranty</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20the%20Business%20UltraBook%2014%22." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="computers" data-name="custom productivity workstation desktop pc intel core i7 32gb gpu">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Computers &amp; Laptops</span>
+              <span class="text-[10px] font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">Creators &amp; Coders</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">Custom Productivity Workstation Desktop (Core i7 / 32GB / RTX GPU)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Tower Chassis, Liquid Cooled, Ultra-quiet 650W Bronze PSU, Dual Monitor Ready</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ 3 Years Hardware Warranty</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20the%20Workstation%20Desktop%20PC." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="computers" data-name="mechanical keyboard tactile brown switches type-c detachable">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="1" y="6" width="22" height="13" rx="2"/><path d="M4 10h2M8 10h2M12 10h2M16 10h2M4 14h16M6 10v4M10 10v4M14 10v4M18 10v4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Accessories &amp; Peripherals</span>
+              <span class="text-[10px] font-semibold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">Typing Comfort</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">Tactile Mechanical Keyboard with Detachable Type-C</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Hot-swappable tactile brown switches, sound-dampening foam, ergonomic wrist rest included</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ 1 Year Replacement Warranty</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20the%20Mechanical%20Keyboard." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="computers" data-name="24 inch full hd 100hz ips monitor eye care low blue light hdmi displayport">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="1" y="3" width="22" height="15" rx="2"/><path d="M8 21h8M12 18v3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Accessories &amp; Peripherals</span>
+              <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Crisp Display</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">24-Inch Full HD 100Hz IPS Monitor (Eye Care &amp; Low Blue Light)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Ultra-slim bezel, 99% sRGB color accuracy, HDMI &amp; DisplayPort inputs, height-adjustable stand</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ 3 Years Official Warranty</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20the%2024-inch%20IPS%20Monitor." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+        <!-- MOBILE & GADGETS -->
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="mobile" data-name="65w gan multi-port fast charger usb-c usb-a mobile phone tablet">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Mobile Accessories &amp; Gadgets</span>
+              <span class="text-[10px] font-semibold text-orange-700 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">Fast Charge</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">65W GaN Multi-Port Fast Charger (2x USB-C + 1x USB-A)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">PD 3.0 &amp; QC 4+, foldable prongs, thermal protection, charges laptop + phone + tablet simultaneously</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ 1 Year Warranty</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20the%2065W%20GaN%20Charger." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="mobile" data-name="wireless earbuds tws bluetooth active noise cancellation anc">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Mobile Accessories &amp; Gadgets</span>
+              <span class="text-[10px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">Noise Cancelling</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">Pro Wireless Earbuds TWS with Active Noise Cancellation (ANC)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Bluetooth 5.3, 30H total playback, IPX5 water resistant, low-latency gaming mode, touch controls</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ 1 Year Warranty</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20TWS%20Earbuds%20with%20ANC." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+        <!-- NETWORKING -->
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="networking" data-name="gigabit dual-band wifi 6 router wireless 1800 mbps beamforming wpa3">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Networking &amp; Infra</span>
+              <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">High Reliability</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">Gigabit Dual-Band Wi-Fi 6 Router with Beamforming</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">1800 Mbps, 4 High-Gain Antennas, OFDMA + MU-MIMO, WPA3 Security, Parental Controls</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ 2 Years Warranty</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20the%20Wi-Fi%206%20Router." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="networking" data-name="8 port gigabit unmanaged network switch metal housing lan office">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="1" y="8" width="22" height="8" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h2M9 12h2M13 12h2M17 12h2M4 8V6M8 8V6M12 8V6M16 8V6M20 8V6"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Networking &amp; Infra</span>
+              <span class="text-[10px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Office Essential</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">8-Port Gigabit Unmanaged Network Switch (Metal Housing)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Full Duplex 10/100/1000Mbps, Plug &amp; Play, Energy Efficient Ethernet, Fanless Silent Design</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ 3 Years Warranty</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20the%208-Port%20Gigabit%20Switch." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="networking" data-name="cat6 ethernet patch cable utp rj45 1m 2m 3m 5m network cable">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Networking &amp; Infra</span>
+              <span class="text-[10px] font-semibold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">High Speed</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">CAT6 UTP Ethernet Patch Cables (1m / 2m / 3m / 5m / 10m)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Pure copper conductor, gold-plated RJ45 connectors, snagless boot, 10Gbps capable, available in multiple colors</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ Genuine Spec Cables</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20CAT6%20Ethernet%20Patch%20Cables." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+        <!-- TOOLS & COMPONENTS -->
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="tools" data-name="64-in-1 precision screwdriver toolkit repair kit anti-static esd tweezers laptop phone">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Tools &amp; Components</span>
+              <span class="text-[10px] font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">Technician Choice</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">64-in-1 Professional Electronics Repair Toolkit (Precision)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Magnetic S2 Steel Bits, Anti-Static ESD Tweezers, Pry Bars, Spudgers, Suction Cup — for laptops, phones &amp; tablets</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ Genuine Pro Grade</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20the%2064-in-1%20Repair%20Toolkit." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="tools" data-name="nvme ssd 500gb 1tb 2tb samsung wd crucial m.2 pcie storage upgrade">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Tools &amp; Components</span>
+              <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Speed Upgrade</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">NVMe M.2 SSD (500GB / 1TB / 2TB) — Brand Options Available</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">PCIe Gen 4, up to 7000 MB/s read speed — Samsung, WD Black, Crucial P5 available. For laptops &amp; desktops.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ 3-5 Years Manufacturer Warranty</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20NVMe%20SSD%20options." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+        <div class="product-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 hover:shadow-lg transition-all flex flex-col justify-between" data-cat="tools" data-name="ddr5 ddr4 ram 8gb 16gb 32gb memory laptop desktop upgrade">
+          <div>
+            <div class="h-28 rounded-xl bg-slate-50 flex items-center justify-center mb-4">
+              <svg class="w-16 h-14 text-slate-400" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[10px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded">Tools &amp; Components</span>
+              <span class="text-[10px] font-semibold text-green-700 bg-green-50 px-2 py-0.5 rounded border border-green-200">Performance Boost</span>
+            </div>
+            <h3 class="text-sm font-bold text-navy-800 mb-1">DDR4 / DDR5 RAM (8GB / 16GB / 32GB) — Laptop &amp; Desktop Options</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-3">Kingston, Corsair, G.Skill brands available. Dual-channel kits for maximum performance. Compatibility check included.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-emerald-700 font-medium">✓ Lifetime Warranty (Brand)</span>
+            <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20want%20to%20inquire%20about%20RAM%20upgrade%20options." target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-700">Inquire Stock</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- No results msg -->
+      <div id="no-results" class="hidden text-center py-16 space-y-3">
+        <div class="text-4xl">🔍</div>
+        <p class="text-lg font-semibold text-slate-700">No products found</p>
+        <p class="text-sm text-slate-500">Try a different search term or category tab, or ask us on WhatsApp for custom orders.</p>
+        <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%2C%20I%20am%20looking%20for%20a%20specific%20product." target="_blank" class="inline-flex items-center gap-2 mt-2 px-5 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+          Ask on WhatsApp
+        </a>
+      </div>
+
+      <!-- Note -->
+      <div class="bg-electric-50 border border-electric-200 rounded-2xl p-6 text-sm text-electric-800">
+        <strong class="block mb-1">📦 Real-Time Stock &amp; Custom Orders</strong>
+        Product availability and pricing are updated frequently. For exact stock, custom configurations, or bulk orders — message us on WhatsApp at <a href="https://wa.me/8801608567339" target="_blank" class="font-bold underline">wa.me/8801608567339</a> or call <a href="tel:+8801608567339" class="font-bold">+880 1608-567339</a>.
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-800 text-slate-300 border-t border-slate-800 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-slate-700/80">
+        <div class="col-span-2">
+          <div class="flex items-center gap-2 mb-3"><span class="text-xl font-extrabold text-white">Hiji<span class="text-electric-600">Busy</span></span><span class="text-xs font-semibold px-2 py-0.5 rounded bg-cyan-900/60 text-cyan-300 border border-cyan-700 font-bengali">হিজিবিজি</span></div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">Integrated Business &amp; Technology Center in Bangladesh. Hotline: <a href="tel:+8801608567339" class="text-white hover:text-cyan-accent">+880 1608-567339</a></p>
+        </div>
+        <div>
+          <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Pages</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="index.html" class="hover:text-white">Home</a></li>
+            <li><a href="about.html" class="hover:text-white">About</a></li>
+            <li><a href="products.html" class="hover:text-white">Products</a></li>
+            <li><a href="services.html" class="hover:text-white">Services</a></li>
+            <li><a href="training.html" class="hover:text-white">Training</a></li>
+            <li><a href="digital-services.html" class="hover:text-white">Digital Services</a></li>
+            <li><a href="contact.html" class="hover:text-white">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white text-sm font-semibold uppercase tracking-wider mb-4">Contact</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="tel:+8801608567339" class="hover:text-white">+880 1608-567339</a></li>
+            <li><a href="https://wa.me/8801608567339" target="_blank" class="text-emerald-400 hover:text-emerald-300">WhatsApp Chat</a></li>
+            <li>hijibusy.com.bd</li>
+            <li class="text-xs text-slate-500">Sat–Thu: 9AM–9PM | Fri: 3PM–9PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>&copy; 2026 HijiBusy (হিজিবিজি) — hijibusy.com.bd. All rights reserved.</p>
+        <p>Technology, Learning &amp; Digital Solutions • Bangladesh</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WA -->
+  <a href="https://wa.me/8801608567339?text=Hello%20HijiBusy%20Team%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." target="_blank" class="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-xl hover:scale-105 transition-all">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+    <span class="text-xs font-bold hidden sm:inline-block">WhatsApp Us</span>
+  </a>
+
+  <script>
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => { document.getElementById('mobile-menu').classList.toggle('hidden'); });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
+    const toggle = document.getElementById('lang-toggle-input');
+    function setLang(bn) { bn ? document.body.classList.add('lang-bn') : document.body.classList.remove('lang-bn'); toggle.checked = bn; localStorage.setItem('hijibusy-lang', bn ? 'bn' : 'en'); }
+    toggle.addEventListener('change', () => setLang(toggle.checked));
+    if (localStorage.getItem('hijibusy-lang') === 'bn') setLang(true);
+
+    // Product search & filter
+    const cards = document.querySelectorAll('.product-card');
+    const searchInput = document.getElementById('product-search');
+    const categoryTabs = document.querySelectorAll('.tab-btn');
+    const noResults = document.getElementById('no-results');
+    const countEl = document.getElementById('product-count');
+    let activeCategory = 'all';
+
+    function filterProducts() {
+      const q = searchInput.value.toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const name = card.dataset.name || '';
+        const cat = card.dataset.cat || '';
+        const matchSearch = !q || name.includes(q);
+        const matchCat = activeCategory === 'all' || cat === activeCategory;
+        if (matchSearch && matchCat) { card.style.display = ''; visible++; }
+        else card.style.display = 'none';
+      });
+      noResults.classList.toggle('hidden', visible > 0);
+      countEl.textContent = `Showing ${visible} product${visible !== 1 ? 's' : ''}`;
+    }
+
+    categoryTabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryTabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        filterProducts();
+      });
+    });
+
+    searchInput.addEventListener('input', filterProducts);
+    filterProducts();
+  </script>
+</body>
+</html>
