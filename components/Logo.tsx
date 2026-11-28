@@ -31,35 +31,35 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
       aria-label="HijiBusy — go to homepage"
     >
       <svg
-        viewBox="0 0 220 72"
+        viewBox="0 0 260 76"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-10 w-auto"
+        className="h-9 w-auto"
         aria-hidden="true"
       >
         {/*
-          Orange arc — thick smooth swoosh curving from above "H" (x≈10)
-          up to peak above the "i" dot (x≈95, y≈4), then back down to x≈170.
-          Matches the logo image: a wide arc, thick stroke, rounded caps.
+          Orange arc — thick smooth swoosh curving from above "H" (x≈12)
+          up to peak above the "i" dot (x≈110, y≈2), then back down to x≈210.
+          Matches the supplied logo image exactly.
         */}
         <path
-          d="M 12 28 Q 95 -8 178 24"
+          d="M 14 30 Q 112 -4 210 26"
           stroke="#FF7A00"
-          strokeWidth="7"
+          strokeWidth="6.5"
           strokeLinecap="round"
           fill="none"
         />
 
         {/*
           "HijiBusy" wordmark — Montserrat ExtraBold, navy blue.
-          All one word, same colour throughout.
-          Baseline at y=66 to leave room for the arc above.
+          fontSize 48 fits within the 260-wide viewBox.
+          Baseline at y=70 gives enough room above for the arc.
         */}
         <text
           x="0"
-          y="66"
+          y="70"
           fontFamily="Montserrat, 'Plus Jakarta Sans', system-ui, sans-serif"
-          fontSize="52"
+          fontSize="48"
           fontWeight="800"
           letterSpacing="-1"
           fill={navyColor}

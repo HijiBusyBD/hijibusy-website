@@ -40,7 +40,7 @@ export default function Navbar() {
       <div className="bg-brand-royal text-white text-xs hidden md:block">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between">
           <span className="text-blue-200">
-            <span className="font-bold text-brand-orange">{siteConfig.name}</span>
+            <span className="font-bold text-white">{siteConfig.name}</span>
             {" "}— {t(siteConfig.tagline, siteConfig.bengaliTagline)}
           </span>
           <div className="flex items-center gap-5">
