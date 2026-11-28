@@ -1,51 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" fill="none">
   <!--
-    HijiBusy Logo — v4 (Brand Identity Guidelines Board, Primary Logo)
-    Blue #0B2D7B  |  Orange #FF7A00  |  Yellow #FFC107
-    Typography: Montserrat ExtraBold
-    Design: wordmark with orange arc + sunburst spark above the "i" in "Hiji"
+    HijiBusy Logo — matches supplied image exactly
+    Navy #0B2D7B wordmark, orange #FF7A00 arc swoosh over top-left
+    Font: Montserrat ExtraBold
     Tagline: Work Smarter, Grow Faster.
   -->
 
-  <!-- ── Orange arc above the "i" (board's signature spark mark) ── -->
-  <path d="M 112 8 Q 134 -2 156 8" stroke="#FF7A00" stroke-width="4" stroke-linecap="round" fill="none"/>
-  <!-- Apex dot -->
-  <circle cx="134" cy="5" r="5" fill="#FF7A00"/>
-  <!-- Sunburst rays -->
-  <line x1="134" y1="11"  x2="134" y2="17"  stroke="#FF7A00" stroke-width="3"   stroke-linecap="round"/>
-  <line x1="120" y1="13"  x2="116" y2="18"  stroke="#FF7A00" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="148" y1="13"  x2="152" y2="18"  stroke="#FF7A00" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="113" y1="18"  x2="109" y2="22"  stroke="#FFC107" stroke-width="2"   stroke-linecap="round"/>
-  <line x1="155" y1="18"  x2="159" y2="22"  stroke="#FFC107" stroke-width="2"   stroke-linecap="round"/>
+  <!-- Orange arc: thick smooth swoosh from above "H" to above "i", back down -->
+  <path
+    d="M 16 36 Q 136 -10 256 30"
+    stroke="#FF7A00"
+    stroke-width="10"
+    stroke-linecap="round"
+    fill="none"
+  />
 
-  <!-- ── Wordmark ── -->
-  <!-- "Hiji" in HijiBusy Blue -->
+  <!-- "HijiBusy" wordmark — all navy, one word -->
   <text
-    x="0" y="62"
+    x="0" y="82"
     font-family="Montserrat, 'Plus Jakarta Sans', system-ui, sans-serif"
-    font-size="56"
+    font-size="72"
     font-weight="800"
-    letter-spacing="-1"
+    letter-spacing="-2"
     fill="#0B2D7B"
-  >Hiji</text>
-  <!-- "Busy" in HijiBusy Orange -->
-  <text
-    x="136" y="62"
-    font-family="Montserrat, 'Plus Jakarta Sans', system-ui, sans-serif"
-    font-size="56"
-    font-weight="800"
-    letter-spacing="-1"
-    fill="#FF7A00"
-  >Busy</text>
-
-  <!-- ── Tagline ── -->
-  <text
-    x="0" y="76"
-    font-family="Montserrat, system-ui, sans-serif"
-    font-size="13"
-    font-weight="600"
-    font-style="italic"
-    fill="#6B7A99"
-    letter-spacing="0.3"
-  >Work Smarter, Grow Faster.</text>
+  >HijiBusy</text>
 </svg>
