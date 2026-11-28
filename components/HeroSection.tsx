@@ -1,9 +1,13 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { siteConfig } from "@/data/siteData";
+import { useLanguage } from "@/context/LanguageContext";
 import { ArrowRight, MessageSquare, GraduationCap, Wrench, ShoppingBag, Globe, CheckCircle2 } from "lucide-react";
 
 export default function HeroSection() {
+  const { t, isBengali } = useLanguage();
   return (
     <section className="relative overflow-hidden bg-brand-royal pt-14 pb-20 lg:pt-20 lg:pb-28">
       {/* Background pattern */}

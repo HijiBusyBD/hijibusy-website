@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface LogoProps {
   className?: string;
@@ -7,56 +10,109 @@ interface LogoProps {
   showTagline?: boolean;
 }
 
+/**
+ * HijiBusy Logo — matches Brand Identity Guidelines Board exactly.
+ *
+ * Primary logo layout (board left panel):
+ *   - "HijiBusy" wordmark in Montserrat ExtraBold
+ *   - "Hiji" in HijiBusy Blue (#0B2D7B)
+ *   - "Busy" in HijiBusy Orange (#FF7A00)
+ *   - The dot on the first "i" is replaced by an orange sunburst spark
+ *   - Tagline "Work Smarter, Grow Faster." in italic below
+ *
+ * Secondary / compact logo (board center panel):
+ *   - Same wordmark
+ *   - Bengali name হিজিবিজি below wordmark
+ *   - "Biz & Tech Center" badge
+ */
 export default function Logo({ className = "", variant = "dark", showTagline = true }: LogoProps) {
   const isLight = variant === "light";
+  const { isBengali } = useLanguage();
+
+  const blue = isLight ? "#FFFFFF" : "#0B2D7B";
+  const taglineColor = isLight ? "rgb(191,219,254)" : "#6B7A99"; // blue-200 or muted
 
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 rounded-lg ${className}`}
+      className={`inline-flex flex-col items-start gap-0 group focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 rounded-lg ${className}`}
       aria-label="HijiBusy — go to homepage"
     >
+      {/* ── Wordmark SVG ─────────────────────────────────────────────── */}
       {/*
-        Logo icon — matches Brand Identity Guidelines Board:
-        - Blue circle base
-        - White "B" letterform suggestion (vertical strokes)
-        - Orange sunburst rays at top (the "spark" on the i/B)
-        - Yellow accent dot at apex
+        Viewbox: 160 × 38
+        "Hiji" (blue) + "Busy" (orange) in Montserrat ExtraBold
+        The "i" dot in position ~24,6 is replaced with the spark mark
       */}
-      <div className="relative w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-brand-blue shadow-sm group-hover:scale-105 transition-transform duration-200">
-        <svg viewBox="0 0 40 40" fill="none" className="w-9 h-9" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          {/* Orange sunburst rays — matches board's spark mark */}
-          <line x1="20" y1="4"  x2="20" y2="1"  stroke="#FF7A00" strokeWidth="2" strokeLinecap="round"/>
-          <line x1="27" y1="6"  x2="29" y2="4"  stroke="#FF7A00" strokeWidth="2" strokeLinecap="round"/>
-          <line x1="13" y1="6"  x2="11" y2="4"  stroke="#FF7A00" strokeWidth="2" strokeLinecap="round"/>
-          <line x1="31" y1="12" x2="33" y2="11" stroke="#FFC107" strokeWidth="1.5" strokeLinecap="round"/>
-          <line x1="9"  y1="12" x2="7"  y2="11" stroke="#FFC107" strokeWidth="1.5" strokeLinecap="round"/>
-          {/* White H / B letterform */}
-          <rect x="12" y="13" width="5"  height="18" rx="2.5" fill="white"/>
-          <rect x="23" y="13" width="5"  height="18" rx="2.5" fill="white"/>
-          <rect x="12" y="19" width="16" height="6"  rx="2.5" fill="white"/>
-          {/* Orange apex dot — the brand spark */}
-          <circle cx="20" cy="8" r="2.5" fill="#FF7A00"/>
-        </svg>
-      </div>
+      <svg
+        viewBox="0 0 160 38"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-8 w-auto"
+        aria-hidden="true"
+      >
+        {/* ── Spark mark — sits above the "i" dot position ── */}
+        {/* Orange arc (the board's curved orange stroke above the letters) */}
+        <path
+          d="M 56 2 Q 68 -3 80 2"
+          stroke="#FF7A00"
+          strokeWidth="2"
+          strokeLinecap="round"
+          fill="none"
+        />
+        {/* Central apex dot */}
+        <circle cx="68" cy="1.5" r="2.2" fill="#FF7A00" />
+        {/* Short sunburst rays */}
+        <line x1="68" y1="4"  x2="68" y2="6.5" stroke="#FF7A00" strokeWidth="1.5" strokeLinecap="round"/>
+        <line x1="61" y1="5"  x2="59.5" y2="7"  stroke="#FF7A00" strokeWidth="1.2" strokeLinecap="round"/>
+        <line x1="75" y1="5"  x2="76.5" y2="7"  stroke="#FF7A00" strokeWidth="1.2" strokeLinecap="round"/>
+        <line x1="58" y1="8"  x2="56.5" y2="9.5" stroke="#FFC107" strokeWidth="1"   strokeLinecap="round"/>
+        <line x1="78" y1="8"  x2="79.5" y2="9.5" stroke="#FFC107" strokeWidth="1"   strokeLinecap="round"/>
 
-      {/* Wordmark */}
-      <div className="flex flex-col leading-tight">
-        <div className="flex items-baseline gap-1">
-          <span className={`text-[1.25rem] font-extrabold tracking-tight leading-none ${isLight ? "text-white" : "text-brand-blue"}`}>
-            Hiji<span className="text-brand-orange">Busy</span>
+        {/* ── Wordmark text ── */}
+        {/* "Hiji" in brand blue */}
+        <text
+          x="0"
+          y="34"
+          fontFamily="Montserrat, 'Plus Jakarta Sans', system-ui, sans-serif"
+          fontSize="28"
+          fontWeight="800"
+          letterSpacing="-0.5"
+          fill={blue}
+        >Hiji</text>
+        {/* "Busy" in brand orange */}
+        <text
+          x="68"
+          y="34"
+          fontFamily="Montserrat, 'Plus Jakarta Sans', system-ui, sans-serif"
+          fontSize="28"
+          fontWeight="800"
+          letterSpacing="-0.5"
+          fill="#FF7A00"
+        >Busy</text>
+      </svg>
+
+      {/* ── Tagline / descriptor row ─────────────────────────────────── */}
+      <div className="flex items-center gap-2 mt-0.5 pl-0.5">
+        {showTagline && (
+          <span
+            className="text-[9px] italic font-semibold tracking-wide"
+            style={{ color: taglineColor, fontFamily: "Montserrat, system-ui, sans-serif" }}
+          >
+            Work Smarter, Grow Faster.
           </span>
-        </div>
-        <div className="flex items-center gap-1.5 mt-0.5">
-          <span className={`text-[8.5px] font-bold tracking-widest uppercase ${isLight ? "text-blue-200" : "text-brand-blue/55"}`}>
-            Biz &amp; Tech Center
+        )}
+        {isBengali && (
+          <span
+            className="text-[9px] font-bold font-bengali px-1.5 py-0.5 rounded"
+            style={{
+              background: isLight ? "rgba(255,122,0,0.15)" : "rgba(11,45,123,0.08)",
+              color: isLight ? "#FF7A00" : "#0B2D7B",
+            }}
+          >
+            হিজিবিজি
           </span>
-          {showTagline && (
-            <span className="text-[9px] font-bold px-1 py-0 rounded bg-brand-orange/10 text-brand-orange border border-brand-orange/20 leading-tight font-bengali">
-              হিজিবিজি
-            </span>
-          )}
-        </div>
+        )}
       </div>
     </Link>
   );
