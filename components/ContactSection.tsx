@@ -122,7 +122,7 @@ export default function ContactSection() {
                       Guthia, Wazirpur, Barishal — 8531
                     </p>
                     <a
-                      href={`https://www.google.com/maps/search/${siteConfig.googleMapsQuery}`}
+                      href="https://maps.app.goo.gl/iRAoM7YFov5197mEA"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[11px] text-brand-blue font-semibold hover:underline mt-1 inline-block"
@@ -165,7 +165,7 @@ export default function ContactSection() {
                   Narayanpur Bazar Bus Stand, 1st Floor, Guthia, Wazirpur, Barishal — 8531
                 </p>
                 <a
-                  href="https://www.google.com/maps/search/Narayanpur+Bazar+Bus+Stand+Guthia+Wazirpur+Barishal"
+                  href="https://maps.app.goo.gl/iRAoM7YFov5197mEA"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="relative z-10 mt-2 text-[11px] font-bold text-brand-blue hover:underline"

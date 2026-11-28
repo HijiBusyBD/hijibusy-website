@@ -57,7 +57,7 @@ export const siteConfig = {
   email: "contact@hijibusy.com.bd",
   locationDisplay: "Narayanpur Bazar Bus Stand, 1st Floor, Guthia, Wazirpur, Barishal — 8531",
   locationShort: "Wazirpur, Barishal — 8531",
-  googleMapsQuery: "Narayanpur+Bazar+Bus+Stand+Guthia+Wazirpur+Barishal",
+  googleMapsQuery: "https://maps.app.goo.gl/iRAoM7YFov5197mEA",
   workingHours: "Saturday – Thursday: 9:00 AM – 9:00 PM | Friday: 3:00 PM – 9:00 PM",
 };
 
