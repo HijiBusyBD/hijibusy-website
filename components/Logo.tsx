@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface LogoProps {
   className?: string;
@@ -26,6 +27,10 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
   const isLight = variant === "light";
   const navyColor = isLight ? "#FFFFFF" : "#0B2D7B";
   const taglineColor = isLight ? "rgba(191,219,254,0.85)" : "#0B2D7B";
+  const { isBengali } = useLanguage();
+  const taglineText = isBengali
+    ? "কাজ হোক আরও সহজ, অগ্রগতি হোক আরও দ্রুত।"
+    : "Work Smarter, Grow Faster.";
 
   return (
     <Link
@@ -62,9 +67,11 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
           fontWeight="600"
           fontStyle="italic"
           letterSpacing="1"
+          textLength="704"
+          lengthAdjust="spacing"
           fill={taglineColor}
         >
-          Work Smarter, Grow Faster.
+          {taglineText}
         </text>
       )}
       </svg>
