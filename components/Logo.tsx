@@ -29,30 +29,23 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
       aria-label="HijiBusy — go to homepage"
     >
       {/*
-        Viewbox: 280 × 80
-        Text baseline at y=72, font-size=52.
-        Arc is a cubic bezier (C command) for the asymmetric rise-high-then-fall shape.
-
-        Arc path explanation:
-        M  8 42        — start: low-left, above the left stroke of "H"
-        C 40  0        — first control point: pulls the curve steeply upward
-          120  0       — second control point: holds the peak above "ji"
-          162 24       — end: above the capital "B", higher than the start
-
-        strokeWidth="4" — thin arc as seen in the image
+        Viewbox: 280 × 90
+        Arc: tall near-semicircle. Both ends at y≈38 (just above cap-height).
+        Peak at y=2 (high above letters). Spans from x=4 (left of H) to x=168 (above B).
+        strokeWidth=3.5 — medium-thin as in reference image.
       */}
       <svg
-        viewBox="0 0 280 80"
+        viewBox="0 0 280 90"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="h-10 w-auto"
         aria-hidden="true"
       >
-        {/* Orange arc — asymmetric cubic bezier */}
+        {/* Orange arc — tall semicircular arch over H through i */}
         <path
-          d="M 8 42 C 40 0, 120 0, 162 24"
+          d="M 4 38 C 4 2, 168 2, 168 38"
           stroke="#FF7A00"
-          strokeWidth="4"
+          strokeWidth="3.5"
           strokeLinecap="round"
           fill="none"
         />
@@ -60,7 +53,7 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
         {/* "HijiBusy" wordmark — all navy, one piece */}
         <text
           x="0"
-          y="72"
+          y="82"
           fontFamily="Montserrat, 'Plus Jakarta Sans', system-ui, sans-serif"
           fontSize="52"
           fontWeight="800"
@@ -69,10 +62,10 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
         >HijiBusy</text>
       </svg>
 
-      {/* Tagline — italic navy, medium size, matches image */}
+      {/* Tagline — italic navy, prominent size matching reference image */}
       {showTagline && (
         <span
-          className="text-[11px] italic font-semibold tracking-wide -mt-0.5 pl-0.5"
+          className="text-[13px] italic font-semibold tracking-wide mt-0.5 pl-0.5"
           style={{
             color: taglineColor,
             fontFamily: "Montserrat, system-ui, sans-serif",
