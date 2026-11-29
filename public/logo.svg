@@ -1,21 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" fill="none">
   <!--
-    HijiBusy Logo — matches supplied image exactly
-    Navy #0B2D7B wordmark, orange #FF7A00 arc swoosh over top-left
-    Font: Montserrat ExtraBold
-    Tagline: Work Smarter, Grow Faster.
+    HijiBusy Logo
+    Arc starts above the RIGHT bar of H, peaks above first "i" dot, ends just past "i".
+    Does NOT extend over "Busy".
   -->
 
-  <!-- Orange arc: thick smooth swoosh from above "H" to above "i", back down -->
+  <!-- Orange arc: short, tight, over H-to-i only -->
   <path
-    d="M 16 36 Q 136 -10 256 30"
+    d="M 38 30 Q 60 10 80 28"
     stroke="#FF7A00"
-    stroke-width="10"
+    stroke-width="8"
     stroke-linecap="round"
     fill="none"
   />
 
-  <!-- "HijiBusy" wordmark — all navy, one word -->
+  <!-- "HijiBusy" wordmark — all navy -->
   <text
     x="0" y="82"
     font-family="Montserrat, 'Plus Jakarta Sans', system-ui, sans-serif"

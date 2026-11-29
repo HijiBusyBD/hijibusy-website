@@ -38,23 +38,27 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
         aria-hidden="true"
       >
         {/*
-          Orange arc — thick smooth swoosh curving from above "H" (x≈12)
-          up to peak above the "i" dot (x≈110, y≈2), then back down to x≈210.
-          Matches the supplied logo image exactly.
+          Strategy: render "Hiji" and "Busy" separately so we know
+          the boundary between them. At fontSize=48, Montserrat ExtraBold:
+          "H"  ≈ 36px, "i" ≈ 16px, "j" ≈ 16px, "i" ≈ 16px  → "Hiji" ≈ 84px
+          "Busy" starts at x≈84.
+
+          The arc spans from above the RIGHT bar of "H" (x≈30)
+          to above the dot of the second "i" in "Hiji" (x≈78),
+          peaking at x≈54, y=4.
+          It sits entirely over "Hiji" and does not touch "Busy".
         */}
+
+        {/* Orange arc: H right-bar → second i dot, over "Hiji" only */}
         <path
-          d="M 14 30 Q 112 -4 210 26"
+          d="M 30 24 Q 54 4 78 22"
           stroke="#FF7A00"
-          strokeWidth="6.5"
+          strokeWidth="6"
           strokeLinecap="round"
           fill="none"
         />
 
-        {/*
-          "HijiBusy" wordmark — Montserrat ExtraBold, navy blue.
-          fontSize 48 fits within the 260-wide viewBox.
-          Baseline at y=70 gives enough room above for the arc.
-        */}
+        {/* "Hiji" in navy */}
         <text
           x="0"
           y="70"
@@ -63,7 +67,18 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
           fontWeight="800"
           letterSpacing="-1"
           fill={navyColor}
-        >HijiBusy</text>
+        >Hiji</text>
+
+        {/* "Busy" in navy, immediately after — x=84 estimated */}
+        <text
+          x="84"
+          y="70"
+          fontFamily="Montserrat, 'Plus Jakarta Sans', system-ui, sans-serif"
+          fontSize="48"
+          fontWeight="800"
+          letterSpacing="-1"
+          fill={navyColor}
+        >Busy</text>
       </svg>
 
       {/* Tagline below — italic, small */}
