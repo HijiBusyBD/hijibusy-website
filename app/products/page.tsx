@@ -15,6 +15,14 @@ export default function ProductsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
+  const categoryBnMap: Record<string, string> = {
+    "Computers & Laptops":          "কম্পিউটার ও ল্যাপটপ",
+    "Accessories & Peripherals":    "অ্যাক্সেসরিজ ও পেরিফেরাল",
+    "Networking & Server":          "নেটওয়ার্কিং ও সার্ভার",
+    "Tools & Components":           "টুলস ও কম্পোনেন্ট",
+    "Mobile & Gadgets":             "মোবাইল ও গ্যাজেট",
+  };
+
   const filteredProducts = catalog.filter((product) => {
     const matchesCategory = selectedCategory === "all" || product.categorySlug === selectedCategory;
     const matchesSearch =
@@ -74,9 +82,9 @@ export default function ProductsPage() {
                   selectedCategory === cat.slug
                     ? "bg-brand-royal text-white shadow-sm"
                     : "bg-blue-50 text-ink-body hover:bg-blue-100"
-                }`}
+                } ${isBengali ? "font-bengali" : ""}`}
               >
-                {cat.label}
+                {isBengali ? cat.labelBn : cat.label}
               </button>
             ))}
           </div>
@@ -104,12 +112,12 @@ export default function ProductsPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-semibold text-ink-muted bg-blue-50 px-2.5 py-0.5 rounded-md">
-                      {item.category}
+                    <span className={`text-[11px] font-semibold text-ink-muted bg-blue-50 px-2.5 py-0.5 rounded-md ${isBengali ? "font-bengali" : ""}`}>
+                      {isBengali ? (categoryBnMap[item.category] ?? item.category) : item.category}
                     </span>
                     {item.badge && (
                       <span className="text-[10px] font-bold text-brand-orange bg-orange-50 border border-orange-100 px-2 py-0.5 rounded-md">
-                        {item.badge}
+                        {t(item.badge, item.badge)}
                       </span>
                     )}
                   </div>
