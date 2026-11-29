@@ -11,6 +11,9 @@ out/
 .env
 .env.local
 .env.development.local
+
+# Build log scratch files
+build-*.txt
 .env.test.local
 .env.production.local
 
