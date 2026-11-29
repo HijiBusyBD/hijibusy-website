@@ -610,7 +610,9 @@ export interface CourseExtended {
   duration: string;
   schedule: string;
   description: string;
+  bengaliDescription?: string;
   modules: string[];
+  bengaliCurriculum?: string[];
   handsOnProject: string;
   prerequisites: string;
 }
@@ -625,6 +627,7 @@ export const allCourses: CourseExtended[] = [
     duration: "6 Weeks (12 Sessions)",
     schedule: "Friday & Saturday Evenings",
     description: "Move beyond buzzwords. Master prompt engineering, retrieval-augmented generation (RAG), local LLM execution, and AI tools to build practical automated business workflows.",
+    bengaliDescription: "AI-র প্রকৃত ব্যবহার শিখুন। Prompt Engineering, RAG, লোকাল LLM এবং AI টুল দিয়ে ব্যবহারিক ব্যবসায়িক ওয়ার্কফ্লো তৈরি করতে শিখুন।",
     modules: [
       "Module 1: Foundations of Machine Learning & Neural Networks",
       "Module 2: LLM Architecture, Prompting Techniques & Context Windows",
@@ -632,6 +635,14 @@ export const allCourses: CourseExtended[] = [
       "Module 4: Automating Document Analysis & Data Extraction with APIs",
       "Module 5: Building Autonomous Task Agents & Chatbots",
       "Module 6: Responsible AI, Prompt Security & Capstone Deployment",
+    ],
+    bengaliCurriculum: [
+      "মডিউল ১: মেশিন লার্নিং ও নিউরাল নেটওয়ার্কের ভিত্তি",
+      "মডিউল ২: LLM আর্কিটেকচার ও Prompt Engineering",
+      "মডিউল ৩: জেনারেটিভ কনটেন্ট, ছবি তৈরি ও মাল্টিমোডাল টুলস",
+      "মডিউল ৪: API দিয়ে ডকুমেন্ট বিশ্লেষণ ও ডেটা নিষ্কাশন",
+      "মডিউল ৫: স্বায়ত্তশাসিত Task Agent ও Chatbot তৈরি",
+      "মডিউল ৬: দায়িত্বশীল AI, Prompt নিরাপত্তা ও ক্যাপস্টোন",
     ],
     handsOnProject: "Build an end-to-end intelligent knowledge assistant for a business using open-source models.",
     prerequisites: "Basic computer familiarity and curiosity. No complex math required.",
@@ -645,6 +656,7 @@ export const allCourses: CourseExtended[] = [
     duration: "8 Weeks (16 Sessions)",
     schedule: "Two Evenings / Week",
     description: "Design, configure, and maintain scalable cloud architecture using Amazon Web Services. Hands-on experience with EC2, S3 storage, VPC networking, IAM security, and auto-scaling.",
+    bengaliDescription: "Amazon Web Services ব্যবহার করে স্কেলেবল ক্লাউড আর্কিটেকচার ডিজাইন ও পরিচালনা শিখুন। EC2, S3, VPC, IAM ও অটো-স্কেলিংয়ে হাতে-কলমে অভিজ্ঞতা নিন।",
     modules: [
       "Module 1: Virtualization, Data Centers & Cloud Value Proposition",
       "Module 2: Identity & Access Management (IAM) and Cloud Security",
@@ -652,6 +664,14 @@ export const allCourses: CourseExtended[] = [
       "Module 4: Object & Block Storage — S3, EBS & Cloud Backups",
       "Module 5: Virtual Private Cloud (VPC), Subnets, Route Tables & Gateways",
       "Module 6: Monitoring with CloudWatch, Cost Optimization & Exam Prep",
+    ],
+    bengaliCurriculum: [
+      "মডিউল ১: ভার্চুয়ালাইজেশন, ডেটা সেন্টার ও ক্লাউডের মূল্য",
+      "মডিউল ২: IAM ও ক্লাউড নিরাপত্তা ব্যবস্থাপনা",
+      "মডিউল ৩: EC2 ও Elastic Load Balancer দিয়ে স্কেলেবল কম্পিউট",
+      "মডিউল ৪: S3, EBS ও ক্লাউড ব্যাকআপ স্টোরেজ",
+      "মডিউল ৫: VPC, সাবনেট, রুট টেবিল ও গেটওয়ে",
+      "মডিউল ৬: CloudWatch মনিটরিং, খরচ অপ্টিমাইজেশন ও পরীক্ষা প্রস্তুতি",
     ],
     handsOnProject: "Deploy a high-availability, load-balanced web application across multiple AWS availability zones.",
     prerequisites: "Basic networking fundamentals and comfort with web concepts.",
@@ -665,6 +685,7 @@ export const allCourses: CourseExtended[] = [
     duration: "8 Weeks (16 Sessions)",
     schedule: "Saturday & Sunday Evenings",
     description: "The backbone of the modern internet. Master the Linux terminal, user permissions, systemd services, bash automation, Docker containers, and CI/CD pipelines.",
+    bengaliDescription: "আধুনিক ইন্টারনেটের মেরুদণ্ড। Linux টার্মিনাল, ব্যবহারকারী অনুমতি, bash অটোমেশন, Docker কন্টেইনার ও CI/CD পাইপলাইন আয়ত্ত করুন।",
     modules: [
       "Module 1: Linux Architecture, Directory Hierarchy & Essential CLI Tools",
       "Module 2: User Privileges, File Permissions (chmod/chown) & SSH Keys",
@@ -672,6 +693,14 @@ export const allCourses: CourseExtended[] = [
       "Module 4: Bash Shell Scripting & Server Automation Routines",
       "Module 5: Docker Fundamentals: Images, Containers & Dockerfiles",
       "Module 6: Git Collaborations & Basic GitHub Actions CI/CD Pipeline",
+    ],
+    bengaliCurriculum: [
+      "মডিউল ১: Linux আর্কিটেকচার ও প্রয়োজনীয় CLI টুলস",
+      "মডিউল ২: ব্যবহারকারী অনুমতি, chmod/chown ও SSH কী",
+      "মডিউল ৩: প্যাকেজ ম্যানেজার, Systemd সার্ভিস ও Cron জব",
+      "মডিউল ৪: Bash শেল স্ক্রিপটিং ও সার্ভার অটোমেশন",
+      "মডিউল ৫: Docker ইমেজ, কন্টেইনার ও Dockerfile",
+      "মডিউল ৬: Git সহযোগিতা ও GitHub Actions CI/CD পাইপলাইন",
     ],
     handsOnProject: "Containerize and deploy a full-stack microservice using Docker with automated health checks.",
     prerequisites: "Familiarity with general operating systems. Willingness to learn the command line.",
@@ -685,6 +714,7 @@ export const allCourses: CourseExtended[] = [
     duration: "6 Weeks (12 Sessions)",
     schedule: "Weekly Weekend Classes",
     description: "Understand how the physical and digital internet connects. Master the OSI model, TCP/IP, IPv4 subnetting, routers, managed switches, DNS, DHCP, and Wi-Fi security.",
+    bengaliDescription: "ফিজিক্যাল ও ডিজিটাল ইন্টারনেট কীভাবে সংযুক্ত তা বুঝুন। OSI মডেল, TCP/IP, IPv4 সাবনেটিং, রাউটার, সুইচ, DNS, DHCP ও Wi-Fi নিরাপত্তা শিখুন।",
     modules: [
       "Module 1: OSI 7-Layer Model & TCP/IP Protocol Suite",
       "Module 2: IPv4 Addressing, Subnetting & CIDR Calculation",
@@ -692,6 +722,14 @@ export const allCourses: CourseExtended[] = [
       "Module 4: Switch Configurations, VLANs & Trunking",
       "Module 5: Routing Protocols, NAT, Firewalls & Port Forwarding",
       "Module 6: Network Troubleshooting with Wireshark & Ping/Traceroute",
+    ],
+    bengaliCurriculum: [
+      "মডিউল ১: OSI ৭-স্তর মডেল ও TCP/IP প্রোটোকল সুইট",
+      "মডিউল ২: IPv4 অ্যাড্রেসিং, সাবনেটিং ও CIDR গণনা",
+      "মডিউল ৩: স্ট্রাকচার্ড ক্যাবলিং, UTP ক্রিম্পিং ও প্যাচ প্যানেল",
+      "মডিউল ৪: সুইচ কনফিগারেশন, VLAN ও ট্রাংকিং",
+      "মডিউল ৫: রাউটিং প্রোটোকল, NAT, ফায়ারওয়াল ও পোর্ট ফরওয়ার্ডিং",
+      "মডিউল ৬: Wireshark ও Ping/Traceroute দিয়ে নেটওয়ার্ক সমস্যা সমাধান",
     ],
     handsOnProject: "Build and patch a physical office network rack with dedicated VLANs and secure Wi-Fi access points.",
     prerequisites: "Open to anyone interested in computer hardware and network engineering.",
@@ -705,6 +743,7 @@ export const allCourses: CourseExtended[] = [
     duration: "4 Weeks (8 Sessions)",
     schedule: "Flexible Morning or Evening Slots",
     description: "The essential digital foundation for students, job applicants, and professionals. Learn efficient OS operation, Word document drafting, Excel analysis, safe browsing, and cloud storage.",
+    bengaliDescription: "শিক্ষার্থী, চাকরিপ্রার্থী ও পেশাদারদের জন্য ডিজিটাল ভিত্তি। OS ব্যবহার, Word, Excel, নিরাপদ ইন্টারনেট ও ক্লাউড স্টোরেজ শিখুন।",
     modules: [
       "Module 1: Hardware Essentials: CPU, RAM, SSD vs HDD, Ports & Peripherals",
       "Module 2: Windows 11 Navigation, File Management & Keyboard Shortcuts",
@@ -712,6 +751,14 @@ export const allCourses: CourseExtended[] = [
       "Module 4: Microsoft Excel / Google Sheets: Formulas, Sorting & Budgets",
       "Module 5: PowerPoint Presentations & Modern Slide Visuals",
       "Module 6: Internet Safety, Phishing Defense, Email Etiquette & Backups",
+    ],
+    bengaliCurriculum: [
+      "মডিউল ১: হার্ডওয়্যার পরিচিতি: CPU, RAM, SSD, পোর্ট ও পেরিফেরাল",
+      "মডিউল ২: Windows 11 পরিচালনা, ফাইল ব্যবস্থাপনা ও কিবোর্ড শর্টকাট",
+      "মডিউল ৩: Word প্রসেসিং: ফরম্যাটিং, রিপোর্ট ও সিভি তৈরি",
+      "মডিউল ৪: Excel / Google Sheets: ফর্মুলা, সর্টিং ও বাজেট",
+      "মডিউল ৫: PowerPoint প্রেজেন্টেশন ও আধুনিক স্লাইড ডিজাইন",
+      "মডিউল ৬: ইন্টারনেট নিরাপত্তা, ফিশিং প্রতিরোধ ও ইমেইল শিষ্টাচার",
     ],
     handsOnProject: "Draft and print a complete professional portfolio, resume, and automated budget spreadsheet.",
     prerequisites: "None! Perfect for complete beginners.",
@@ -725,6 +772,7 @@ export const allCourses: CourseExtended[] = [
     duration: "4 Weeks Hands-on Lab",
     schedule: "Friday Mornings",
     description: "Hands-on exploration of electronics, microcontrollers (ESP32 / Arduino), sensors, simple robotics, and introductory coding to ignite scientific creativity.",
+    bengaliDescription: "ইলেকট্রনিক্স, মাইক্রোকন্ট্রোলার (ESP32/Arduino), সেন্সর ও সিম্পল রোবোটিক্সের হাতে-কলমে অন্বেষণ — বৈজ্ঞানিক সৃজনশীলতা জাগানোর জন্য।",
     modules: [
       "Module 1: Electricity Basics: Circuits, Resistors, LEDs & Breadboards",
       "Module 2: Microcontroller Introduction (ESP32 / Arduino)",
@@ -732,6 +780,14 @@ export const allCourses: CourseExtended[] = [
       "Module 4: Controlling Motors & Servo Actuators",
       "Module 5: IoT Basics: Sending Sensor Data over Wi-Fi",
       "Module 6: Capstone Project Showcase & Maker Demo",
+    ],
+    bengaliCurriculum: [
+      "মডিউল ১: বিদ্যুতের মূল বিষয়: সার্কিট, রেজিস্টর, LED ও ব্রেডবোর্ড",
+      "মডিউল ২: মাইক্রোকন্ট্রোলার পরিচিতি (ESP32 / Arduino)",
+      "মডিউল ৩: সেন্সর ডেটা পড়া: তাপমাত্রা, দূরত্ব ও আলো",
+      "মডিউল ৪: মোটর ও সার্ভো অ্যাকচুয়েটর নিয়ন্ত্রণ",
+      "মডিউল ৫: IoT বেসিক: Wi-Fi দিয়ে সেন্সর ডেটা পাঠানো",
+      "মডিউল ৬: ক্যাপস্টোন প্রজেক্ট শোকেস ও মেকার ডেমো",
     ],
     handsOnProject: "Build an automated smart environmental sensor station that triggers an alarm or alert.",
     prerequisites: "Curious mind and enthusiasm for hands-on building.",
@@ -745,6 +801,7 @@ export const allCourses: CourseExtended[] = [
     duration: "6 Weeks (12 Sessions)",
     schedule: "Friday & Saturday Evenings",
     description: "Designed for college students and local youth who want to earn in USD from home. Build a real income stream on Fiverr and Upwork using graphic design, copywriting, data entry, and virtual assistant skills — global income without leaving Barishal.",
+    bengaliDescription: "কলেজ শিক্ষার্থী ও স্থানীয় তরুণদের জন্য — ঘরে বসেই USD আয় করুন। Fiverr ও Upwork-এ গ্রাফিক ডিজাইন, কপিরাইটিং, ডেটা এন্ট্রি ও ভার্চুয়াল অ্যাসিস্ট্যান্ট স্কিল দিয়ে বরিশাল থেকেই বৈশ্বিক আয় করুন।",
     modules: [
       "Module 1: The Freelancing Economy — Platforms, Mindset & Profile Setup",
       "Module 2: Graphic Design for Clients: Canva, Photoshop & Logo Work",
@@ -752,6 +809,14 @@ export const allCourses: CourseExtended[] = [
       "Module 4: Data Entry, Web Research & Virtual Assistant Packages",
       "Module 5: Client Communication, Proposal Writing & On-Time Delivery",
       "Module 6: Payment Setup: Payoneer, bKash, Bank Transfers & Tax Basics",
+    ],
+    bengaliCurriculum: [
+      "মডিউল ১: ফ্রিল্যান্সিং ইকোনমি — প্ল্যাটফর্ম, মানসিকতা ও প্রোফাইল সেটআপ",
+      "মডিউল ২: ক্লায়েন্টদের জন্য গ্রাফিক ডিজাইন: Canva, Photoshop ও লোগো",
+      "মডিউল ৩: কপিরাইটিং, SEO কনটেন্ট রাইটিং ও ব্লগ আর্টিকেল",
+      "মডিউল ৪: ডেটা এন্ট্রি, ওয়েব রিসার্চ ও ভার্চুয়াল অ্যাসিস্ট্যান্ট",
+      "মডিউল ৫: ক্লায়েন্ট যোগাযোগ, প্রপোজাল রাইটিং ও সময়মতো ডেলিভারি",
+      "মডিউল ৬: পেমেন্ট সেটআপ: Payoneer, বিকাশ ও ব্যাংক ট্রান্সফার",
     ],
     handsOnProject: "Launch a live Fiverr gig and win your first paid order within the course duration.",
     prerequisites: "Basic computer and internet skills. High motivation to earn independently.",
@@ -781,14 +846,14 @@ export interface CatalogProduct {
   warranty: string;
 }
 
-export const productCategories: { label: string; slug: "all" | ProductCategorySlug }[] = [
-  { label: "All Items", slug: "all" },
-  { label: "Computers & Peripherals", slug: "computers" },
-  { label: "Mobile Accessories", slug: "mobile-gadgets" },
-  { label: "Networking", slug: "networking" },
-  { label: "Server & Infrastructure", slug: "servers" },
-  { label: "Electronic Components", slug: "components" },
-  { label: "Tools & Tech Supplies", slug: "tools" },
+export const productCategories: { label: string; labelBn: string; slug: "all" | ProductCategorySlug }[] = [
+  { label: "All Items",                slug: "all",           labelBn: "সকল পণ্য" },
+  { label: "Computers & Peripherals",  slug: "computers",     labelBn: "কম্পিউটার ও পেরিফেরাল" },
+  { label: "Mobile Accessories",       slug: "mobile-gadgets",labelBn: "মোবাইল অ্যাক্সেসরিজ" },
+  { label: "Networking",               slug: "networking",    labelBn: "নেটওয়ার্কিং" },
+  { label: "Server & Infrastructure",  slug: "servers",       labelBn: "সার্ভার ও ইনফ্রাস্ট্রাকচার" },
+  { label: "Electronic Components",    slug: "components",    labelBn: "ইলেকট্রনিক কম্পোনেন্ট" },
+  { label: "Tools & Tech Supplies",    slug: "tools",         labelBn: "টুলস ও প্রযুক্তি সামগ্রী" },
 ];
 
 export const catalog: CatalogProduct[] = [
