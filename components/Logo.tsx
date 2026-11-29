@@ -29,31 +29,35 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
       aria-label="HijiBusy — go to homepage"
     >
       {/*
-        Viewbox: 280 × 90
-        Arc: tall near-semicircle. Both ends at y≈38 (just above cap-height).
-        Peak at y=2 (high above letters). Spans from x=4 (left of H) to x=168 (above B).
-        strokeWidth=3.5 — medium-thin as in reference image.
+        viewBox: 310 × 95
+        Font-size 52 → "HijiBusy" ≈ 295px wide at Montserrat ExtraBold
+        Text baseline y=88, leaving 36px above for the arc peak at y=4.
+        Arc: M 2 36 C 2 4, 200 4, 200 36
+          — both ends at y=36 (just above cap-line of 52px text ≈ cap-height ~37px)
+          — peak at y=4 (tall arch, well above letters)
+          — right end at x=200 ≈ above the "B" in "Busy" (≈67% of word width)
+        strokeWidth=3.5 — thin as in reference
       */}
       <svg
-        viewBox="0 0 280 90"
+        viewBox="0 0 310 95"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="h-10 w-auto"
         aria-hidden="true"
       >
-        {/* Orange arc — tall semicircular arch over H through i */}
+        {/* Orange arc — tall semicircular arch from left of H to above B */}
         <path
-          d="M 4 38 C 4 2, 168 2, 168 38"
+          d="M 2 36 C 2 4, 200 4, 200 36"
           stroke="#FF7A00"
           strokeWidth="3.5"
           strokeLinecap="round"
           fill="none"
         />
 
-        {/* "HijiBusy" wordmark — all navy, one piece */}
+        {/* "HijiBusy" wordmark — all navy */}
         <text
           x="0"
-          y="82"
+          y="88"
           fontFamily="Montserrat, 'Plus Jakarta Sans', system-ui, sans-serif"
           fontSize="52"
           fontWeight="800"
