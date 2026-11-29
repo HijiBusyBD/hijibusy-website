@@ -45,11 +45,17 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
         className="h-10 w-auto"
         aria-hidden="true"
       >
-        {/* Orange arc — spans from left of H to above the B in Busy */}
+        {/*
+          Asymmetric arc matching reference exactly:
+          - Starts at the right bar of "H" at cap-height level (x=28, y=36)
+          - Peaks high above the "i" dot (control points pull to y=0)
+          - Ends just above the "B" capital (x=108, y=20) — higher than start
+          - Left side steep, right side gentle — the brand swoosh shape
+        */}
         <path
-          d="M 2 36 C 2 4, 240 4, 240 36"
+          d="M 28 36 C 28 0, 90 0, 108 20"
           stroke="#FF7A00"
-          strokeWidth="3.5"
+          strokeWidth="4"
           strokeLinecap="round"
           fill="none"
         />
