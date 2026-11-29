@@ -33,12 +33,12 @@ export default function CategoryCards() {
             {t("Integrated Business & Technology Center", "সমন্বিত ব্যবসা ও প্রযুক্তি কেন্দ্র")}
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-royal tracking-tight">
-            {t("Four Core Pillars. One Destination.", "চারটি মূল স্তম্ভ। একটি গন্তব্য।")}
+            {t("Four Core Pillars. One Destination.", "এক ঠিকানায় চারটি সেবা, সম্ভাবনার নতুন দিগন্ত।")}
           </h2>
           <p className={`text-base text-ink-muted mt-3 leading-relaxed ${isBengali ? "font-bengali" : ""}`}>
             {t(
               "HijiBusy brings together technology retail, hardware repair, practical education, and citizen digital services to empower individuals and businesses across Bangladesh.",
-              "হিজিবিজি প্রযুক্তি রিটেইল, হার্ডওয়্যার মেরামত, ব্যবহারিক শিক্ষা এবং নাগরিক ডিজিটাল সেবাকে একত্রিত করে সারা বাংলাদেশে ব্যক্তি ও ব্যবসায়ীদের ক্ষমতায়ন করে।"
+              "হিজিবিজি একই জায়গায় নিয়ে এসেছে প্রযুক্তিপণ্যের বিক্রয়, কম্পিউটার ও ইলেকট্রনিকস মেরামত, ব্যবহারিক প্রযুক্তি শিক্ষা এবং প্রয়োজনীয় ডিজিটাল সেবা। ব্যক্তি, শিক্ষার্থী, পরিবার ও ব্যবসাপ্রতিষ্ঠানের দৈনন্দিন প্রয়োজন মেটানোই আমাদের লক্ষ্য।"
             )}
           </p>
         </div>

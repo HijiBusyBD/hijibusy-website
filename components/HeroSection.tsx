@@ -80,7 +80,7 @@ export default function HeroSection() {
             <p className={`text-lg text-blue-100 leading-relaxed max-w-2xl mx-auto lg:mx-0 ${isBengali ? "font-bengali" : ""}`}>
               {t(
                 siteConfig.heroSubheadline,
-                "প্রযুক্তি পণ্য, আইটি সার্ভিস, হাতে-কলমে ট্রেনিং, ডিজিটাল সহায়তা এবং তাজা খাবার — সবকিছু বরিশালে এক ছাদের নিচে।"
+                siteConfig.bengaliHeroSubheadline ?? "প্রযুক্তিপণ্য, কম্পিউটার ও আইটি সেবা, হাতে-কলমে প্রযুক্তি প্রশিক্ষণ, অনলাইন সেবা এবং নিত্যপ্রয়োজনীয় পণ্য--সবকিছু একই ছাদের নিচে।"
               )}
             </p>
 
@@ -91,7 +91,7 @@ export default function HeroSection() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm shadow-glowOrange transition-all duration-200 hover:-translate-y-0.5"
               >
                 <GraduationCap className="w-4 h-4" />
-                <span>{t("Explore Training", "ট্রেনিং দেখুন")}</span>
+                <span>{t("Explore Training", "প্রশিক্ষণ কার্যক্রম দেখুন")}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
