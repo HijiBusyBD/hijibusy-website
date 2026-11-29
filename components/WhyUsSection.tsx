@@ -26,22 +26,22 @@ export default function WhyUsSection() {
             <span className="text-xs font-bold text-brand-sky uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-md border border-brand-sky/20 inline-block">
               {t("Why HijiBusy?", "কেন হিজিবিজি?")}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-royalDark tracking-tight leading-tight">
+            <h2 className={`text-3xl sm:text-4xl font-extrabold text-brand-royalDark tracking-tight leading-tight ${isBengali ? "font-bengali" : ""}`}>
               {t(
                 "Designed Around Real People and Practical Needs",
-                "বাস্তব মানুষের বাস্তব চাহিদাকে কেন্দ্র করে গড়া"
+                "মানুষের প্রয়োজনকে গুরুত্ব দিয়েই হিজিবিজির যাত্রা।"
               )}
             </h2>
             <p className={`text-ink-muted text-base leading-relaxed ${isBengali ? "font-bengali" : ""}`}>
               {t(
                 "We started HijiBusy because technology in Bangladesh is often too theoretical, scattered across untrustworthy shops, or overly complex.",
-                "আমরা হিজিবিজি শুরু করেছি কারণ বাংলাদেশে প্রযুক্তি সেবা প্রায়ই খুব তাত্ত্বিক, অবিশ্বস্ত দোকানে ছড়িয়ে-ছিটিয়ে বা অতিরিক্ত জটিল।"
+                "প্রযুক্তি, শিক্ষা ও প্রয়োজনীয় সেবা পেতে মানুষকে যেন এক জায়গা থেকে আরেক জায়গায় ছুটতে না হয়—এই ভাবনা থেকেই হিজিবিজির উদ্যোগ।"
               )}
             </p>
             <p className={`text-ink-muted text-sm leading-relaxed ${isBengali ? "font-bengali" : ""}`}>
               {t(
                 "By combining genuine hardware, transparent repairs, industry-level skill coaching, and everyday digital services in one modern center, we provide a hub you can depend on.",
-                "আসল হার্ডওয়্যার, স্বচ্ছ মেরামত, শিল্পমানের দক্ষতা প্রশিক্ষণ এবং দৈনন্দিন ডিজিটাল সেবাকে একটি আধুনিক কেন্দ্রে একত্রিত করে আমরা এমন একটি গন্তব্য তৈরি করেছি যার উপর আপনি নির্ভর করতে পারবেন।"
+                "আমরা চাই, নির্ভরযোগ্য প্রযুক্তিপণ্য, স্বচ্ছ মেরামত সেবা, ব্যবহারিক প্রশিক্ষণ এবং দৈনন্দিন ডিজিটাল সহায়তা একই জায়গায় পৌঁছে দিতে।"
               )}
             </p>
             <div className="pt-3">
@@ -73,8 +73,12 @@ export default function WhyUsSection() {
                 <div className="w-12 h-12 rounded-xl bg-white border border-blue-100 flex items-center justify-center mb-4 shadow-sm">
                   {whyIconMap[item.icon] ?? <ShieldCheck className="w-6 h-6 text-brand-royal" />}
                 </div>
-                <h3 className="text-base font-bold text-brand-royalDark mb-2">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">{item.description}</p>
+                <h3 className={`text-base font-bold text-brand-royalDark mb-2 ${isBengali ? "font-bengali" : ""}`}>
+                  {isBengali ? (item.bengaliTitle ?? item.title) : item.title}
+                </h3>
+                <p className={`text-xs sm:text-sm text-ink-muted leading-relaxed ${isBengali ? "font-bengali" : ""}`}>
+                  {isBengali ? (item.bengaliDescription ?? item.description) : item.description}
+                </p>
               </div>
             ))}
           </div>

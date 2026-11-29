@@ -17,15 +17,15 @@ export default function TrainingSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="max-w-2xl">
             <span className="text-xs font-bold text-brand-sky uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-md border border-brand-sky/20 inline-block mb-3">
-              {t("Learn Skills That Pay — Locally & Globally", "শিখুন — স্থানীয় ও বৈশ্বিক দক্ষতা")}
+              {t("Learn Skills That Pay — Locally & Globally", "হাতে-কলমে প্রযুক্তি শিক্ষা")}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-royalDark tracking-tight">
-              {t("From Barishal to the World", "বরিশাল থেকে বিশ্বে")}
+            <h2 className={`text-3xl sm:text-4xl font-extrabold text-brand-royalDark tracking-tight ${isBengali ? "font-bengali" : ""}`}>
+              {t("From Barishal to the World", "বরিশাল থেকে বিশ্বমঞ্চে")}
             </h2>
             <p className={`text-base text-ink-muted mt-2 ${isBengali ? "font-bengali" : ""}`}>
               {t(
                 "Built for SSC/HSC students and local youth. Skills that earn globally — from freelancing and AI to cloud engineering — all taught with real equipment in Wazirpur, Barishal.",
-                "এসএসসি/এইচএসি শিক্ষার্থী ও স্থানীয় তরুণদের জন্য। ফ্রিল্যান্সিং থেকে AI ও ক্লাউড — বাস্তব যন্ত্রপাতিতে হাতে-কলমে শিক্ষা, বরিশালে বসেই বৈশ্বিক আয়।"
+                "SSC ও HSC শিক্ষার্থী, কলেজপড়ুয়া, চাকরিপ্রার্থী এবং প্রযুক্তিতে আগ্রহী সবার জন্য হাতে-কলমে প্রশিক্ষণের সুযোগ। ফ্রিল্যান্সিং, AI ও ক্লাউড—নিজের আগ্রহ ও লক্ষ্য অনুযায়ী দক্ষতা গড়ে তুলুন।"
               )}
             </p>
           </div>
@@ -56,17 +56,17 @@ export default function TrainingSection() {
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-brand-royalDark leading-snug mb-1">
-                  {course.title}
+                <h3 className={`text-lg font-bold text-brand-royalDark leading-snug mb-1 ${isBengali ? "font-bengali" : ""}`}>
+                  {isBengali ? (course.bengaliName ?? course.title) : course.title}
                 </h3>
-                {course.bengaliName && (
+                {course.bengaliName && !isBengali && (
                   <p className="text-xs font-medium text-brand-orange mb-3 font-bengali">
                     {course.bengaliName}
                   </p>
                 )}
 
-                <p className="text-xs text-ink-muted leading-relaxed mb-4">
-                  {course.description}
+                <p className={`text-xs text-ink-muted leading-relaxed mb-4 ${isBengali ? "font-bengali" : ""}`}>
+                  {isBengali ? (course.bengaliDescription ?? course.description) : course.description}
                 </p>
 
                 <div className="flex items-center gap-4 text-[11px] text-ink-muted mb-4 pb-4 border-b border-blue-50">
@@ -83,10 +83,10 @@ export default function TrainingSection() {
                 <div className="space-y-1.5 mb-6 text-[11px] text-ink-muted">
                   <div className="font-semibold text-ink-body text-xs flex items-center gap-1 mb-2">
                     <Sparkles className="w-3 h-3 text-brand-sky" />
-                    <span>{t("What You Will Build:", "আপনি যা তৈরি করবেন:")}</span>
+                    <span>{t("What You Will Build:", "আপনি যা শিখবেন:")}</span>
                   </div>
-                  {course.curriculum.slice(0, 3).map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-1.5">
+                  {(isBengali ? (course.bengaliCurriculum ?? course.curriculum) : course.curriculum).slice(0, 3).map((item, idx) => (
+                    <div key={idx} className={`flex items-start gap-1.5 ${isBengali ? "font-bengali" : ""}`}>
                       <CheckCircle className="w-3 h-3 text-emerald-500 mt-0.5 flex-shrink-0" />
                       <span>{item}</span>
                     </div>
