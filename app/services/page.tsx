@@ -135,7 +135,7 @@ export default function ServicesPage() {
             ].map((s) => (
               <div key={s.step} className="p-5 rounded-2xl bg-surface-page border border-blue-50 space-y-2">
                 <span className={`text-xs font-bold font-mono px-2 py-0.5 rounded ${s.color}`}>
-                  Step {s.step}
+                  {t(`Step ${s.step}`, `ধাপ ${s.step}`)}
                 </span>
                 <h3 className="text-sm font-bold text-brand-royal">{s.title}</h3>
                 <p className={`text-xs text-ink-muted leading-relaxed ${isBengali ? "font-bengali" : ""}`}>{s.desc}</p>
@@ -161,12 +161,12 @@ export default function ServicesPage() {
                     {service.icon === "wifi"       && <Wifi       className="w-6 h-6 text-blue-600" />}
                     {service.icon === "printer"    && <Printer    className="w-6 h-6 text-emerald-600" />}
                   </div>
-                  <span className="text-[11px] font-semibold text-brand-blue bg-blue-50 px-2 py-0.5 rounded font-bengali">
+                  <span className={`text-[11px] font-semibold text-brand-blue bg-blue-50 px-2 py-0.5 rounded font-bengali ${isBengali ? "hidden" : ""}`}>
                     {service.bengaliTitle}
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-brand-royal mb-2">
+                <h3 className={`text-lg font-bold text-brand-royal mb-2 ${isBengali ? "font-bengali" : ""}`}>
                   {isBengali ? service.bengaliTitle : service.title}
                 </h3>
                 <p className="text-xs text-ink-muted leading-relaxed mb-4">{service.description}</p>

@@ -45,13 +45,13 @@ export default function TrainingPage() {
             <span>•</span>
             <span className="font-bengali text-brand-blue">হিজিবিজি</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-brand-royal tracking-tight">
-            {t("Practical Skills for the Future of Tech", "ভবিষ্যতের প্রযুক্তির জন্য বাস্তব দক্ষতা")}
+          <h1 className={`text-4xl sm:text-5xl font-extrabold text-brand-royal tracking-tight ${isBengali ? "font-bengali" : ""}`}>
+            {t("Practical Skills for the Future of Tech", "বরিশাল থেকে বিশ্বমঞ্চে — প্রযুক্তিগত দক্ষতা গড়ুন আজই।")}
           </h1>
-          <p className="text-base text-ink-muted leading-relaxed">
+          <p className={`text-base text-ink-muted leading-relaxed ${isBengali ? "font-bengali" : ""}`}>
             {t(
               "We reject passive slide reading. Our training center gives you access to real hardware rigs, Linux command lines, live cloud sandboxes, and modern generative AI toolsets.",
-              "আমরা শুধু স্লাইড দেখানোতে বিশ্বাস করি না। আমাদের ট্রেনিং সেন্টারে আছে বাস্তব হার্ডওয়্যার ল্যাব, লিনাক্স কমান্ড লাইন, লাইভ ক্লাউড স্যান্ডবক্স এবং আধুনিক AI টুলসেট।"
+              "SSC ও HSC শিক্ষার্থী, কলেজপড়ুয়া, চাকরিপ্রার্থী এবং প্রযুক্তিতে আগ্রহী সবার জন্য হাতে-কলমে প্রশিক্ষণের সুযোগ। কম্পিউটার শিক্ষা থেকে শুরু করে ফ্রিল্যান্সিং, AI ও ক্লাউড — নিজের আগ্রহ ও লক্ষ্য অনুযায়ী দক্ষতা গড়ে তুলুন।"
             )}
           </p>
         </div>
@@ -126,9 +126,15 @@ export default function TrainingPage() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-brand-royal mb-1">{course.title}</h3>
-                  <p className="text-xs font-semibold text-brand-orange mb-3 font-bengali">{course.bengaliTitle}</p>
-                  <p className="text-xs sm:text-sm text-ink-muted leading-relaxed mb-6">{course.description}</p>
+                  <h3 className={`text-xl font-bold text-brand-royal mb-1 ${isBengali ? "font-bengali" : ""}`}>
+                    {isBengali ? (course.bengaliTitle ?? course.title) : course.title}
+                  </h3>
+                  {!isBengali && course.bengaliTitle && (
+                    <p className="text-xs font-semibold text-brand-orange mb-3 font-bengali">{course.bengaliTitle}</p>
+                  )}
+                  <p className={`text-xs sm:text-sm text-ink-muted leading-relaxed mb-6 ${isBengali ? "font-bengali" : ""}`}>
+                    {isBengali ? (course.bengaliDescription ?? course.description) : course.description}
+                  </p>
 
                   <div className="bg-surface-page rounded-2xl p-4 mb-6 border border-blue-50">
                     <p className="text-xs font-bold text-brand-royal mb-2.5 flex items-center gap-1.5">
@@ -136,8 +142,8 @@ export default function TrainingPage() {
                       <span>{t("Syllabus Modules:", "কোর্স মডিউল:")}</span>
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-ink-muted">
-                      {course.modules.map((mod, i) => (
-                        <div key={i} className="flex items-start gap-1.5">
+                      {(isBengali ? (course.bengaliCurriculum ?? course.modules) : course.modules).map((mod, i) => (
+                        <div key={i} className={`flex items-start gap-1.5 ${isBengali ? "font-bengali" : ""}`}>
                           <CheckCircle2 className="w-3 h-3 text-emerald-500 mt-0.5 flex-shrink-0" />
                           <span>{mod}</span>
                         </div>
