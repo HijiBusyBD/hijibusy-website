@@ -450,7 +450,9 @@ export interface ServiceDetail {
   bengaliTitle: string;
   icon: string;
   description: string;
+  bengaliDescription?: string;
   capabilities: string[];
+  bengaliCapabilities?: string[];
   turnaround: string;
 }
 
@@ -461,12 +463,20 @@ export const servicesList: ServiceDetail[] = [
     bengaliTitle: "কম্পিউটার ও ল্যাপটপ সার্ভিসিং",
     icon: "laptop",
     description: "Comprehensive chip-level motherboards, display hinge repairs, broken screen replacements, thermal servicing, and keyboard repairs for all major laptop brands.",
+    bengaliDescription: "সব প্রধান ব্র্যান্ডের ল্যাপটপের চিপ-লেভেল মাদারবোর্ড মেরামত, ডিসপ্লে হিঞ্জ, স্ক্রিন পরিবর্তন, তাপ নিয়ন্ত্রণ সার্ভিস ও কিবোর্ড মেরামত।",
     capabilities: [
       "Chip-level motherboard repair & short-circuit fixing",
       "Screen / LCD replacement (FHD, IPS, OLED)",
       "Battery replacement & charging port DC-jack fixes",
       "Broken hinge re-fabrication & body overhaul",
       "Full internal dust cleaning & thermal paste re-application",
+    ],
+    bengaliCapabilities: [
+      "চিপ-লেভেল মাদারবোর্ড মেরামত ও শর্ট-সার্কিট সমাধান",
+      "স্ক্রিন / এলসিডি পরিবর্তন (FHD, IPS, OLED)",
+      "ব্যাটারি ও চার্জিং পোর্ট DC-জ্যাক মেরামত",
+      "ভাঙা হিঞ্জ পুনর্নির্মাণ ও বডি ওভারহল",
+      "সম্পূর্ণ ভেতর পরিষ্কার ও থার্মাল পেস্ট প্রতিস্থাপন",
     ],
     turnaround: "Same-Day to 48 Hours",
   },
@@ -476,12 +486,20 @@ export const servicesList: ServiceDetail[] = [
     bengaliTitle: "মোবাইল ডিভাইস সার্ভিসিং",
     icon: "smartphone",
     description: "Expert diagnostics and repairs for smartphones and tablets. Screen replacements, battery swaps, audio issues, and water damage recovery.",
+    bengaliDescription: "স্মার্টফোন ও ট্যাবলেটের দক্ষ ডায়াগনস্টিক ও মেরামত। স্ক্রিন পরিবর্তন, ব্যাটারি বদল, অডিও সমস্যা ও পানিজনিত ক্ষতি সমাধান।",
     capabilities: [
       "Original display and touch-digitizer replacement",
       "High-capacity battery replacements with health warranty",
       "Charging port, speaker, mic & camera module repairs",
       "OS boot-loop recovery, software flashing & unlocking",
       "Micro-soldering & logic board troubleshooting",
+    ],
+    bengaliCapabilities: [
+      "অরিজিনাল ডিসপ্লে ও টাচ-ডিজিটাইজার পরিবর্তন",
+      "উচ্চ ক্ষমতার ব্যাটারি প্রতিস্থাপন",
+      "চার্জিং পোর্ট, স্পিকার, মাইক ও ক্যামেরা মডিউল মেরামত",
+      "OS বুট-লুপ রিকভারি, সফটওয়্যার ফ্ল্যাশিং ও আনলক",
+      "মাইক্রো-সোল্ডারিং ও লজিক বোর্ড সমস্যা সমাধান",
     ],
     turnaround: "2 to 24 Hours",
   },
@@ -491,12 +509,20 @@ export const servicesList: ServiceDetail[] = [
     bengaliTitle: "হার্ডওয়্যার সমস্যা সমাধান ও আপগ্রেড",
     icon: "cpu",
     description: "System slowing down? We diagnose bottleneck components and provide certified SSD speed upgrades, RAM expansions, power supply replacements, and GPU installations.",
+    bengaliDescription: "কম্পিউটার ধীর হয়ে গেছে? আমরা বটলনেক কম্পোনেন্ট শনাক্ত করে SSD আপগ্রেড, RAM বৃদ্ধি, পাওয়ার সাপ্লাই পরিবর্তন ও GPU ইনস্টলেশন করি।",
     capabilities: [
       "HDD to ultra-fast NVMe/SATA SSD migration with zero data loss",
       "RAM capacity & dual-channel speed upgrades",
       "Power Supply (PSU) testing & replacement",
       "BIOS chip flashing & CMOS battery replacement",
       "Custom PC assembly & cable management",
+    ],
+    bengaliCapabilities: [
+      "HDD থেকে NVMe/SATA SSD মাইগ্রেশন — ডেটা ক্ষতি ছাড়াই",
+      "RAM ক্যাপাসিটি বৃদ্ধি ও ডুয়াল-চ্যানেল আপগ্রেড",
+      "পাওয়ার সাপ্লাই (PSU) পরীক্ষা ও পরিবর্তন",
+      "BIOS চিপ ফ্ল্যাশিং ও CMOS ব্যাটারি প্রতিস্থাপন",
+      "কাস্টম পিসি অ্যাসেম্বলি ও ক্যাবল ম্যানেজমেন্ট",
     ],
     turnaround: "Same-Day Service",
   },
@@ -506,12 +532,20 @@ export const servicesList: ServiceDetail[] = [
     bengaliTitle: "সফটওয়্যার ইনস্টলেশন ও কনফিগারেশন",
     icon: "terminal",
     description: "Clean OS installations, driver optimization, software configurations, data recovery, malware removal, and essential productivity suites.",
+    bengaliDescription: "পরিষ্কার OS ইনস্টলেশন, ড্রাইভার অপ্টিমাইজেশন, সফটওয়্যার কনফিগারেশন, ডেটা রিকভারি ও ম্যালওয়্যার অপসারণ।",
     capabilities: [
       "Genuine Windows 10/11 & Linux distributions setup",
       "Virus, spyware, adware & ransomware deep removal",
       "Accidentally formatted partition data recovery",
       "Accounting, engineering & graphics suite installation",
       "Automated system backup & cloud synchronization setup",
+    ],
+    bengaliCapabilities: [
+      "অরিজিনাল Windows 10/11 ও Linux সেটআপ",
+      "ভাইরাস, স্পাইওয়্যার ও র‍্যানসমওয়্যার গভীর অপসারণ",
+      "ভুলবশত ফরম্যাট হওয়া পার্টিশন থেকে ডেটা রিকভারি",
+      "অ্যাকাউন্টিং, ইঞ্জিনিয়ারিং ও গ্রাফিক্স সফটওয়্যার ইনস্টলেশন",
+      "স্বয়ংক্রিয় সিস্টেম ব্যাকআপ ও ক্লাউড সিঙ্ক্রোনাইজেশন সেটআপ",
     ],
     turnaround: "1 to 3 Hours",
   },
@@ -521,12 +555,20 @@ export const servicesList: ServiceDetail[] = [
     bengaliTitle: "নেটওয়ার্কিং ও আইটি সাপোর্ট",
     icon: "wifi",
     description: "Reliable internet and local network setups for homes, retail shops, coaching centers, and offices. Wi-Fi dead-zone elimination and secure firewall configs.",
+    bengaliDescription: "বাড়ি, দোকান, কোচিং সেন্টার ও অফিসের জন্য নির্ভরযোগ্য ইন্টারনেট ও নেটওয়ার্ক সেটআপ। Wi-Fi ডেড-জোন দূর করা ও নিরাপদ ফায়ারওয়াল কনফিগারেশন।",
     capabilities: [
       "Router, access point & range extender configuration",
       "Office LAN structured cabling & RJ45 termination",
       "Bandwidth management, QoS & guest Wi-Fi segregation",
       "Network Attached Storage (NAS) & file sharing setup",
       "On-site emergency network troubleshooting",
+    ],
+    bengaliCapabilities: [
+      "রাউটার, অ্যাক্সেস পয়েন্ট ও রেঞ্জ এক্সটেন্ডার কনফিগারেশন",
+      "অফিস LAN ক্যাবলিং ও RJ45 টার্মিনেশন",
+      "ব্যান্ডউইথ ম্যানেজমেন্ট, QoS ও গেস্ট Wi-Fi আলাদা করা",
+      "নেটওয়ার্ক অ্যাটাচড স্টোরেজ (NAS) ও ফাইল শেয়ারিং সেটআপ",
+      "অন-সাইট জরুরি নেটওয়ার্ক সমস্যা সমাধান",
     ],
     turnaround: "On-Site Scheduled",
   },
@@ -536,12 +578,20 @@ export const servicesList: ServiceDetail[] = [
     bengaliTitle: "প্রিন্টার ও পেরিফেরাল সার্ভিস",
     icon: "printer",
     description: "Keep your document workflow moving. Servicing for laser printers, ink-tank printers, scanners, barcode readers, and receipt printers.",
+    bengaliDescription: "আপনার ডকুমেন্ট ওয়ার্কফ্লো চালু রাখুন। লেজার প্রিন্টার, ইঙ্ক-ট্যাংক প্রিন্টার, স্ক্যানার, বারকোড রিডার ও রিসিট প্রিন্টার সার্ভিসিং।",
     capabilities: [
       "Ink-tank head cleaning, unclogging & pipe priming",
       "Laserjet toner refilling, drum & blade replacement",
       "Paper jam fixing & roller replacement",
       "Network printer sharing across multiple office computers",
       "Scanner & POS peripheral driver integration",
+    ],
+    bengaliCapabilities: [
+      "ইঙ্ক-ট্যাংক হেড পরিষ্কার ও আনক্লগিং",
+      "লেজারজেট টোনার রিফিলিং, ড্রাম ও ব্লেড পরিবর্তন",
+      "পেপার জ্যাম ঠিক করা ও রোলার পরিবর্তন",
+      "একাধিক অফিস কম্পিউটারে নেটওয়ার্ক প্রিন্টার শেয়ারিং",
+      "স্ক্যানার ও POS পেরিফেরাল ড্রাইভার ইন্টিগ্রেশন",
     ],
     turnaround: "Same-Day to 24 Hours",
   },

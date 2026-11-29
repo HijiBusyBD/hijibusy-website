@@ -31,6 +31,13 @@ const digitalOfferings = [
       "National ID (NID) correction & voter re-registration assistance",
       "Utility bill payments, municipal taxes & online challan generation",
     ],
+    capabilitiesBn: [
+      "সরকারি ও বেসরকারি বিশ্ববিদ্যালয়ে ভর্তি আবেদন",
+      "সরকারি চাকরির (BPSC, ব্যাংক, মন্ত্রণালয়) অনলাইন ফর্ম পূরণ",
+      "ই-পাসপোর্ট আবেদন জমা ও অ্যাপয়েন্টমেন্ট বুকিং",
+      "জাতীয় পরিচয়পত্র (NID) সংশোধন ও ভোটার পুনর্নিবন্ধন সহায়তা",
+      "ইউটিলিটি বিল, পৌরকর ও অনলাইন চালান পরিশোধ",
+    ],
   },
   {
     id: "doc-prep",
@@ -45,6 +52,13 @@ const digitalOfferings = [
       "Legal deed, affidavit & tenancy agreement typing",
       "Bangla (Bijoy & Avro) and English high-speed accurate typing",
       "Thesis, research paper & project report professional formatting",
+    ],
+    capabilitiesBn: [
+      "আধুনিক ATS-বান্ধব CV ও রেজুমে ডিজাইন",
+      "কভার লেটার, চাকরির আবেদনপত্র ও ছুটির দরখাস্ত",
+      "দলিল, হলফনামা ও ভাড়াচুক্তি টাইপিং",
+      "বাংলা (বিজয় ও অভ্র) ও ইংরেজি দ্রুত ও নির্ভুল টাইপিং",
+      "থিসিস, গবেষণাপত্র ও প্রকল্প রিপোর্ট ফরম্যাটিং",
     ],
   },
   {
@@ -61,6 +75,13 @@ const digitalOfferings = [
       "Spiral, comb, and hard-cover book binding",
       "Hot-laminating for certificates, cards & documents up to A3",
     ],
+    capabilitiesBn: [
+      "উচ্চ-গতির মনোক্রোম লেজার প্রিন্টিং ও ফটোকপি",
+      "উচ্চ রেজ্যুলেশনের রঙিন ডকুমেন্ট প্রিন্টিং",
+      "বহু-পৃষ্ঠা ডকুমেন্ট ও বই স্ক্যানিং (PDF/JPEG)",
+      "স্পাইরাল, কম্ব ও হার্ড-কভার বাঁধাই",
+      "সার্টিফিকেট, কার্ড ও A3 পর্যন্ত লেমিনেশন",
+    ],
   },
   {
     id: "photo-print",
@@ -75,6 +96,13 @@ const digitalOfferings = [
       "Instant digital photo capture with studio lighting",
       "High-gloss waterproof photographic paper printing",
       "Digital soft-copy sent directly to your WhatsApp or email",
+    ],
+    capabilitiesBn: [
+      "অফিসিয়াল বায়োমেট্রিক পাসপোর্ট সাইজ ছবি (সাদা/নীল ব্যাকগ্রাউন্ড)",
+      "চাকরির আবেদনের স্ট্যাম্প সাইজ ও কাস্টম ক্রপ",
+      "স্টুডিও আলোতে তাৎক্ষণিক ডিজিটাল ছবি তোলা",
+      "উচ্চ-গ্লস ওয়াটারপ্রুফ ফটো পেপার প্রিন্টিং",
+      "ডিজিটাল সফট-কপি সরাসরি হোয়াটসঅ্যাপ বা ইমেইলে পাঠানো",
     ],
   },
   {
@@ -91,6 +119,13 @@ const digitalOfferings = [
       "Secure online fee payments via MFS (bKash/Nagad/Rocket)",
       "High-speed internet access workstation with privacy screen",
     ],
+    capabilitiesBn: [
+      "E-TIN নিবন্ধন ও আয়কর সার্টিফিকেট ডাউনলোড",
+      "ট্রেড লাইসেন্স অনলাইন আবেদন সহায়তা",
+      "একাডেমিক ট্রান্সক্রিপ্ট ও সার্টিফিকেট যাচাই অনুরোধ",
+      "MFS (বিকাশ/নগদ/রকেট) মাধ্যমে নিরাপদ অনলাইন ফি পরিশোধ",
+      "প্রাইভেসি স্ক্রিনসহ উচ্চ-গতির ইন্টারনেট অ্যাক্সেস",
+    ],
   },
   {
     id: "tech-consultation",
@@ -105,6 +140,13 @@ const digitalOfferings = [
       "Advice on buying the right laptop, computer, or phone",
       "Cloud storage backup for family photos and crucial files",
       "Troubleshooting software confusion in simple, friendly Bangla",
+    ],
+    capabilitiesBn: [
+      "স্মার্টফোন সেটআপ, Google অ্যাকাউন্ট রিকভারি ও WhatsApp কনফিগারেশন",
+      "নিরাপদ অনলাইন ব্যাংকিং ও টু-ফ্যাক্টর অথেনটিকেশন সেটআপ",
+      "সঠিক ল্যাপটপ, কম্পিউটার বা ফোন কেনার পরামর্শ",
+      "পারিবারিক ছবি ও গুরুত্বপূর্ণ ফাইলের ক্লাউড ব্যাকআপ",
+      "সহজ ও বন্ধুত্বপূর্ণ বাংলায় সফটওয়্যার সমস্যা সমাধান",
     ],
   },
 ];
@@ -175,7 +217,7 @@ export default function DigitalServicesPage() {
                     <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-50 flex items-center justify-center text-brand-royal">
                       <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[11px] font-semibold text-brand-blue bg-blue-50 px-2 py-0.5 rounded font-bengali">
+                    <span className={`text-[11px] font-semibold text-brand-blue bg-blue-50 px-2 py-0.5 rounded font-bengali ${isBengali ? "hidden" : ""}`}>
                       {item.titleBn}
                     </span>
                   </div>
@@ -188,8 +230,8 @@ export default function DigitalServicesPage() {
                   </p>
 
                   <div className="space-y-1.5 pt-3 border-t border-blue-50 mb-6">
-                    {item.capabilities.map((c, i) => (
-                      <div key={i} className="flex items-start gap-2 text-xs text-ink-muted">
+                    {(isBengali ? (item.capabilitiesBn ?? item.capabilities) : item.capabilities).map((c, i) => (
+                      <div key={i} className={`flex items-start gap-2 text-xs text-ink-muted ${isBengali ? "font-bengali" : ""}`}>
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />
                         <span>{c}</span>
                       </div>
