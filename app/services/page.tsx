@@ -169,11 +169,13 @@ export default function ServicesPage() {
                 <h3 className={`text-lg font-bold text-brand-royal mb-2 ${isBengali ? "font-bengali" : ""}`}>
                   {isBengali ? service.bengaliTitle : service.title}
                 </h3>
-                <p className="text-xs text-ink-muted leading-relaxed mb-4">{service.description}</p>
+                <p className={`text-xs text-ink-muted leading-relaxed mb-4 ${isBengali ? "font-bengali" : ""}`}>
+                  {isBengali ? (service.bengaliDescription ?? service.description) : service.description}
+                </p>
 
                 <div className="space-y-1.5 pt-3 border-t border-blue-50 mb-6">
-                  {service.capabilities.map((c, i) => (
-                    <div key={i} className="flex items-start gap-2 text-xs text-ink-muted">
+                  {(isBengali ? (service.bengaliCapabilities ?? service.capabilities) : service.capabilities).map((c, i) => (
+                    <div key={i} className={`flex items-start gap-2 text-xs text-ink-muted ${isBengali ? "font-bengali" : ""}`}>
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 mt-0.5 flex-shrink-0" />
                       <span>{c}</span>
                     </div>
