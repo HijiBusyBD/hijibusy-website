@@ -30,12 +30,11 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
   return (
     <Link
       href="/"
-      className={`inline-flex flex-col items-start group focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 rounded-lg ${className}`}
+      className={`inline-flex flex-col items-center group focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 rounded-lg ${className}`}
       aria-label="HijiBusy — go to homepage"
     >
       {/*
-        viewBox cropped to the wordmark area: x=37, y=62, width=704, height=170
-        (original 775×327; letters span x≈37–741, y≈62–232)
+        viewBox cropped to the wordmark area: x=37, y=20, width=704, height=212
         Arc path and all glyph paths are from the reference vector — no font dependency.
       */}
       <svg
@@ -59,7 +58,7 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
 
       {showTagline && (
         <span
-          className="text-[11px] italic font-semibold tracking-wide leading-none pl-0.5"
+          className="text-[11px] italic font-semibold tracking-wide leading-none mt-0.5"
           style={{
             color: taglineColor,
             fontFamily: "Montserrat, system-ui, sans-serif",
