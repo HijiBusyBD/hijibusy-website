@@ -39,7 +39,7 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
         Arc path and all glyph paths are from the reference vector — no font dependency.
       */}
       <svg
-        viewBox="37 62 704 170"
+        viewBox="37 20 704 212"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="h-10 w-auto"
