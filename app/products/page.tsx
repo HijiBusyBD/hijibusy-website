@@ -1,31 +1,22 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
-import { siteConfig, catalog, productCategories, type CatalogProduct } from "@/data/siteData";
+import { siteConfig, catalog, productCategories } from "@/data/siteData";
+import { useLanguage } from "@/context/LanguageContext";
 import {
-  Laptop,
-  Monitor,
-  Wifi,
-  Keyboard,
-  Network,
-  Wrench,
   Search,
   MessageSquare,
   ShieldCheck,
   CheckCircle2,
-  HardDrive,
-  Cpu,
-  Layers,
 } from "lucide-react";
 
-
 export default function ProductsPage() {
+  const { isBengali, t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const filteredProducts = catalog.filter((product) => {
-    const matchesCategory =
-      selectedCategory === "all" || product.categorySlug === selectedCategory;
+    const matchesCategory = selectedCategory === "all" || product.categorySlug === selectedCategory;
     const matchesSearch =
       product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       product.specs.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -36,44 +27,44 @@ export default function ProductsPage() {
   return (
     <div className="py-12 sm:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Header */}
+
+        {/* ── Header ── */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-electric-50 border border-electric-200/60 text-xs font-semibold text-electric-700">
-            <span>Computer &amp; Technology Store</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-semibold text-brand-royal">
+            <span>{t("Computer & Technology Store", "কম্পিউটার ও প্রযুক্তি স্টোর")}</span>
             <span>•</span>
-            <span className="font-bengali text-cyan-dark">কম্পিউটার ও প্রযুক্তি স্টোর</span>
+            <span className="font-bengali text-brand-orange">প্রযুক্তি পণ্য</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-navy-800 tracking-tight">
-            Reliable Technology Products &amp; Supplies
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-brand-royal tracking-tight">
+            {t("Reliable Technology Products & Supplies", "বিশ্বস্ত প্রযুক্তি পণ্য ও সরঞ্জাম")}
           </h1>
-          <p className="text-base text-slate-600 leading-relaxed">
-            We curate genuine computers, laptops, networking equipment, server components, and technician repair tools. All products are backed by authentic warranties and testing.
+          <p className={`text-base text-ink-muted leading-relaxed ${isBengali ? "font-bengali" : ""}`}>
+            {t(
+              "We curate genuine computers, laptops, networking equipment, server components, and technician repair tools. All products are backed by authentic warranties and testing.",
+              "আমরা আসল কম্পিউটার, ল্যাপটপ, নেটওয়ার্কিং সরঞ্জাম, সার্ভার কম্পোনেন্ট এবং টেকনিশিয়ান টুলস সরবরাহ করি। সব পণ্যে প্রামাণিক ওয়ারেন্টি ও পরীক্ষা করা হয়।"
+            )}
           </p>
         </div>
 
-        {/* Filter & Search Bar */}
-        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        {/* ── Filter & Search ── */}
+        <div className="bg-white p-4 sm:p-6 rounded-2xl border border-blue-100 shadow-card space-y-4">
           <div className="flex flex-col md:flex-row items-center gap-4 justify-between">
-            {/* Search Input */}
             <div className="relative w-full md:w-80">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search products, specs, components..."
+                placeholder={t("Search products, specs...", "পণ্য বা স্পেসিফিকেশন খুঁজুন...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-electric-600 focus:ring-2 focus:ring-electric-100"
+                className="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-blue-100 focus:outline-none focus:border-brand-orange"
               />
             </div>
-
-            {/* Note regarding pricing & availability */}
-            <div className="text-xs text-slate-500 flex items-center gap-2">
+            <div className="text-xs text-ink-muted flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-              <span>Real-time availability &amp; customized quotes provided instantly via WhatsApp.</span>
+              <span>{t("Real-time availability & quotes via WhatsApp.", "হোয়াটসঅ্যাপে তাৎক্ষণিক দাম ও স্টক জানুন।")}</span>
             </div>
           </div>
 
-          {/* Category Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
             {productCategories.map((cat) => (
               <button
@@ -81,8 +72,8 @@ export default function ProductsPage() {
                 onClick={() => setSelectedCategory(cat.slug)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                   selectedCategory === cat.slug
-                    ? "bg-navy-800 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "bg-brand-royal text-white shadow-sm"
+                    : "bg-blue-50 text-ink-body hover:bg-blue-100"
                 }`}
               >
                 {cat.label}
@@ -91,18 +82,17 @@ export default function ProductsPage() {
           </div>
         </div>
 
-        {/* Products Grid */}
+        {/* ── Products Grid ── */}
         {filteredProducts.length === 0 ? (
-          <div className="p-12 text-center bg-white rounded-2xl border border-slate-200">
-            <p className="text-slate-500 text-sm">No products matched your search filter.</p>
+          <div className="p-12 text-center bg-white rounded-2xl border border-blue-100">
+            <p className="text-ink-muted text-sm">
+              {t("No products matched your search filter.", "কোনো পণ্য পাওয়া যায়নি।")}
+            </p>
             <button
-              onClick={() => {
-                setSelectedCategory("all");
-                setSearchQuery("");
-              }}
-              className="mt-3 text-xs font-bold text-electric-600 hover:underline"
+              onClick={() => { setSelectedCategory("all"); setSearchQuery(""); }}
+              className="mt-3 text-xs font-bold text-brand-orange hover:underline"
             >
-              Reset filters
+              {t("Reset filters", "ফিল্টার রিসেট করুন")}
             </button>
           </div>
         ) : (
@@ -110,48 +100,36 @@ export default function ProductsPage() {
             {filteredProducts.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl p-6 border border-slate-200 hover:border-electric-500/50 shadow-subtle hover:shadow-cardHover transition-all flex flex-col justify-between"
+                className="bg-white rounded-2xl p-6 border border-blue-100 hover:border-brand-royal/40 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between"
               >
                 <div>
-                  {/* Category & Badge */}
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-md">
+                    <span className="text-[11px] font-semibold text-ink-muted bg-blue-50 px-2.5 py-0.5 rounded-md">
                       {item.category}
                     </span>
                     {item.badge && (
-                      <span className="text-[10px] font-bold text-electric-700 bg-electric-50 border border-electric-200/60 px-2 py-0.5 rounded-md">
+                      <span className="text-[10px] font-bold text-brand-orange bg-orange-50 border border-orange-100 px-2 py-0.5 rounded-md">
                         {item.badge}
                       </span>
                     )}
                   </div>
-
-                  {/* Title */}
-                  <h3 className="text-base font-bold text-navy-800 leading-snug mb-2">
-                    {item.name}
-                  </h3>
-
-                  {/* Specs */}
-                  <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                    {item.specs}
-                  </p>
-
-                  {/* Warranty Tag */}
+                  <h3 className="text-base font-bold text-brand-royal leading-snug mb-2">{item.name}</h3>
+                  <p className="text-xs text-ink-muted leading-relaxed mb-4">{item.specs}</p>
                   <div className="flex items-center gap-1.5 text-[11px] text-emerald-700 font-medium mb-5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                     <span>{item.warranty}</span>
                   </div>
                 </div>
 
-                {/* WhatsApp Direct Inquiry Button */}
-                <div className="pt-4 border-t border-slate-100">
+                <div className="pt-4 border-t border-blue-50">
                   <a
-                    href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hello%20HijiBusy%20Team%2C%20I%20would%20like%20to%20inquire%20about%20availability%2C%20pricing%20and%20specifications%20for%3A%20${encodeURIComponent(item.name)}`}
+                    href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent("Hello HijiBusy, I want to inquire about: " + item.name)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors shadow-sm"
                   >
                     <MessageSquare className="w-4 h-4" />
-                    <span>Inquire Price &amp; Availability</span>
+                    <span>{t("Inquire Price & Availability", "দাম ও স্টক জিজ্ঞাসা করুন")}</span>
                   </a>
                 </div>
               </div>
@@ -159,25 +137,32 @@ export default function ProductsPage() {
           </div>
         )}
 
-        {/* Custom Procurement Banner */}
-        <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        {/* ── Custom Procurement Banner ── */}
+        <div className="bg-brand-royalDark text-white rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2">
             <h3 className="text-xl sm:text-2xl font-bold">
-              Looking for a specific component or bulk procurement?
+              {t(
+                "Looking for a specific component or bulk procurement?",
+                "নির্দিষ্ট কম্পোনেন্ট বা বাল্ক অর্ডার দরকার?"
+              )}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-400 max-w-xl">
-              We supply custom office desktop fleets, enterprise server equipment, specialized network racks, and maker components upon order.
+            <p className={`text-xs sm:text-sm text-blue-300 max-w-xl ${isBengali ? "font-bengali" : ""}`}>
+              {t(
+                "We supply custom office desktop fleets, enterprise server equipment, specialized network racks, and maker components upon order.",
+                "কাস্টম অফিস ডেস্কটপ, এন্টারপ্রাইজ সার্ভার, নেটওয়ার্ক র‍্যাক এবং মেকার কম্পোনেন্ট অর্ডারে সরবরাহ করা হয়।"
+              )}
             </p>
           </div>
           <a
-            href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hello%20HijiBusy%20Team%2C%20I%20have%20a%20custom%20hardware%20procurement%20inquiry.`}
+            href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent("Hello HijiBusy Team, I have a custom hardware procurement inquiry.")}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-xl bg-electric-600 hover:bg-electric-500 text-white font-semibold text-xs whitespace-nowrap transition-colors"
+            className="px-6 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold text-xs whitespace-nowrap transition-colors"
           >
-            Request Custom Procurement Quote
+            {t("Request Custom Procurement Quote", "কাস্টম কোটেশন চান")}
           </a>
         </div>
+
       </div>
     </div>
   );

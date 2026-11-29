@@ -3,10 +3,13 @@
   title: string;
   bengaliTitle?: string;
   description: string;
+  bengaliDescription?: string;
   icon: string;
   link: string;
   highlights: string[];
+  bengaliHighlights?: string[];
   ctaLabel?: string;
+  bengaliCtaLabel?: string;
 }
 
 export interface TrainingCourse {
@@ -67,15 +70,24 @@ export const businessCategories: ServiceItem[] = [
     title: "Computer & Technology Store",
     bengaliTitle: "কম্পিউটার ও প্রযুক্তি স্টোর",
     description: "Mobile phones, laptops, desktops, components, networking gear, accessories and maker electronics — all with verified reliability.",
+    bengaliDescription: "মোবাইল ফোন, ল্যাপটপ, ডেস্কটপ, কম্পোনেন্ট, নেটওয়ার্কিং সরঞ্জাম ও ইলেকট্রনিক্স — সব যাচাইকৃত নির্ভরযোগ্যতা সহ।",
     icon: "ShoppingBag",
     link: "/products",
     ctaLabel: "Browse Products",
+    bengaliCtaLabel: "পণ্য দেখুন",
     highlights: [
       "Mobile phones, smartphones & accessories",
       "Brand-new laptops, custom-built desktops & components",
       "Peripherals, keyboards, mice, monitors & audio",
       "Network switches, routers & structured cabling",
       "Electronic components, dev boards & diagnostic tools"
+    ],
+    bengaliHighlights: [
+      "মোবাইল ফোন, স্মার্টফোন ও আনুষাঙ্গিক",
+      "নতুন ল্যাপটপ, কাস্টম ডেস্কটপ ও কম্পোনেন্ট",
+      "কীবোর্ড, মাউস, মনিটর ও অডিও পেরিফেরাল",
+      "নেটওয়ার্ক সুইচ, রাউটার ও স্ট্রাকচার্ড ক্যাবলিং",
+      "ইলেকট্রনিক কম্পোনেন্ট, ডেভ বোর্ড ও ডায়াগনস্টিক টুলস"
     ]
   },
   {
@@ -83,15 +95,24 @@ export const businessCategories: ServiceItem[] = [
     title: "Sales & Service Center",
     bengaliTitle: "সেলস ও সার্ভিস সেন্টার",
     description: "Professional hardware troubleshooting, precision diagnostics, chip-level laptop repair, and network support.",
+    bengaliDescription: "পেশাদার হার্ডওয়্যার ট্রাবলশুটিং, নির্ভুল ডায়াগনস্টিক, চিপ-লেভেল ল্যাপটপ মেরামত এবং নেটওয়ার্ক সাপোর্ট।",
     icon: "Wrench",
     link: "/services",
     ctaLabel: "Book a Repair",
+    bengaliCtaLabel: "মেরামত বুক করুন",
     highlights: [
       "Laptop display, motherboard & battery repairs",
       "Desktop cleaning, thermal repasting & upgrades",
       "OS setup, licensed software installation & antivirus",
       "Local Area Network (LAN) & Wi-Fi deployment",
       "Printer servicing, ink refills & hardware maintenance"
+    ],
+    bengaliHighlights: [
+      "ল্যাপটপ ডিসপ্লে, মাদারবোর্ড ও ব্যাটারি মেরামত",
+      "ডেস্কটপ ক্লিনিং, থার্মাল রিপেস্টিং ও আপগ্রেড",
+      "অপারেটিং সিস্টেম, লাইসেন্সড সফটওয়্যার ও অ্যান্টিভাইরাস",
+      "লোকাল এরিয়া নেটওয়ার্ক (LAN) ও Wi-Fi সেটআপ",
+      "প্রিন্টার সার্ভিসিং, কার্ট্রিজ রিফিল ও রক্ষণাবেক্ষণ"
     ]
   },
   {
@@ -99,15 +120,24 @@ export const businessCategories: ServiceItem[] = [
     title: "Training & Technology Center",
     bengaliTitle: "ট্রেনিং ও প্রযুক্তি কেন্দ্র",
     description: "Hands-on, project-based education in modern computing, AI, Cloud, Linux, DevOps, and foundational IT skills.",
+    bengaliDescription: "আধুনিক কম্পিউটিং, AI, ক্লাউড, লিনাক্স, DevOps এবং মৌলিক আইটি দক্ষতায় হাতে-কলমে প্রজেক্ট-ভিত্তিক শিক্ষা।",
     icon: "GraduationCap",
     link: "/training",
     ctaLabel: "View Courses",
+    bengaliCtaLabel: "কোর্স দেখুন",
     highlights: [
       "Artificial Intelligence & Generative AI workflows",
       "Cloud Infrastructure & AWS cloud engineering",
       "Linux terminal mastery, Bash & DevOps fundamentals",
       "Computer literacy, Office suite & internet security",
       "Small-batch practical workshops with real machines"
+    ],
+    bengaliHighlights: [
+      "আর্টিফিশিয়াল ইন্টেলিজেন্স ও জেনারেটিভ AI",
+      "ক্লাউড ইনফ্রাস্ট্রাকচার ও AWS ক্লাউড ইঞ্জিনিয়ারিং",
+      "লিনাক্স টার্মিনাল, Bash ও DevOps ফান্ডামেন্টালস",
+      "কম্পিউটার লিটারেসি, অফিস স্যুট ও ইন্টারনেট নিরাপত্তা",
+      "ছোট ব্যাচে বাস্তব মেশিনে হাতে-কলমে ওয়ার্কশপ"
     ]
   },
   {
@@ -115,15 +145,24 @@ export const businessCategories: ServiceItem[] = [
     title: "Digital Services & Assistance",
     bengaliTitle: "ডিজিটাল সার্ভিস ও সহায়তা",
     description: "Convenient online application assistance, official document drafting, precision scanning, and tech consultations.",
+    bengaliDescription: "সহজ অনলাইন আবেদন সহায়তা, সরকারি ডকুমেন্ট রচনা, নির্ভুল স্ক্যানিং এবং প্রযুক্তি পরামর্শ।",
     icon: "Globe",
     link: "/digital-services",
     ctaLabel: "Get Assistance",
+    bengaliCtaLabel: "সহায়তা নিন",
     highlights: [
       "Govt portal applications, passport & university registrations",
       "Professional CV, document design & print-ready formatting",
       "High-speed color printing, photocopying & doc digitization",
       "Passport-size photo capture & laboratory photo print",
       "One-on-one digital assistance & personalized IT guidance"
+    ],
+    bengaliHighlights: [
+      "সরকারি পোর্টাল আবেদন, পাসপোর্ট ও বিশ্ববিদ্যালয় ভর্তি",
+      "পেশাদার সিভি, ডকুমেন্ট ডিজাইন ও প্রিন্ট ফরম্যাটিং",
+      "হাই-স্পিড কালার প্রিন্টিং, ফটোকপি ও ডকুমেন্ট ডিজিটাইজেশন",
+      "পাসপোর্ট সাইজ ফটো তোলা ও ফটো প্রিন্ট",
+      "ব্যক্তিগত ডিজিটাল সহায়তা ও আইটি পরামর্শ"
     ]
   },
   {
@@ -195,79 +234,78 @@ export const whyChooseHijiBusy = [
 
 export const featuredCourses: TrainingCourse[] = [
   {
-    id: "ai-genai",
-    title: "Artificial Intelligence & Generative AI",
-    bengaliName: "আর্টিফিশিয়াল ইন্টেলিজেন্স ও জেনারেটিভ এআই",
-    category: "Modern AI & Productivity",
+    id: "computer-fundamentals",
+    title: "Computer & Digital Literacy",
+    bengaliName: "কম্পিউটার ও ডিজিটাল লিটারেসি",
+    category: "Start Here — For Every Student",
+    level: "Beginner",
+    duration: "4 Weeks",
+    mode: "Hands-on Workshop",
+    description: "Built for SSC/HSC students and local job seekers in Barishal. Learn to use a computer confidently — typing, Office, internet, email, and phone use in a professional way. The first step to every digital career.",
+    curriculum: [
+      "Typing, file management & Windows navigation",
+      "MS Word, Excel & PowerPoint for real tasks",
+      "Safe internet, email & Google Workspace basics",
+      "Smartphone productivity & mobile data safety",
+      "Job application, CV formatting & digital forms"
+    ],
+    featured: true
+  },
+  {
+    id: "freelancing-global",
+    title: "Freelancing & Remote Work Skills",
+    bengaliName: "ফ্রিল্যান্সিং ও রিমোট কাজের দক্ষতা",
+    category: "Earn Globally — From Barishal",
     level: "Beginner to Intermediate",
     duration: "6 Weeks (Hands-on)",
     mode: "Hands-on Workshop",
-    description: "Harness LLMs, prompt engineering, generative design, and automation tools to supercharge professional productivity and build custom AI workflows.",
+    description: "For college students and local youth who want to earn in USD from home. Master Fiverr, Upwork, graphic design, copywriting, and data entry — global income without leaving your city.",
     curriculum: [
-      "Foundations of LLMs & Generative Models",
-      "Advanced Prompt Engineering & Context Management",
-      "AI for Coding, Document Analysis & Data Extraction",
-      "Building Local AI agents & API integrations",
-      "Ethical AI usage & practical capstone project"
+      "Setting up professional Fiverr & Upwork profiles",
+      "Graphic design basics with Canva & Photoshop",
+      "Copywriting, content writing & SEO fundamentals",
+      "Data entry, lead generation & virtual assistant tasks",
+      "Payment methods: Payoneer, bKash & bank transfers"
+    ],
+    featured: true
+  },
+  {
+    id: "ai-genai",
+    title: "Artificial Intelligence & Generative AI",
+    bengaliName: "আর্টিফিশিয়াল ইন্টেলিজেন্স ও জেনারেটিভ এআই",
+    category: "Future Skills — Global Demand",
+    level: "Beginner to Intermediate",
+    duration: "6 Weeks (Hands-on)",
+    mode: "Hands-on Workshop",
+    description: "Learn to use AI tools that companies worldwide pay for today. Prompt engineering, ChatGPT automation, AI image generation, and simple AI workflows — skills that work from anywhere on earth.",
+    curriculum: [
+      "ChatGPT, Gemini & Claude — practical daily use",
+      "Prompt engineering for writing, coding & data tasks",
+      "AI image generation: Midjourney, DALL-E, Stable Diffusion",
+      "Automating repetitive work with AI tools",
+      "Capstone: build a personal AI-powered business tool"
     ],
     featured: true
   },
   {
     id: "cloud-aws",
     title: "Cloud Computing & AWS Fundamentals",
-    bengaliName: "ক্লাউড কম্পিউটিং ও এডব্লিউএস",
-    category: "Cloud & Infrastructure",
+    bengaliName: "ক্লাউড কম্পিউটিং ও AWS",
+    category: "High-Value Tech Career",
     level: "Intermediate",
     duration: "8 Weeks (Lab-Based)",
     mode: "Classroom & Lab",
-    description: "Master modern cloud architecture, EC2 virtual servers, S3 storage, VPC networks, and serverless architectures using real industry environments.",
+    description: "One of the most in-demand skills globally. Deploy real servers, manage databases, and build cloud applications on AWS — the same platform used by Netflix, Airbnb, and thousands of startups hiring right now.",
     curriculum: [
-      "Cloud concepts, virtualization & high availability",
-      "AWS Core Services: EC2, S3, IAM, and VPCs",
-      "Deploying scalable web applications on the cloud",
-      "Cost optimization and security best practices",
-      "AWS Certified Cloud Practitioner preparation tips"
-    ],
-    featured: true
-  },
-  {
-    id: "linux-devops",
-    title: "Linux System Admin & DevOps Foundations",
-    bengaliName: "লিনাক্স ও ডেভঅপস ফাউন্ডেশন",
-    category: "Systems & DevOps",
-    level: "Intermediate",
-    duration: "8 Weeks",
-    mode: "Bootcamp",
-    description: "Command line proficiency, bash scripting, server deployment, Git version control, Docker containers, and CI/CD basics for aspiring engineers.",
-    curriculum: [
-      "Linux Filesystem, user permissions & package management",
-      "Shell Scripting & automating routine system tasks",
-      "Network services, SSH tunneling, firewalls (UFW/iptables)",
-      "Docker containerization & Docker Compose",
-      "Git collaborative workflows & CI/CD pipeline intros"
-    ],
-    featured: true
-  },
-  {
-    id: "computer-fundamentals",
-    title: "Practical Computer Fundamentals & IT Literacy",
-    bengaliName: "কম্পিউটার ফান্ডামেন্টালস ও আইটি লিটারেসি",
-    category: "Core Foundations",
-    level: "Beginner",
-    duration: "4 Weeks",
-    mode: "Hands-on Workshop",
-    description: "A comprehensive kickstart for students and professionals covering operating systems, MS Office/Google Workspace, typing, safe internet, and hardware essentials.",
-    curriculum: [
-      "Hardware components: CPU, RAM, SSD vs HDD, peripherals",
-      "Operating systems navigation, file management & safety",
-      "Word processing, spreadsheets (Excel) & presentations",
-      "Effective web research, email etiquette & cloud backups",
-      "Basic troubleshooting & virus protection fundamentals"
+      "Cloud concepts & AWS Free Tier hands-on setup",
+      "EC2 servers, S3 storage & IAM permissions",
+      "Host a live website on AWS — by Week 3",
+      "RDS database, monitoring & cost control",
+      "AWS Cloud Practitioner certification prep"
     ],
     featured: true
   }
 ];
-
 export const featuredProducts: ProductItem[] = [
   {
     id: "prod-1",
@@ -581,6 +619,26 @@ export const allCourses: CourseExtended[] = [
     handsOnProject: "Build an automated smart environmental sensor station that triggers an alarm or alert.",
     prerequisites: "Curious mind and enthusiasm for hands-on building.",
   },
+  {
+    id: "freelancing-remote",
+    title: "Freelancing & Remote Work Skills",
+    bengaliTitle: "ফ্রিল্যান্সিং ও রিমোট ওয়ার্ক স্কিলস",
+    category: "Earn Globally",
+    level: "Beginner to Intermediate",
+    duration: "6 Weeks (12 Sessions)",
+    schedule: "Friday & Saturday Evenings",
+    description: "Designed for college students and local youth who want to earn in USD from home. Build a real income stream on Fiverr and Upwork using graphic design, copywriting, data entry, and virtual assistant skills — global income without leaving Barishal.",
+    modules: [
+      "Module 1: The Freelancing Economy — Platforms, Mindset & Profile Setup",
+      "Module 2: Graphic Design for Clients: Canva, Photoshop & Logo Work",
+      "Module 3: Copywriting, SEO Content Writing & Blog Article Delivery",
+      "Module 4: Data Entry, Web Research & Virtual Assistant Packages",
+      "Module 5: Client Communication, Proposal Writing & On-Time Delivery",
+      "Module 6: Payment Setup: Payoneer, bKash, Bank Transfers & Tax Basics",
+    ],
+    handsOnProject: "Launch a live Fiverr gig and win your first paid order within the course duration.",
+    prerequisites: "Basic computer and internet skills. High motivation to earn independently.",
+  }
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────

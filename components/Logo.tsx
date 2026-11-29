@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 
@@ -7,57 +9,80 @@ interface LogoProps {
   showTagline?: boolean;
 }
 
+/**
+ * HijiBusy Logo — matches the brand identity image:
+ *
+ * "HijiBusy" in navy #0B2D7B, Montserrat ExtraBold
+ * Orange arc (#FF7A00): thin, asymmetric — starts low-left above "H",
+ * rises to a high peak above "ji", descends to above the "B" in "Busy".
+ * Tagline "Work Smarter, Grow Faster." in navy italic below, medium size.
+ */
 export default function Logo({ className = "", variant = "dark", showTagline = true }: LogoProps) {
   const isLight = variant === "light";
+  const navyColor = isLight ? "#FFFFFF" : "#0B2D7B";
+  const taglineColor = isLight ? "rgba(191,219,254,0.85)" : "#0B2D7B";
 
   return (
     <Link
       href="/"
-      className={`inline-flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 rounded-lg ${className}`}
+      className={`inline-flex flex-col items-start group focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 rounded-lg ${className}`}
       aria-label="HijiBusy — go to homepage"
     >
       {/*
-        Logo icon — matches Brand Identity Guidelines Board:
-        - Blue circle base
-        - White "B" letterform suggestion (vertical strokes)
-        - Orange sunburst rays at top (the "spark" on the i/B)
-        - Yellow accent dot at apex
+        viewBox: 310 × 95
+        Font-size 52 → "HijiBusy" ≈ 295px wide at Montserrat ExtraBold
+        Text baseline y=88, leaving 36px above for the arc peak at y=4.
+        Arc: M 2 36 C 2 4, 200 4, 200 36
+          — both ends at y=36 (just above cap-line of 52px text ≈ cap-height ~37px)
+          — peak at y=4 (tall arch, well above letters)
+          — right end at x=200 ≈ above the "B" in "Busy" (≈67% of word width)
+        strokeWidth=3.5 — thin as in reference
       */}
-      <div className="relative w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-brand-blue shadow-sm group-hover:scale-105 transition-transform duration-200">
-        <svg viewBox="0 0 40 40" fill="none" className="w-9 h-9" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          {/* Orange sunburst rays — matches board's spark mark */}
-          <line x1="20" y1="4"  x2="20" y2="1"  stroke="#FF7A00" strokeWidth="2" strokeLinecap="round"/>
-          <line x1="27" y1="6"  x2="29" y2="4"  stroke="#FF7A00" strokeWidth="2" strokeLinecap="round"/>
-          <line x1="13" y1="6"  x2="11" y2="4"  stroke="#FF7A00" strokeWidth="2" strokeLinecap="round"/>
-          <line x1="31" y1="12" x2="33" y2="11" stroke="#FFC107" strokeWidth="1.5" strokeLinecap="round"/>
-          <line x1="9"  y1="12" x2="7"  y2="11" stroke="#FFC107" strokeWidth="1.5" strokeLinecap="round"/>
-          {/* White H / B letterform */}
-          <rect x="12" y="13" width="5"  height="18" rx="2.5" fill="white"/>
-          <rect x="23" y="13" width="5"  height="18" rx="2.5" fill="white"/>
-          <rect x="12" y="19" width="16" height="6"  rx="2.5" fill="white"/>
-          {/* Orange apex dot — the brand spark */}
-          <circle cx="20" cy="8" r="2.5" fill="#FF7A00"/>
-        </svg>
-      </div>
+      <svg
+        viewBox="0 0 310 95"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-10 w-auto"
+        aria-hidden="true"
+      >
+        {/*
+          Arc: starts at top of H's RIGHT vertical bar (x=30, y=36 = cap-height)
+          Peaks high above the two "i" dots (control at y=0)
+          Ends just before "B" starts (x=100, y=18)
+          Asymmetric: left side steep, right side gentle
+        */}
+        <path
+          d="M 30 36 C 30 0, 80 0, 100 18"
+          stroke="#FF7A00"
+          strokeWidth="4"
+          strokeLinecap="round"
+          fill="none"
+        />
 
-      {/* Wordmark */}
-      <div className="flex flex-col leading-tight">
-        <div className="flex items-baseline gap-1">
-          <span className={`text-[1.25rem] font-extrabold tracking-tight leading-none ${isLight ? "text-white" : "text-brand-blue"}`}>
-            Hiji<span className="text-brand-orange">Busy</span>
-          </span>
-        </div>
-        <div className="flex items-center gap-1.5 mt-0.5">
-          <span className={`text-[8.5px] font-bold tracking-widest uppercase ${isLight ? "text-blue-200" : "text-brand-blue/55"}`}>
-            Biz &amp; Tech Center
-          </span>
-          {showTagline && (
-            <span className="text-[9px] font-bold px-1 py-0 rounded bg-brand-orange/10 text-brand-orange border border-brand-orange/20 leading-tight font-bengali">
-              হিজিবিজি
-            </span>
-          )}
-        </div>
-      </div>
+        {/* "HijiBusy" wordmark — all navy */}
+        <text
+          x="0"
+          y="88"
+          fontFamily="Montserrat, 'Plus Jakarta Sans', system-ui, sans-serif"
+          fontSize="52"
+          fontWeight="800"
+          letterSpacing="-1"
+          fill={navyColor}
+        >HijiBusy</text>
+      </svg>
+
+      {/* Tagline — italic navy, prominent size matching reference image */}
+      {showTagline && (
+        <span
+          className="text-[13px] italic font-semibold tracking-wide mt-0.5 pl-0.5"
+          style={{
+            color: taglineColor,
+            fontFamily: "Montserrat, system-ui, sans-serif",
+          }}
+        >
+          Work Smarter, Grow Faster.
+        </span>
+      )}
     </Link>
   );
 }
