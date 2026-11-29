@@ -173,6 +173,8 @@ export const businessCategories: ServiceItem[] = [
     icon: "ShoppingCart",
     link: "/products",
     ctaLabel: "Learn More",
+    bengaliCtaLabel: "আরও জানুন",
+    bengaliDescription: "সাশ্রয়ী মূল্যে হিমায়িত গরু, খাসি, চিংড়ি, ইলিশ ও তাজা মাছ — স্থানীয় নিম্ন-আয়ের পরিবার ও সিএসআর কার্যক্রমে সহায়তার জন্য বিতরণ।",
     highlights: [
       "Frozen beef & mutton at fair community prices",
       "Fresh Hilsha, prawn & seasonal fish supply",
@@ -189,12 +191,21 @@ export const businessCategories: ServiceItem[] = [
     icon: "Droplets",
     link: "/products",
     ctaLabel: "Stay Tuned",
+    bengaliCtaLabel: "আপডেট পান",
+    bengaliDescription: "আসন্ন হিজিবিজি ব্র্যান্ডের রান্নার তেল — মান, সাশ্রয়ী মূল্য ও সমাজের আস্থার জন্য স্থানীয়ভাবে উৎপাদিত ও বিতরণকৃত।",
     highlights: [
       "HijiBusy-branded edible cooking oil",
       "Locally produced & quality-tested",
       "Affordable pricing for everyday households",
       "Community distribution network across Barishal",
       "Supporting local agriculture and supply chains"
+    ],
+    bengaliHighlights: [
+      "হিজিবিজি ব্র্যান্ডের ভোজ্য রান্নার তেল",
+      "স্থানীয়ভাবে উৎপাদিত ও মানসম্পন্ন",
+      "দৈনন্দিন পরিবারের জন্য সাশ্রয়ী মূল্য",
+      "বরিশাল জুড়ে সামাজিক বিতরণ নেটওয়ার্ক",
+      "স্থানীয় কৃষি ও সাপ্লাই চেইন সহায়তা"
     ]
   }
 ];
