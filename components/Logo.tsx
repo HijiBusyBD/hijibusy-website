@@ -45,9 +45,9 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
         className="h-10 w-auto"
         aria-hidden="true"
       >
-        {/* Orange arc — tall semicircular arch from left of H to above B */}
+        {/* Orange arc — spans from left of H to above the B in Busy */}
         <path
-          d="M 2 36 C 2 4, 200 4, 200 36"
+          d="M 2 36 C 2 4, 240 4, 240 36"
           stroke="#FF7A00"
           strokeWidth="3.5"
           strokeLinecap="round"
