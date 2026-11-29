@@ -181,6 +181,13 @@ export const businessCategories: ServiceItem[] = [
       "Affordable distribution for low-income households",
       "CSR-driven local food security initiatives",
       "Direct from trusted local suppliers — no middlemen"
+    ],
+    bengaliHighlights: [
+      "ন্যায্য মূল্যে হিমায়িত গরু ও খাসির মাংস",
+      "তাজা ইলিশ, চিংড়ি ও মৌসুমি মাছ সরবরাহ",
+      "নিম্ন-আয়ের পরিবারের জন্য সাশ্রয়ী বিতরণ",
+      "স্থানীয় খাদ্য নিরাপত্তায় সিএসআর উদ্যোগ",
+      "বিশ্বস্ত স্থানীয় সরবরাহকারী থেকে সরাসরি"
     ]
   },
   {
