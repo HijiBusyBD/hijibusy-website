@@ -1,36 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 110" fill="none">
-  <!--
-    HijiBusy Logo — brand identity version
-    Orange arc: asymmetric cubic bezier, thin stroke
-    Starts low-left above "H", peaks high above "ji", ends above "B"
-  -->
-
-  <!-- Orange arc -->
-  <path
-    d="M 10 55 C 55 0, 170 0, 230 32"
-    stroke="#FF7A00"
-    stroke-width="5.5"
-    stroke-linecap="round"
-    fill="none"
-  />
-
-  <!-- "HijiBusy" wordmark — all navy -->
-  <text
-    x="0" y="96"
-    font-family="Montserrat, 'Plus Jakarta Sans', system-ui, sans-serif"
-    font-size="72"
-    font-weight="800"
-    letter-spacing="-2"
-    fill="#0B2D7B"
-  >HijiBusy</text>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 95" fill="none" role="img" aria-label="HijiBusy">
+  <title>HijiBusy</title>
+  <!-- Arc: scaled 1:1 from uploaded vector reference (775x327 -> 310x95) -->
+  <!-- Left x=51, right x=140, peak y=6, ends y=26 -->
+  <path d="M 51 26 C 51 6, 140 6, 140 26" stroke="#FF7A00" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <!-- Wordmark: Montserrat ExtraBold, navy #0B2D7B -->
+  <text x="0" y="88" font-family="Montserrat, sans-serif" font-size="52" font-weight="800" letter-spacing="-1" fill="#0B2D7B">HijiBusy</text>
   <!-- Tagline -->
-  <text
-    x="2" y="110"
-    font-family="Montserrat, system-ui, sans-serif"
-    font-size="16"
-    font-weight="600"
-    font-style="italic"
-    fill="#0B2D7B"
-  >Work Smarter, Grow Faster.</text>
+  <text x="1" y="102" font-family="Montserrat, sans-serif" font-size="11" font-style="italic" font-weight="600" fill="#0B2D7B">Work Smarter, Grow Faster.</text>
 </svg>

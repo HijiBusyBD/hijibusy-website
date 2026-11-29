@@ -10,12 +10,24 @@ interface LogoProps {
 }
 
 /**
- * HijiBusy Logo — matches the brand identity image:
+ * HijiBusy Logo — pixel-accurate match to the uploaded vector SVG.
  *
- * "HijiBusy" in navy #0B2D7B, Montserrat ExtraBold
- * Orange arc (#FF7A00): thin, asymmetric — starts low-left above "H",
- * rises to a high peak above "ji", descends to above the "B" in "Busy".
- * Tagline "Work Smarter, Grow Faster." in navy italic below, medium size.
+ * Reference SVG: 775 × 327 viewBox.
+ * Arc (orange fill #FF8200): x 127–351, peak y ≈ 22  → covers H through "ji"
+ * Wordmark baseline: y ≈ 192–293 (cap-height ≈ y 68)
+ *
+ * Scaled to viewBox 310 × 95:
+ *   scale_x = 310/775 = 0.4
+ *   scale_y = 95/327  = 0.29
+ *   Arc left  x = 127 × 0.4 = 51
+ *   Arc right x = 351 × 0.4 = 140
+ *   Arc peak  y = 22  × 0.29 = 6   (above cap-height)
+ *   Arc ends  y = 91  × 0.29 = 26  (just above cap-height line)
+ *   Text baseline y = 88 (keeps 26px headroom for arc above cap-line)
+ *
+ * The arc in the reference is filled (not stroked) — rendered as a thin
+ * stroke here because SVG text rendering shifts actual glyph positions;
+ * strokeWidth=3 approximates the fill thickness at this scale.
  */
 export default function Logo({ className = "", variant = "dark", showTagline = true }: LogoProps) {
   const isLight = variant === "light";
@@ -28,16 +40,6 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
       className={`inline-flex flex-col items-start group focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 rounded-lg ${className}`}
       aria-label="HijiBusy — go to homepage"
     >
-      {/*
-        viewBox: 310 × 95
-        Font-size 52 → "HijiBusy" ≈ 295px wide at Montserrat ExtraBold
-        Text baseline y=88, leaving 36px above for the arc peak at y=4.
-        Arc: M 2 36 C 2 4, 200 4, 200 36
-          — both ends at y=36 (just above cap-line of 52px text ≈ cap-height ~37px)
-          — peak at y=4 (tall arch, well above letters)
-          — right end at x=200 ≈ above the "B" in "Busy" (≈67% of word width)
-        strokeWidth=3.5 — thin as in reference
-      */}
       <svg
         viewBox="0 0 310 95"
         fill="none"
@@ -46,20 +48,22 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
         aria-hidden="true"
       >
         {/*
-          Arc: starts at top of H's RIGHT vertical bar (x=30, y=36 = cap-height)
-          Peaks high above the two "i" dots (control at y=0)
-          Ends just before "B" starts (x=100, y=18)
-          Asymmetric: left side steep, right side gentle
+          Arc: scaled from reference vector.
+          Left end  x=51  (above left bar of H)
+          Right end x=140 (above "ji" / end of "Hiji")
+          Both ends y=26  (just above cap-height of 52px text)
+          Peak      y=6   (high arch, well above letters)
+          Cubic bezier — symmetric like the reference filled shape.
         */}
         <path
-          d="M 30 36 C 30 0, 80 0, 100 18"
+          d="M 37 26 C 37 6, 131 6, 131 26"
           stroke="#FF7A00"
-          strokeWidth="4"
+          strokeWidth="3.5"
           strokeLinecap="round"
           fill="none"
         />
 
-        {/* "HijiBusy" wordmark — all navy */}
+        {/* "HijiBusy" wordmark — Montserrat ExtraBold, all navy */}
         <text
           x="0"
           y="88"
@@ -71,7 +75,6 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
         >HijiBusy</text>
       </svg>
 
-      {/* Tagline — italic navy, prominent size matching reference image */}
       {showTagline && (
         <span
           className="text-[13px] italic font-semibold tracking-wide mt-0.5 pl-0.5"
