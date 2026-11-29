@@ -23,6 +23,8 @@ export interface TrainingCourse {
   curriculum: string[];
   featured: boolean;
   bengaliName?: string;
+  bengaliDescription?: string;
+  bengaliCurriculum?: string[];
 }
 
 export interface ProductItem {
@@ -39,18 +41,19 @@ export const siteConfig = {
   name: "HijiBusy",
   bengaliName: "হিজিবিজি",
   legalName: "HijiBusy Business & Technology Center",
+  bengaliLegalName: "হিজিবিজি বিজনেস অ্যান্ড টেকনোলজি সেন্টার",
   descriptor: "Biz & Tech Center",
-  // ── Brand Identity Guidelines Board (v2) ──────────────────────────
-  // Primary tagline (board: Primary Logo / Email Signature)
   tagline: "Work Smarter, Grow Faster.",
-  // Supporting slogan (kept for training/hero sections)
   slogan: "Learn · Build · Innovate",
-  bengaliTagline: "স্মার্টভাবে কাজ করুন, দ্রুত বাড়ুন।",
+  bengaliTagline: "কাজ হোক আরও সহজ, অগ্রগতি হোক আরও দ্রুত।",
   bengaliSlogan: "শিখুন · তৈরি করুন · উদ্ভাবন করুন",
   mission: "One destination for technology, food, education, and everyday needs — serving the community of Barishal and beyond.",
+  bengaliMission: "প্রযুক্তি, শিক্ষা, পণ্য ও প্রয়োজনীয় সেবার সমন্বিত ঠিকানা।",
   heroHeadline: "Work Smarter, Grow Faster.",
   heroSlogan: "Learn · Build · Innovate",
   heroSubheadline: "Technology products, IT services, hands-on training, digital assistance, and fresh food — all under one roof at Barishal.",
+  bengaliHeroHeadline: "কাজ হোক আরও সহজ, অগ্রগতি হোক আরও দ্রুত।",
+  bengaliHeroSubheadline: "প্রযুক্তিপণ্য, কম্পিউটার ও আইটি সেবা, হাতে-কলমে প্রযুক্তি প্রশিক্ষণ, অনলাইন সেবা এবং নিত্যপ্রয়োজনীয় পণ্য--সবকিছু একই ছাদের নিচে।",
   domain: "hijibusy.com.bd",
   url: "https://hijibusy.com.bd",
   phone: "+8801608567339",
@@ -59,9 +62,11 @@ export const siteConfig = {
   whatsappLink: "https://wa.me/8801608567339?text=Hello%20HijiBusy%20Team%2C%20I%20would%20like%20to%20inquire%20about%20your%20services.",
   email: "contact@hijibusy.com.bd",
   locationDisplay: "Narayanpur Bazar Bus Stand, 1st Floor, Guthia, Wazirpur, Barishal — 8531",
+  bengaliLocationDisplay: "নারায়ণপুর বাজার বাসস্ট্যান্ড, ১ম তলা, গুঠিয়া, উজিরপুর, বরিশাল - ৮৫৩১",
   locationShort: "Wazirpur, Barishal — 8531",
   googleMapsQuery: "https://maps.app.goo.gl/iRAoM7YFov5197mEA",
   workingHours: "Saturday – Thursday: 9:00 AM – 9:00 PM | Friday: 3:00 PM – 9:00 PM",
+  bengaliWorkingHours: "শনিবার - বৃহস্পতিবার: সকাল ৯টা - রাত ৯টা | শুক্রবার: বিকেল ৩টা - রাত ৯টা",
 };
 
 export const businessCategories: ServiceItem[] = [
@@ -70,7 +75,7 @@ export const businessCategories: ServiceItem[] = [
     title: "Computer & Technology Store",
     bengaliTitle: "কম্পিউটার ও প্রযুক্তি স্টোর",
     description: "Mobile phones, laptops, desktops, components, networking gear, accessories and maker electronics — all with verified reliability.",
-    bengaliDescription: "মোবাইল ফোন, ল্যাপটপ, ডেস্কটপ, কম্পোনেন্ট, নেটওয়ার্কিং সরঞ্জাম ও ইলেকট্রনিক্স — সব যাচাইকৃত নির্ভরযোগ্যতা সহ।",
+    bengaliDescription: "মোবাইল ফোন, ল্যাপটপ, ডেস্কটপ কম্পিউটার, কম্পিউটার যন্ত্রাংশ, নেটওয়ার্কিং সরঞ্জাম, বিভিন্ন অ্যাক্সেসরিজ ও ইলেকট্রনিকস সামগ্রী--আপনার প্রয়োজন অনুযায়ী পণ্য বাছাইয়ে আমরা পাশে আছি।",
     icon: "ShoppingBag",
     link: "/products",
     ctaLabel: "Browse Products",
@@ -83,10 +88,10 @@ export const businessCategories: ServiceItem[] = [
       "Electronic components, dev boards & diagnostic tools"
     ],
     bengaliHighlights: [
-      "মোবাইল ফোন, স্মার্টফোন ও আনুষাঙ্গিক",
-      "নতুন ল্যাপটপ, কাস্টম ডেস্কটপ ও কম্পোনেন্ট",
-      "কীবোর্ড, মাউস, মনিটর ও অডিও পেরিফেরাল",
-      "নেটওয়ার্ক সুইচ, রাউটার ও স্ট্রাকচার্ড ক্যাবলিং",
+      "স্মার্টফোন ও মোবাইল অ্যাক্সেসরিজ",
+      "নতুন ল্যাপটপ, কাস্টম ডেস্কটপ ও কম্পিউটার যন্ত্রাংশ",
+      "কিবোর্ড, মাউস, মনিটর, স্পিকার ও অন্যান্য পেরিফেরাল",
+      "রাউটার, নেটওয়ার্ক সুইচ ও নেটওয়ার্কিং সরঞ্জাম",
       "ইলেকট্রনিক কম্পোনেন্ট, ডেভ বোর্ড ও ডায়াগনস্টিক টুলস"
     ]
   },
@@ -95,11 +100,11 @@ export const businessCategories: ServiceItem[] = [
     title: "Sales & Service Center",
     bengaliTitle: "সেলস ও সার্ভিস সেন্টার",
     description: "Professional hardware troubleshooting, precision diagnostics, chip-level laptop repair, and network support.",
-    bengaliDescription: "পেশাদার হার্ডওয়্যার ট্রাবলশুটিং, নির্ভুল ডায়াগনস্টিক, চিপ-লেভেল ল্যাপটপ মেরামত এবং নেটওয়ার্ক সাপোর্ট।",
+    bengaliDescription: "ল্যাপটপ, ডেস্কটপ ও অন্যান্য প্রযুক্তিপণ্যের সমস্যা শনাক্তকরণ, মেরামত, রক্ষণাবেক্ষণ এবং প্রয়োজনীয় প্রযুক্তিগত সহায়তা--সেবায় স্বচ্ছতা ও যত্ন আমাদের অগ্রাধিকার।",
     icon: "Wrench",
     link: "/services",
     ctaLabel: "Book a Repair",
-    bengaliCtaLabel: "মেরামত বুক করুন",
+    bengaliCtaLabel: "মেরামতের জন্য যোগাযোগ করুন",
     highlights: [
       "Laptop display, motherboard & battery repairs",
       "Desktop cleaning, thermal repasting & upgrades",
@@ -108,10 +113,10 @@ export const businessCategories: ServiceItem[] = [
       "Printer servicing, ink refills & hardware maintenance"
     ],
     bengaliHighlights: [
-      "ল্যাপটপ ডিসপ্লে, মাদারবোর্ড ও ব্যাটারি মেরামত",
-      "ডেস্কটপ ক্লিনিং, থার্মাল রিপেস্টিং ও আপগ্রেড",
-      "অপারেটিং সিস্টেম, লাইসেন্সড সফটওয়্যার ও অ্যান্টিভাইরাস",
-      "লোকাল এরিয়া নেটওয়ার্ক (LAN) ও Wi-Fi সেটআপ",
+      "ল্যাপটপের ডিসপ্লে, মাদারবোর্ড ও ব্যাটারি মেরামত",
+      "ডেস্কটপ পরিষ্কার, তাপ নিয়ন্ত্রণ ও হার্ডওয়্যার আপগ্রেড",
+      "অপারেটিং সিস্টেম সেটআপ ও লাইসেন্সযুক্ত সফটওয়্যার ইনস্টলেশন",
+      "LAN, Wi-Fi ও নেটওয়ার্ক স্থাপন ও কনফিগারেশন",
       "প্রিন্টার সার্ভিসিং, কার্ট্রিজ রিফিল ও রক্ষণাবেক্ষণ"
     ]
   },
@@ -120,11 +125,11 @@ export const businessCategories: ServiceItem[] = [
     title: "Training & Technology Center",
     bengaliTitle: "ট্রেনিং ও প্রযুক্তি কেন্দ্র",
     description: "Hands-on, project-based education in modern computing, AI, Cloud, Linux, DevOps, and foundational IT skills.",
-    bengaliDescription: "আধুনিক কম্পিউটিং, AI, ক্লাউড, লিনাক্স, DevOps এবং মৌলিক আইটি দক্ষতায় হাতে-কলমে প্রজেক্ট-ভিত্তিক শিক্ষা।",
+    bengaliDescription: "শুধু তাত্ত্বিক শিক্ষা নয়, বাস্তব কাজের মাধ্যমে আধুনিক প্রযুক্তি শেখার সুযোগ। কম্পিউটার শিক্ষা থেকে শুরু করে Artificial Intelligence, Cloud Computing, Linux ও DevOps--দক্ষতা অর্জনে থাকছে ব্যবহারিক প্রশিক্ষণ।",
     icon: "GraduationCap",
     link: "/training",
     ctaLabel: "View Courses",
-    bengaliCtaLabel: "কোর্স দেখুন",
+    bengaliCtaLabel: "প্রশিক্ষণ কোর্স দেখুন",
     highlights: [
       "Artificial Intelligence & Generative AI workflows",
       "Cloud Infrastructure & AWS cloud engineering",
@@ -133,10 +138,10 @@ export const businessCategories: ServiceItem[] = [
       "Small-batch practical workshops with real machines"
     ],
     bengaliHighlights: [
-      "আর্টিফিশিয়াল ইন্টেলিজেন্স ও জেনারেটিভ AI",
-      "ক্লাউড ইনফ্রাস্ট্রাকচার ও AWS ক্লাউড ইঞ্জিনিয়ারিং",
-      "লিনাক্স টার্মিনাল, Bash ও DevOps ফান্ডামেন্টালস",
-      "কম্পিউটার লিটারেসি, অফিস স্যুট ও ইন্টারনেট নিরাপত্তা",
+      "কৃত্রিম বুদ্ধিমত্তা (AI) ও Generative AI",
+      "ক্লাউড কম্পিউটিং ও AWS",
+      "Linux, Bash ও DevOps-এর ব্যবহারিক প্রশিক্ষণ",
+      "কম্পিউটার পরিচালনা, অফিস অ্যাপ্লিকেশন ও ইন্টারনেট নিরাপত্তা",
       "ছোট ব্যাচে বাস্তব মেশিনে হাতে-কলমে ওয়ার্কশপ"
     ]
   },
@@ -145,11 +150,11 @@ export const businessCategories: ServiceItem[] = [
     title: "Digital Services & Assistance",
     bengaliTitle: "ডিজিটাল সার্ভিস ও সহায়তা",
     description: "Convenient online application assistance, official document drafting, precision scanning, and tech consultations.",
-    bengaliDescription: "সহজ অনলাইন আবেদন সহায়তা, সরকারি ডকুমেন্ট রচনা, নির্ভুল স্ক্যানিং এবং প্রযুক্তি পরামর্শ।",
+    bengaliDescription: "অনলাইন আবেদন, প্রয়োজনীয় কাগজপত্র তৈরি, প্রিন্টিং, ফটোকপি, স্ক্যানিং এবং প্রযুক্তি-সংক্রান্ত বিভিন্ন কাজে নির্ভরযোগ্য সহায়তা।",
     icon: "Globe",
     link: "/digital-services",
     ctaLabel: "Get Assistance",
-    bengaliCtaLabel: "সহায়তা নিন",
+    bengaliCtaLabel: "ডিজিটাল সেবা নিন",
     highlights: [
       "Govt portal applications, passport & university registrations",
       "Professional CV, document design & print-ready formatting",
@@ -158,11 +163,11 @@ export const businessCategories: ServiceItem[] = [
       "One-on-one digital assistance & personalized IT guidance"
     ],
     bengaliHighlights: [
-      "সরকারি পোর্টাল আবেদন, পাসপোর্ট ও বিশ্ববিদ্যালয় ভর্তি",
-      "পেশাদার সিভি, ডকুমেন্ট ডিজাইন ও প্রিন্ট ফরম্যাটিং",
-      "হাই-স্পিড কালার প্রিন্টিং, ফটোকপি ও ডকুমেন্ট ডিজিটাইজেশন",
-      "পাসপোর্ট সাইজ ফটো তোলা ও ফটো প্রিন্ট",
-      "ব্যক্তিগত ডিজিটাল সহায়তা ও আইটি পরামর্শ"
+      "সরকারি ওয়েবসাইটে আবেদন ও পাসপোর্ট-সংক্রান্ত সহায়তা",
+      "বিশ্ববিদ্যালয়ে ভর্তি আবেদন ও অনলাইন নিবন্ধন",
+      "পেশাদার CV তৈরি ও ডকুমেন্ট ফরম্যাটিং",
+      "রঙিন প্রিন্ট, ফটোকপি ও ডকুমেন্ট স্ক্যানিং",
+      "পাসপোর্ট সাইজ ছবি তোলা ও প্রিন্ট করা"
     ]
   },
   {
@@ -174,7 +179,7 @@ export const businessCategories: ServiceItem[] = [
     link: "/products",
     ctaLabel: "Learn More",
     bengaliCtaLabel: "আরও জানুন",
-    bengaliDescription: "সাশ্রয়ী মূল্যে হিমায়িত গরু, খাসি, চিংড়ি, ইলিশ ও তাজা মাছ — স্থানীয় নিম্ন-আয়ের পরিবার ও সিএসআর কার্যক্রমে সহায়তার জন্য বিতরণ।",
+    bengaliDescription: "পরিবারের সাধ্যের মধ্যে মানসম্মত খাদ্যপণ্য পৌঁছে দেওয়ার লক্ষ্যে আমাদের পরিকল্পনায় রয়েছে তাজা ও হিমায়িত মাছ, মাংস এবং অন্যান্য খাদ্যপণ্যের সরবরাহ।",
     highlights: [
       "Frozen beef & mutton at fair community prices",
       "Fresh Hilsha, prawn & seasonal fish supply",
@@ -183,10 +188,10 @@ export const businessCategories: ServiceItem[] = [
       "Direct from trusted local suppliers — no middlemen"
     ],
     bengaliHighlights: [
-      "ন্যায্য মূল্যে হিমায়িত গরু ও খাসির মাংস",
-      "তাজা ইলিশ, চিংড়ি ও মৌসুমি মাছ সরবরাহ",
-      "নিম্ন-আয়ের পরিবারের জন্য সাশ্রয়ী বিতরণ",
-      "স্থানীয় খাদ্য নিরাপত্তায় সিএসআর উদ্যোগ",
+      "গরু ও খাসির হিমায়িত মাংস",
+      "ইলিশ, চিংড়ি ও মৌসুমি মাছ",
+      "সাশ্রয়ী মূল্যে খাদ্যপণ্য সরবরাহ",
+      "স্থানীয় পর্যায়ে খাদ্য সরবরাহব্যবস্থা গড়ে তোলার উদ্যোগ",
       "বিশ্বস্ত স্থানীয় সরবরাহকারী থেকে সরাসরি"
     ]
   },
@@ -199,7 +204,7 @@ export const businessCategories: ServiceItem[] = [
     link: "/products",
     ctaLabel: "Stay Tuned",
     bengaliCtaLabel: "আপডেট পান",
-    bengaliDescription: "আসন্ন হিজিবিজি ব্র্যান্ডের রান্নার তেল — মান, সাশ্রয়ী মূল্য ও সমাজের আস্থার জন্য স্থানীয়ভাবে উৎপাদিত ও বিতরণকৃত।",
+    bengaliDescription: "নিজস্ব ব্র্যান্ডে মানসম্মত ও সাশ্রয়ী ভোজ্যতেল উৎপাদন ও বাজারজাত করার পরিকল্পনা নিয়ে আসছে হিজিবিজি।",
     highlights: [
       "HijiBusy-branded edible cooking oil",
       "Locally produced & quality-tested",
@@ -208,10 +213,10 @@ export const businessCategories: ServiceItem[] = [
       "Supporting local agriculture and supply chains"
     ],
     bengaliHighlights: [
-      "হিজিবিজি ব্র্যান্ডের ভোজ্য রান্নার তেল",
-      "স্থানীয়ভাবে উৎপাদিত ও মানসম্পন্ন",
-      "দৈনন্দিন পরিবারের জন্য সাশ্রয়ী মূল্য",
-      "বরিশাল জুড়ে সামাজিক বিতরণ নেটওয়ার্ক",
+      "হিজিবিজি ব্র্যান্ডের ভোজ্যতেল",
+      "স্থানীয়ভাবে উৎপাদন ও মান যাচাইয়ের উদ্যোগ",
+      "পরিবারের দৈনন্দিন ব্যবহারের উপযোগী পণ্য",
+      "স্থানীয় বাজারভিত্তিক সরবরাহব্যবস্থা",
       "স্থানীয় কৃষি ও সাপ্লাই চেইন সহায়তা"
     ]
   }
@@ -221,34 +226,45 @@ export const whyChooseHijiBusy = [
   {
     id: "all-in-one",
     title: "One Destination — Technology, Food & Services",
+    bengaliTitle: "এক ঠিকানায় প্রযুক্তি, শিক্ষা, পণ্য ও সেবা",
     description: "From laptops and AI courses to fresh fish and cooking oil, HijiBusy is building an everything store for the Barishal community — tech, training, food, and daily needs under one brand.",
+    bengaliDescription: "কম্পিউটার ও মোবাইল থেকে শুরু করে এআই প্রশিক্ষণ, ডিজিটাল সেবা এবং ভবিষ্যতের খাদ্যপণ্য--স্থানীয় মানুষের প্রয়োজনকে কেন্দ্র করে গড়ে উঠছে হিজিবিজি।",
     icon: "Layers"
   },
   {
     id: "practical-learning",
     title: "Practical, Skill-Oriented Learning",
+    bengaliTitle: "ব্যবহারিক ও কর্মমুখী শিক্ষা",
     description: "We don't teach dry theory from slides. Our students work directly on real servers, cloud consoles, hardware rigs, and AI pipelines to gain marketable job-ready skills.",
+    bengaliDescription: "শুধু বই বা স্লাইডের মধ্যে সীমাবদ্ধ নয়। বাস্তব কম্পিউটার, হার্ডওয়্যার, সার্ভার, ক্লাউড প্ল্যাটফর্ম ও AI টুল ব্যবহার করে শেখার সুযোগ তৈরি করাই আমাদের লক্ষ্য।",
     icon: "Cpu"
   },
   {
     id: "accessible-solutions",
     title: "Affordable & Fair Pricing for Everyone",
+    bengaliTitle: "সবার সাধ্যের মধ্যে মানসম্মত সেবা",
     description: "Transparent pricing with no hidden charges — whether for a student laptop, a laptop repair, a cooking oil bottle, or a training course. We serve every budget with the same respect.",
+    bengaliDescription: "পণ্য কেনা, কম্পিউটার মেরামত কিংবা প্রশিক্ষণ--প্রতিটি ক্ষেত্রেই সেবার মান, মূল্য ও শর্ত সম্পর্কে স্বচ্ছতা বজায় রাখার প্রতিশ্রুতি।",
     icon: "ShieldCheck"
   },
   {
     id: "personalized-support",
     title: "Personalized Customer Support",
+    bengaliTitle: "ব্যক্তিগত যত্ন ও আন্তরিক সহায়তা",
     description: "Every problem receives dedicated attention. Our technicians and instructors take time to explain diagnoses, options, and best practices in plain language.",
+    bengaliDescription: "প্রতিটি গ্রাহকের প্রয়োজন আলাদা। তাই সমস্যা বোঝা, সমাধানের বিকল্প জানানো এবং প্রয়োজনীয় পরামর্শ দেওয়াকে আমরা গুরুত্ব দিই।",
     icon: "HeartHandshake"
   },
   {
     id: "community-focused",
     title: "Community-Focused Approach",
+    bengaliTitle: "স্থানীয় উন্নয়ন, বৈশ্বিক সম্ভাবনা",
     description: "Rooted in Bangladesh, empowering local youths, entrepreneurs, and families with the digital literacy and tech capabilities needed for modern livelihoods.",
+    bengaliDescription: "স্থানীয় শিক্ষার্থী, তরুণ, উদ্যোক্তা ও পরিবারকে প্রযুক্তিগত দক্ষতায় এগিয়ে নিতে চাই, যেন তাঁরা নিজেদের সম্ভাবনাকে স্থানীয় ও আন্তর্জাতিক পর্যায়ে কাজে লাগাতে পারেন।",
     icon: "Users"
   }
 ];
+
 
 export const featuredCourses: TrainingCourse[] = [
   {
@@ -260,12 +276,20 @@ export const featuredCourses: TrainingCourse[] = [
     duration: "4 Weeks",
     mode: "Hands-on Workshop",
     description: "Built for SSC/HSC students and local job seekers in Barishal. Learn to use a computer confidently — typing, Office, internet, email, and phone use in a professional way. The first step to every digital career.",
+    bengaliDescription: "কম্পিউটার ব্যবহারে আত্মবিশ্বাসী হয়ে উঠুন। টাইপিং, ফাইল ব্যবস্থাপনা, অফিস অ্যাপ্লিকেশন, ইন্টারনেট ও ইমেইল ব্যবহারের প্রয়োজনীয় দক্ষতা অর্জন করুন।",
     curriculum: [
       "Typing, file management & Windows navigation",
       "MS Word, Excel & PowerPoint for real tasks",
       "Safe internet, email & Google Workspace basics",
       "Smartphone productivity & mobile data safety",
       "Job application, CV formatting & digital forms"
+    ],
+    bengaliCurriculum: [
+      "বাংলা ও ইংরেজি টাইপিং এবং ফাইল ব্যবস্থাপনা",
+      "Windows পরিচালনা ও কম্পিউটারের মৌলিক ব্যবহার",
+      "MS Word, Excel ও PowerPoint",
+      "নিরাপদ ইন্টারনেট, ইমেইল ও Google Workspace-এর প্রাথমিক ব্যবহার",
+      "চাকরির আবেদন, CV ফরম্যাটিং ও ডিজিটাল ফর্ম পূরণ"
     ],
     featured: true
   },
@@ -278,12 +302,20 @@ export const featuredCourses: TrainingCourse[] = [
     duration: "6 Weeks (Hands-on)",
     mode: "Hands-on Workshop",
     description: "For college students and local youth who want to earn in USD from home. Master Fiverr, Upwork, graphic design, copywriting, and data entry — global income without leaving your city.",
+    bengaliDescription: "অনলাইনে কাজ করার জন্য প্রয়োজনীয় দক্ষতা, কাজের ধরন, ক্লায়েন্টের সঙ্গে যোগাযোগ এবং মার্কেটপ্লেস ব্যবহারের বাস্তব ধারণা অর্জন করুন।",
     curriculum: [
       "Setting up professional Fiverr & Upwork profiles",
       "Graphic design basics with Canva & Photoshop",
       "Copywriting, content writing & SEO fundamentals",
       "Data entry, lead generation & virtual assistant tasks",
       "Payment methods: Payoneer, bKash & bank transfers"
+    ],
+    bengaliCurriculum: [
+      "Fiverr ও Upwork-এ প্রোফাইল তৈরি ও সাজানো",
+      "Canva ও Photoshop দিয়ে গ্রাফিক ডিজাইনের প্রাথমিক কাজ",
+      "কপিরাইটিং ও কনটেন্ট রাইটিং",
+      "SEO ও ডেটা এন্ট্রির মৌলিক ধারণা",
+      "Payoneer, bKash ও ব্যাংক ট্রান্সফারে পেমেন্ট পদ্ধতি"
     ],
     featured: true
   },
@@ -296,12 +328,20 @@ export const featuredCourses: TrainingCourse[] = [
     duration: "6 Weeks (Hands-on)",
     mode: "Hands-on Workshop",
     description: "Learn to use AI tools that companies worldwide pay for today. Prompt engineering, ChatGPT automation, AI image generation, and simple AI workflows — skills that work from anywhere on earth.",
+    bengaliDescription: "আধুনিক AI টুল ব্যবহার করে কাজের দক্ষতা ও উৎপাদনশীলতা বাড়াতে শিখুন। লেখালেখি, গবেষণা, ছবি তৈরি, কোডিং ও দৈনন্দিন কাজের অটোমেশনে AI-এর ব্যবহারিক প্রয়োগ জানুন।",
     curriculum: [
       "ChatGPT, Gemini & Claude — practical daily use",
       "Prompt engineering for writing, coding & data tasks",
       "AI image generation: Midjourney, DALL-E, Stable Diffusion",
       "Automating repetitive work with AI tools",
       "Capstone: build a personal AI-powered business tool"
+    ],
+    bengaliCurriculum: [
+      "ChatGPT, Gemini ও Claude-এর ব্যবহার",
+      "কার্যকর নির্দেশনা বা Prompt Engineering",
+      "AI দিয়ে লেখা, গবেষণা ও কোডিং",
+      "AI-ভিত্তিক ছবি তৈরি ও সহজ Workflow Automation",
+      "ব্যক্তিগত AI-চালিত ব্যবসায়িক টুল তৈরির ক্যাপস্টোন প্রজেক্ট"
     ],
     featured: true
   },
@@ -314,6 +354,7 @@ export const featuredCourses: TrainingCourse[] = [
     duration: "8 Weeks (Lab-Based)",
     mode: "Classroom & Lab",
     description: "One of the most in-demand skills globally. Deploy real servers, manage databases, and build cloud applications on AWS — the same platform used by Netflix, Airbnb, and thousands of startups hiring right now.",
+    bengaliDescription: "ক্লাউড প্রযুক্তির বাস্তব ব্যবহার শিখুন। AWS ব্যবহার করে সার্ভার তৈরি, ডেটা সংরক্ষণ, নিরাপত্তা ব্যবস্থাপনা এবং ওয়েবসাইট হোস্টিংয়ের হাতে-কলমে অভিজ্ঞতা অর্জন করুন।",
     curriculum: [
       "Cloud concepts & AWS Free Tier hands-on setup",
       "EC2 servers, S3 storage & IAM permissions",
@@ -321,9 +362,17 @@ export const featuredCourses: TrainingCourse[] = [
       "RDS database, monitoring & cost control",
       "AWS Cloud Practitioner certification prep"
     ],
+    bengaliCurriculum: [
+      "ক্লাউড কম্পিউটিংয়ের মৌলিক ধারণা",
+      "AWS অ্যাকাউন্ট ও Free Tier ব্যবহারের নিয়ম",
+      "EC2, S3 ও IAM-এর ব্যবহার",
+      "ক্লাউডে ওয়েবসাইট হোস্টিং ও সার্ভার ব্যবস্থাপনা",
+      "AWS Cloud Practitioner সার্টিফিকেশন প্রস্তুতি"
+    ],
     featured: true
   }
 ];
+
 export const featuredProducts: ProductItem[] = [
   {
     id: "prod-1",
