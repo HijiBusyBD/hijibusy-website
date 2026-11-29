@@ -59,7 +59,7 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
 
       {showTagline && (
         <span
-          className="text-[13px] italic font-semibold tracking-wide mt-0.5 pl-0.5"
+          className="text-[11px] italic font-semibold tracking-wide leading-none pl-0.5"
           style={{
             color: taglineColor,
             fontFamily: "Montserrat, system-ui, sans-serif",
