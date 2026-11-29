@@ -1,8 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <!-- Navy background square with rounded corners -->
-  <rect width="32" height="32" rx="6" fill="#0B2D7B"/>
-  <!-- White "H" letterform -->
-  <text x="4" y="26" font-family="Montserrat, system-ui, sans-serif" font-size="24" font-weight="800" fill="white">H</text>
-  <!-- Orange arc over the H -->
-  <path d="M 4 10 Q 16 2 28 8" stroke="#FF7A00" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- Navy rounded square background -->
+  <rect width="32" height="32" rx="5" fill="#0B2D7B"/>
+
+  <!-- White "H" letterform, centered -->
+  <text
+    x="4"
+    y="25"
+    font-family="Montserrat, 'Arial Black', system-ui, sans-serif"
+    font-size="22"
+    font-weight="800"
+    fill="white"
+  >H</text>
+
+  <!--
+    Orange arc: starts above the right vertical bar of H (~x=18),
+    peaks just above and to the right (~x=22, y=5),
+    ends at the right edge (~x=27).
+    Short tight arc — mirrors the logo's arc position over the H-to-i region.
+  -->
+  <path
+    d="M 15 11 Q 21 4 27 9"
+    stroke="#FF7A00"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    fill="none"
+  />
 </svg>
