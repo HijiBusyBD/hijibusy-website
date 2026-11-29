@@ -17,15 +17,15 @@ export default function TrainingSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="max-w-2xl">
             <span className="text-xs font-bold text-brand-sky uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-md border border-brand-sky/20 inline-block mb-3">
-              {t("Practical Technology Academy", "ব্যবহারিক প্রযুক্তি একাডেমি")}
+              {t("Learn Skills That Pay — Locally & Globally", "শিখুন — স্থানীয় ও বৈশ্বিক দক্ষতা")}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-royalDark tracking-tight">
-              {t("Featured Training Programs", "বিশেষ ট্রেনিং প্রোগ্রামসমূহ")}
+              {t("From Barishal to the World", "বরিশাল থেকে বিশ্বে")}
             </h2>
             <p className={`text-base text-ink-muted mt-2 ${isBengali ? "font-bengali" : ""}`}>
               {t(
-                "Step into real-world computing. Learn with direct access to hardware labs, cloud sandboxes, and modern AI toolchains.",
-                "বাস্তব কম্পিউটিং জগতে প্রবেশ করুন। হার্ডওয়্যার ল্যাব, ক্লাউড স্যান্ডবক্স এবং আধুনিক AI টুলচেইনে সরাসরি হাত দিয়ে শিখুন।"
+                "Built for SSC/HSC students and local youth. Skills that earn globally — from freelancing and AI to cloud engineering — all taught with real equipment in Wazirpur, Barishal.",
+                "এসএসসি/এইচএসি শিক্ষার্থী ও স্থানীয় তরুণদের জন্য। ফ্রিল্যান্সিং থেকে AI ও ক্লাউড — বাস্তব যন্ত্রপাতিতে হাতে-কলমে শিক্ষা, বরিশালে বসেই বৈশ্বিক আয়।"
               )}
             </p>
           </div>
