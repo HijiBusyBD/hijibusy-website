@@ -71,12 +71,12 @@ export default function CategoryCards() {
                   </h3>
 
                   <p className={`text-sm text-ink-muted mb-4 leading-relaxed ${isBengali ? "font-bengali" : ""}`}>
-                    {item.description}
+                    {isBengali ? (item.bengaliDescription ?? item.description) : item.description}
                   </p>
 
                   <ul className="space-y-1.5 mb-6 pt-4 border-t border-blue-50 text-xs text-ink-body flex-grow">
-                    {item.highlights.slice(0, 4).map((h, i) => (
-                      <li key={i} className="flex items-start gap-2">
+                    {(isBengali ? (item.bengaliHighlights ?? item.highlights) : item.highlights).slice(0, 4).map((h, i) => (
+                      <li key={i} className={`flex items-start gap-2 ${isBengali ? "font-bengali" : ""}`}>
                         <Check className="w-3.5 h-3.5 text-brand-sky mt-0.5 flex-shrink-0" />
                         <span>{h}</span>
                       </li>
@@ -87,7 +87,7 @@ export default function CategoryCards() {
                     href={item.link}
                     className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-royal hover:bg-brand-royalLight text-white font-semibold text-xs transition-colors duration-200"
                   >
-                    <span>{isBengali ? item.bengaliTitle : (item.ctaLabel ?? item.title)}</span>
+                    <span>{isBengali ? (item.bengaliCtaLabel ?? item.bengaliTitle ?? item.ctaLabel) : (item.ctaLabel ?? item.title)}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
