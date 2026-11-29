@@ -46,14 +46,13 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
         aria-hidden="true"
       >
         {/*
-          Asymmetric arc matching reference exactly:
-          - Starts at the right bar of "H" at cap-height level (x=28, y=36)
-          - Peaks high above the "i" dot (control points pull to y=0)
-          - Ends just above the "B" capital (x=108, y=20) — higher than start
-          - Left side steep, right side gentle — the brand swoosh shape
+          Arc: starts at top of H's RIGHT vertical bar (x=30, y=36 = cap-height)
+          Peaks high above the two "i" dots (control at y=0)
+          Ends just before "B" starts (x=100, y=18)
+          Asymmetric: left side steep, right side gentle
         */}
         <path
-          d="M 28 36 C 28 0, 90 0, 108 20"
+          d="M 30 36 C 30 0, 80 0, 100 18"
           stroke="#FF7A00"
           strokeWidth="4"
           strokeLinecap="round"
