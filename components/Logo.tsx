@@ -30,18 +30,14 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
   return (
     <Link
       href="/"
-      className={`inline-flex flex-col items-center group focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 rounded-lg ${className}`}
+      className={`inline-flex group focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 rounded-lg ${className}`}
       aria-label="HijiBusy — go to homepage"
     >
-      {/*
-        viewBox cropped to the wordmark area: x=37, y=20, width=704, height=212
-        Arc path and all glyph paths are from the reference vector — no font dependency.
-      */}
       <svg
-        viewBox="37 20 704 212"
+        viewBox="37 20 704 240"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-10 w-auto"
+        className="h-12 w-auto"
         aria-hidden="true"
       >
         {/* Orange arc — exact path from reference SVG, color updated to brand orange */}
@@ -57,16 +53,21 @@ export default function Logo({ className = "", variant = "dark", showTagline = t
       </svg>
 
       {showTagline && (
-        <span
-          className="text-[11px] italic font-semibold tracking-wide leading-none mt-0.5"
-          style={{
-            color: taglineColor,
-            fontFamily: "Montserrat, system-ui, sans-serif",
-          }}
+        <text
+          x="389"
+          y="248"
+          textAnchor="middle"
+          fontFamily="Montserrat, system-ui, sans-serif"
+          fontSize="28"
+          fontWeight="600"
+          fontStyle="italic"
+          letterSpacing="1"
+          fill={taglineColor}
         >
           Work Smarter, Grow Faster.
-        </span>
+        </text>
       )}
+      </svg>
     </Link>
   );
 }
