@@ -103,11 +103,15 @@ export default function AboutPage() {
                   </span>
                   <span className="text-xs font-semibold text-brand-blue font-bengali">{item.bengaliTitle}</span>
                 </div>
-                <h3 className="text-xl font-bold text-brand-royal">{item.title}</h3>
-                <p className="text-sm text-ink-muted leading-relaxed">{item.description}</p>
+                <h3 className={`text-xl font-bold text-brand-royal ${isBengali ? "font-bengali" : ""}`}>
+                  {isBengali ? (item.bengaliTitle ?? item.title) : item.title}
+                </h3>
+                <p className={`text-sm text-ink-muted leading-relaxed ${isBengali ? "font-bengali" : ""}`}>
+                  {isBengali ? (item.bengaliDescription ?? item.description) : item.description}
+                </p>
                 <div className="space-y-2 pt-2 border-t border-blue-50">
-                  {item.highlights.map((h, i) => (
-                    <div key={i} className="flex items-start gap-2 text-xs text-ink-muted">
+                  {(isBengali ? (item.bengaliHighlights ?? item.highlights) : item.highlights).map((h, i) => (
+                    <div key={i} className={`flex items-start gap-2 text-xs text-ink-muted ${isBengali ? "font-bengali" : ""}`}>
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
                       <span>{h}</span>
                     </div>
@@ -116,9 +120,9 @@ export default function AboutPage() {
                 <div className="pt-2">
                   <Link
                     href={item.link}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange hover:text-brand-orangeHover"
+                    className={`inline-flex items-center gap-1.5 text-xs font-bold text-brand-orange hover:text-brand-orangeHover ${isBengali ? "font-bengali" : ""}`}
                   >
-                    <span>{t(`View ${item.title}`, item.bengaliTitle + " দেখুন")}</span>
+                    <span>{isBengali ? (item.bengaliCtaLabel ?? item.bengaliTitle + " দেখুন") : `View ${item.title}`}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
