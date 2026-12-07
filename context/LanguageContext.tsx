@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
 export type Language = "en" | "bn";
 
@@ -9,7 +9,8 @@ interface LanguageContextType {
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
   isBengali: boolean;
-  t: (en: string, bn: string) => string;
+  /** Returns en or bn string; also accepts ReactNode for JSX interpolation */
+  t: <T extends string | ReactNode>(en: T, bn: T) => T;
 }
 
 const LanguageContext = createContext<LanguageContextType>({
@@ -17,7 +18,7 @@ const LanguageContext = createContext<LanguageContextType>({
   setLanguage: () => {},
   toggleLanguage: () => {},
   isBengali: false,
-  t: (en: string, bn: string) => en,
+  t: <T extends string | ReactNode>(en: T, _bn: T) => en,
 });
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -31,7 +32,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         document.documentElement.lang = saved === "bn" ? "bn" : "en";
       }
     } catch {
-      // LocalStorage unavailable in SSR or restricted iframe
+      // LocalStorage unavailable in SSR or restricted context
     }
   }, []);
 
@@ -39,27 +40,18 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setLanguageState(lang);
     try {
       localStorage.setItem("hijibusy_lang", lang);
-      // Keep the html[lang] attribute in sync for screen readers and SEO.
       document.documentElement.lang = lang === "bn" ? "bn" : "en";
     } catch {}
   };
 
-  const toggleLanguage = () => {
-    setLanguage(language === "en" ? "bn" : "en");
-  };
+  const toggleLanguage = () => setLanguage(language === "en" ? "bn" : "en");
 
-  const t = (en: string, bn: string) => (language === "bn" ? bn : en);
+  function t<T extends string | ReactNode>(en: T, bn: T): T {
+    return language === "bn" ? bn : en;
+  }
 
   return (
-    <LanguageContext.Provider
-      value={{
-        language,
-        setLanguage,
-        toggleLanguage,
-        isBengali: language === "bn",
-        t,
-      }}
-    >
+    <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, isBengali: language === "bn", t }}>
       {children}
     </LanguageContext.Provider>
   );
