@@ -1,28 +1,16 @@
-import React from "react";
 import type { Metadata } from "next";
-import HeroSection from "@/components/HeroSection";
-import CategoryCards from "@/components/CategoryCards";
-import WhyUsSection from "@/components/WhyUsSection";
-import TrainingSection from "@/components/TrainingSection";
-import ProductShowcase from "@/components/ProductShowcase";
-import MissionBanner from "@/components/MissionBanner";
-import ContactSection from "@/components/ContactSection";
-import { siteConfig } from "@/data/siteData";
+import HomePageClient from "@/components/HomePageClient";
 
 export const metadata: Metadata = {
-  alternates: { canonical: siteConfig.url },
+  title: "HijiBusy — Build Your Digital Future",
+  description:
+    "Learn AI engineering, build intelligent systems, and automate everything. Practical courses on agentic AI, RAG, LLM engineering, n8n automation, and AI infrastructure.",
+  openGraph: {
+    title: "HijiBusy — Build Your Digital Future",
+    description: "Learn AI. Build Intelligent Systems. Automate Everything.",
+  },
 };
 
 export default function HomePage() {
-  return (
-    <>
-      <HeroSection />
-      <CategoryCards />
-      <WhyUsSection />
-      <TrainingSection />
-      <ProductShowcase />
-      <MissionBanner />
-      <ContactSection />
-    </>
-  );
+  return <HomePageClient />;
 }
