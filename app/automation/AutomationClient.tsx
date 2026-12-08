@@ -45,7 +45,7 @@ export default function AutomationClient() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
               { icon: FileText, label: t("Full documentation", "সম্পূর্ণ ডকুমেন্টেশন") },
-              { icon: Zap, label: t("Verified functionality", "যাচাইকৃত কার্যকারিতা") },
+              { icon: Zap, label: t("Designed for production", "প্রোডাকশনের জন্য ডিজাইন") },
               { icon: Shield, label: t("License included", "লাইসেন্স অন্তর্ভুক্ত") },
               { icon: Download, label: t("Secure digital delivery", "নিরাপদ ডিজিটাল ডেলিভারি") },
             ].map((f) => (

@@ -45,12 +45,12 @@ export const metadata: Metadata = {
     siteName: "HijiBusy",
     locale: "en_BD",
     type: "website",
-    images: [{ url: "/logo.svg", width: 800, height: 400, alt: "HijiBusy AI Engineering Academy" }],
+    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "HijiBusy — Practical AI Engineering Products & Education" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "HijiBusy — AI Engineering Academy",
-    description: "Practical AI engineering education and digital products.",
+    title: "HijiBusy — Practical AI Engineering Products & Education",
+    description: "Build. Learn. Automate. Grow. — practical AI engineering products and self-paced education.",
   },
   icons: { icon: "/favicon.svg" },
 };

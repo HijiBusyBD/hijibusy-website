@@ -26,8 +26,8 @@ export const siteConfig = {
 
 export const navigationLinks = [
   { name: "Home", href: "/", bengali: "হোম" },
-  { name: "Academy", href: "/academy", bengali: "একাডেমি" },
   { name: "Automation Lab", href: "/automation", bengali: "অটোমেশন ল্যাব" },
+  { name: "Academy", href: "/academy", bengali: "একাডেমি" },
   { name: "Digital Products", href: "/digital-products", bengali: "ডিজিটাল পণ্য" },
   { name: "Resources", href: "/resources", bengali: "রিসোর্স" },
   { name: "About", href: "/about", bengali: "পরিচিতি" },
