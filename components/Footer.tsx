@@ -29,10 +29,17 @@ export default function Footer() {
     { label: t("Contact", "যোগাযোগ"), href: "/contact" },
   ];
 
+  const legal = [
+    { label: t("Terms of Service", "সেবার শর্তাবলী"), href: "/legal/terms" },
+    { label: t("Privacy Policy", "গোপনীয়তা নীতি"), href: "/legal/privacy" },
+    { label: t("Refund Policy", "ফেরত নীতি"), href: "/legal/refund" },
+    { label: t("Digital Product License", "ডিজিটাল পণ্য লাইসেন্স"), href: "/legal/license" },
+  ];
+
   return (
     <footer className="bg-gray-950 border-t border-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
 
           {/* Brand column */}
           <div className="lg:col-span-2">
@@ -140,6 +147,25 @@ export default function Footer() {
               </a>
             </div>
           </div>
+
+          {/* Legal */}
+          <div>
+            <h3 className={`text-sm font-semibold text-gray-200 mb-4 ${isBengali ? "font-bengali" : ""}`}>
+              {t("Legal", "আইনি")}
+            </h3>
+            <ul className="space-y-2.5">
+              {legal.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className={`text-sm text-gray-400 hover:text-blue-400 transition-colors ${isBengali ? "font-bengali" : ""}`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Bottom bar */}
@@ -150,12 +176,23 @@ export default function Footer() {
               `© ${new Date().getFullYear()} হিজিবিজি। সর্বস্বত্ব সংরক্ষিত।`
             )}
           </p>
-          <p className={`text-xs text-gray-600 ${isBengali ? "font-bengali" : ""}`}>
-            {t(
-              "Certificates issued by HijiBusy are certificates of course completion.",
-              "হিজিবিজি কর্তৃক ইস্যু করা সার্টিফিকেট কোর্স সম্পন্নের সনদ।"
-            )}
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/legal/terms" className="text-xs text-gray-600 hover:text-gray-400 transition-colors">
+              {t("Terms", "শর্তাবলী")}
+            </Link>
+            <Link href="/legal/privacy" className="text-xs text-gray-600 hover:text-gray-400 transition-colors">
+              {t("Privacy", "গোপনীয়তা")}
+            </Link>
+            <Link href="/legal/refund" className="text-xs text-gray-600 hover:text-gray-400 transition-colors">
+              {t("Refunds", "ফেরত")}
+            </Link>
+            <p className={`text-xs text-gray-600 ${isBengali ? "font-bengali" : ""}`}>
+              {t(
+                "Certificates issued by HijiBusy are certificates of course completion.",
+                "হিজিবিজি কর্তৃক ইস্যু করা সার্টিফিকেট কোর্স সম্পন্নের সনদ।"
+              )}
+            </p>
+          </div>
         </div>
       </div>
     </footer>
