@@ -1,10 +1,11 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { automationProducts, siteConfig } from "@/data/siteData";
 import { useLanguage } from "@/context/LanguageContext";
 import {
-  Workflow, Bot, Package, Download, MessageSquare, Shield, FileText, Zap,
+  Workflow, Bot, Package, Download, MessageSquare, Shield, FileText, Zap, ArrowRight,
 } from "lucide-react";
 
 const categories = [
@@ -60,17 +61,57 @@ export default function AutomationClient() {
 
       {/* Products */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-8">
+        {/* Featured product — Starter Kit */}
+        <div className="mb-10">
+          <h2 className={`text-xl font-bold text-white mb-5 ${bn}`}>
+            {t("Featured Product", "বৈশিষ্ট্যযুক্ত পণ্য")}
+          </h2>
+          <div className="bg-gradient-to-b from-orange-950/30 to-gray-900 border border-orange-500/25 rounded-2xl p-7">
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+              <span className={`text-xs font-medium text-orange-400 bg-orange-500/10 px-2.5 py-1 rounded-full border border-orange-500/20 ${bn}`}>
+                {t("n8n Workflow Pack", "n8n ওয়ার্কফ্লো প্যাক")}
+              </span>
+              <span className={`text-xs px-2.5 py-1 rounded-full font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20 ${bn}`}>
+                {t("In Development — Join Waitlist", "তৈরি হচ্ছে — ওয়েটলিস্টে যোগ দিন")}
+              </span>
+            </div>
+            <h3 className={`text-xl font-bold text-white mb-3 ${bn}`}>
+              {t("HijiBusy AI Automation Starter Kit", "হিজিবিজি AI অটোমেশন স্টার্টার কিট")}
+            </h3>
+            <p className={`text-gray-400 leading-relaxed mb-5 max-w-2xl ${bn}`}>
+              {t(
+                "A practical collection of tested n8n automation workflows — AI email triage, research automation and document extraction. Independently installable with full documentation.",
+                "পরীক্ষিত n8n অটোমেশন ওয়ার্কফ্লোর একটি ব্যবহারিক সংগ্রহ — AI ইমেইল ট্রিয়াজ, রিসার্চ অটোমেশন এবং ডকুমেন্ট এক্সট্রাকশন। সম্পূর্ণ ডকুমেন্টেশন সহ স্বাধীনভাবে ইনস্টলযোগ্য।"
+              )}
+            </p>
+            <div className="flex flex-wrap gap-2 mb-6">
+              {["n8n", "OpenAI", "Gmail / IMAP", "Webhook"].map((tech) => (
+                <span key={tech} className="text-xs text-gray-400 bg-gray-800 px-2.5 py-1 rounded-lg border border-gray-700">
+                  {tech}
+                </span>
+              ))}
+            </div>
+            <Link
+              href="/automation/starter-kit"
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-semibold text-sm transition-all ${bn}`}
+            >
+              <span>{t("View product & join waitlist", "পণ্য দেখুন ও ওয়েটলিস্টে যোগ দিন")}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between mb-6">
           <h2 className={`text-xl font-bold text-white ${bn}`}>
-            {t("Available Products", "উপলব্ধ পণ্যসমূহ")}
+            {t("More Products", "আরও পণ্য")}
           </h2>
           <span className={`text-sm text-amber-400 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/20 ${bn}`}>
-            {t("All products launching soon", "সব পণ্য শীঘ্রই চালু হচ্ছে")}
+            {t("Coming soon", "শীঘ্রই আসছে")}
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {automationProducts.map((prod) => (
+          {automationProducts.slice(1).map((prod) => (
             <div
               key={prod.id}
               className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden card-hover"
@@ -81,7 +122,7 @@ export default function AutomationClient() {
                     {t(prod.category, prod.bengaliCategory)}
                   </span>
                   <span className="text-xs text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
-                    {t("Preview", "প্রিভিউ")}
+                    {t("Planned", "পরিকল্পিত")}
                   </span>
                 </div>
 
