@@ -37,7 +37,7 @@ export default function PrivacyClient() {
           <section>
             <h2 className="text-lg font-bold text-white mb-3">1. Overview</h2>
             <p>
-              HijiBusy ("<strong>we</strong>", "<strong>our</strong>") is committed to protecting the privacy of our visitors and customers.
+              <strong>HijiBusy Biz & Tech Center</strong> ("<strong>HijiBusy</strong>", "<strong>we</strong>", "<strong>our</strong>") is committed to protecting the privacy of our visitors and customers.
               This Privacy Policy explains what personal data we collect, how we use it, and your rights regarding it.
             </p>
             <p>
@@ -70,13 +70,42 @@ export default function PrivacyClient() {
               [Founder note: Specify which analytics tool is in use (e.g. Cloudflare Web Analytics, Plausible, Google Analytics). Each has different data-collection implications.]
             </p>
 
-            <h3 className="text-base font-semibold text-gray-200 mt-5 mb-2">2.3 Cookies and similar technologies</h3>
+            <h3 className="text-base font-semibold text-gray-200 mt-5 mb-2">2.3 Cloudflare services</h3>
             <p>
-              We use cookies and similar technologies for session management, security and analytics.
-              We do not use third-party advertising cookies.
+              This website is served through <strong>Cloudflare</strong>, which acts as our CDN, DDoS protection, TLS termination and security provider.
+              As infrastructure, Cloudflare processes every visitor's IP address and HTTP request headers to route traffic, block threats, and enforce security policies.
+              This processing occurs regardless of any analytics product and is inherent to Cloudflare's role as our hosting and delivery infrastructure.
+            </p>
+            <p className="mt-2">
+              <strong>Cloudflare Web Analytics</strong> may also be active via Cloudflare Pages' automatic integration.
+              Per{" "}<a href="https://developers.cloudflare.com/web-analytics/about/" className="text-blue-400 hover:text-blue-300" target="_blank" rel="noopener noreferrer">Cloudflare's documentation</a>,
+              {" "}Web Analytics collects page load timing metrics using the browser's Performance API. It does not set cookies, does not collect personal data, and does not track individual visitors across websites.
+              Data is collected via a JavaScript beacon that sends timing metrics to Cloudflare.
+            </p>
+            <p className="mt-2">
+              Cloudflare's infrastructure analytics (zone analytics, security logs) also process request-level data including IP addresses, user agents, request paths and response codes.
+              This data is held by Cloudflare and is not attributed to individual identified users by us.
+            </p>
+            <p className="mt-2">
+              Cloudflare is a US-based company. Data processed by Cloudflare as infrastructure is subject to{" "}
+              <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" className="text-blue-400 hover:text-blue-300" target="_blank" rel="noopener noreferrer">Cloudflare's Data Processing Addendum</a>,
+              {" "}which includes Standard Contractual Clauses for EU/UK transfers.
             </p>
             <p className="text-xs text-gray-500 mt-2 italic">
-              [Founder note: If a cookie consent banner is added, update this section accordingly.]
+              [Founder note: Confirm whether Cloudflare Web Analytics beacon is explicitly enabled in Cloudflare Pages dashboard, or if it is auto-injected. This affects whether a separate disclosure or consent prompt is required under GDPR.]
+            </p>
+
+            <h3 className="text-base font-semibold text-gray-200 mt-5 mb-2">2.4 Cookies and similar technologies</h3>
+            <p>
+              We do not set first-party cookies for analytics or advertising purposes.
+              Cloudflare may set security-related cookies (e.g. <code className="text-xs bg-gray-800 px-1 py-0.5 rounded">__cf_bm</code> for bot management) as part of its infrastructure services.
+              These are set by Cloudflare, not by HijiBusy, and are used for security purposes only.
+            </p>
+            <p className="mt-2">
+              Cloudflare Web Analytics does not use cookies to identify or track visitors.
+            </p>
+            <p className="text-xs text-gray-500 mt-2 italic">
+              [Founder note: If a user account system or payment provider is added, review whether new cookies are introduced and update this section.]
             </p>
           </section>
 
@@ -118,17 +147,35 @@ export default function PrivacyClient() {
             <h2 className="text-lg font-bold text-white mb-3">5. Data sharing</h2>
             <p>We may share your data with:</p>
             <ul className="list-disc list-inside space-y-1 text-gray-400 mt-2">
-              <li><strong className="text-gray-300">Payment processors</strong> — to complete transactions (they process payment data under their own privacy policies)</li>
-              <li><strong className="text-gray-300">Email service providers</strong> — to send transactional and notification emails</li>
-              <li><strong className="text-gray-300">Cloud infrastructure providers</strong> — to host the website and store data securely</li>
-              <li><strong className="text-gray-300">Analytics providers</strong> — aggregated, anonymised usage data only</li>
+              <li><strong className="text-gray-300">Cloudflare (infrastructure)</strong> — CDN, DDoS protection, TLS, security, bot management and Cloudflare Pages hosting. Cloudflare processes visitor request data as our infrastructure provider. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" className="text-blue-400 hover:text-blue-300" target="_blank" rel="noopener noreferrer">DPA available</a>.</li>
+              <li><strong className="text-gray-300">Payment processors</strong> — to complete transactions under their own privacy policies (provider TBC)</li>
+              <li><strong className="text-gray-300">Email service providers</strong> — to send transactional and notification emails (provider TBC)</li>
+              <li><strong className="text-gray-300">Authentication / database infrastructure</strong> — to store account data securely (provider TBC)</li>
             </ul>
             <p className="mt-3">
-              We require all third-party processors to maintain appropriate security standards and to process data only as instructed.
+              We do not sell your personal data. We do not use data for targeted advertising.
             </p>
             <p className="text-xs text-gray-500 mt-2 italic">
-              [Founder note: List specific third-party vendors (e.g. Cloudflare, Resend/Postmark, Supabase) once they are confirmed.]
+              [Founder note: List confirmed vendors (payment processor, email provider, database host) once selected.]
             </p>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-bold text-white mb-3">5a. GDPR and UK GDPR — compliance status</h2>
+            <div className="bg-red-950/20 border border-red-500/20 rounded-xl p-5 text-sm text-gray-300 space-y-3">
+              <p className="font-semibold text-red-300">Gap analysis — items required before EU/UK launch</p>
+              <ul className="list-disc list-inside space-y-2 text-gray-400">
+                <li>Appoint a data protection contact or Data Protection Officer if required (Article 37 — assess whether DPO is mandatory based on processing scale)</li>
+                <li>Complete a Record of Processing Activities (Article 30) listing all data flows, purposes, legal bases and retention periods</li>
+                <li>Confirm lawful basis for each processing activity and document it (Article 6)</li>
+                <li>Establish and document Standard Contractual Clauses or other GDPR-compliant transfer mechanisms for each third-party processor outside the UK/EU (Cloudflare has SCCs; confirm all others)</li>
+                <li>Implement a compliant cookie notice if any non-essential cookies are set (Cloudflare <code className="text-xs bg-gray-800 px-1 py-0.5 rounded">__cf_bm</code> may require disclosure; Cloudflare Web Analytics itself does not use cookies)</li>
+                <li>Establish a data subject rights procedure (access, erasure, portability — response within 30 days per Article 12)</li>
+                <li>Establish a personal data breach notification procedure (72-hour reporting to supervisory authority per Article 33)</li>
+                <li>Register with the UK ICO if personal data of UK residents is processed systematically (required for most commercial organisations)</li>
+                <li>Cloudflare Web Analytics alone does not make the website GDPR-compliant — compliance depends on the full processing picture including account data, payment data and email</li>
+              </ul>
+            </div>
           </section>
 
           <section>
