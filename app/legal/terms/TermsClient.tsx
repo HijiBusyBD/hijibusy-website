@@ -40,14 +40,15 @@ export default function TermsClient() {
           <section>
             <h2 className="text-lg font-bold text-white mb-3">1. Who we are</h2>
             <p>
-              HijiBusy ("<strong>Company</strong>", "<strong>we</strong>", "<strong>our</strong>") operates the website at{" "}
+              <strong>HijiBusy Biz & Tech Center</strong> ("<strong>HijiBusy</strong>", "<strong>Company</strong>", "<strong>we</strong>", "<strong>our</strong>") operates the website at{" "}
               <a href="https://hijibusy.com.bd" className="text-blue-400 hover:text-blue-300">hijibusy.com.bd</a> and
               provides digital products, educational content and related services.
             </p>
-            {/* LEGAL NOTE: Register the precise legal entity name and country before publication.
-                Bangladesh company registration details should appear here. */}
+            <p className="mt-2 text-gray-400">
+              HijiBusy Biz & Tech Center is a business registered in Bangladesh.
+            </p>
             <p className="text-xs text-gray-500 mt-2 italic">
-              [Founder note: Insert registered business name and registration number before publication.]
+              [Founder note: Insert the applicable legal form (e.g. sole proprietorship / partnership / limited company) and the registration or trade licence number once confirmed with the relevant Bangladesh authority (RJSC for companies, local City Corporation / municipality for trade licences). Do not publish until this is verified.]
             </p>
           </section>
 
