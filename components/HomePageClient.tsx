@@ -12,7 +12,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import {
   Sparkles, Workflow, Bot, Database, Server, Shield, Eye, Code2,
   ArrowRight, ChevronRight, Layers, Rocket, Zap, Globe,
-  BookOpen, MessageSquare, Clock, FileText, Rss,
+  BookOpen, MessageSquare, Clock, FileText, Rss, Cpu,
 } from "lucide-react";
 
 const whyIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -149,12 +149,12 @@ export default function HomePageClient() {
           </h2>
           <p className={`text-gray-400 max-w-xl mx-auto ${bn}`}>
             {t(
-              "Four divisions, one mission: make advanced AI engineering accessible and practical.",
-              "চারটি বিভাগ, একটি লক্ষ্য: উন্নত AI ইঞ্জিনিয়ারিং সহজলভ্য ও ব্যবহারিক করা।"
+              "Five divisions, one mission: make advanced AI engineering accessible and practical.",
+              "পাঁচটি বিভাগ, একটি লক্ষ্য: উন্নত AI ইঞ্জিনিয়ারিং সহজলভ্য ও ব্যবহারিক করা।"
             )}
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
           {[
             {
               icon: Workflow, color: "text-orange-400", bg: "border-orange-500/20 hover:border-orange-500/40",
@@ -179,6 +179,12 @@ export default function HomePageClient() {
               href: "/resources",
               title: t("Knowledge Hub", "নলেজ হাব"),
               desc: t("Technical articles, tutorials, and free resources for AI engineers.", "AI ইঞ্জিনিয়ারদের জন্য টেকনিক্যাল নিবন্ধ, টিউটোরিয়াল এবং বিনামূল্যে রিসোর্স।"),
+            },
+            {
+              icon: Cpu, color: "text-purple-400", bg: "border-purple-500/20 hover:border-purple-500/40",
+              href: "/software",
+              title: t("Software", "সফটওয়্যার"),
+              desc: t("AI-native micro-SaaS tools — demand-validated before we build.", "AI-নেটিভ মাইক্রো-SaaS টুলস — তৈরির আগে চাহিদা যাচাইকৃত।"),
             },
           ].map((div) => (
             <Link
