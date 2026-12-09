@@ -29,6 +29,7 @@ export const navigationLinks = [
   { name: "Automation Lab", href: "/automation", bengali: "অটোমেশন ল্যাব" },
   { name: "Academy", href: "/academy", bengali: "একাডেমি" },
   { name: "Digital Products", href: "/digital-products", bengali: "ডিজিটাল পণ্য" },
+  { name: "Software", href: "/software", bengali: "সফটওয়্যার" },
   { name: "Resources", href: "/resources", bengali: "রিসোর্স" },
   { name: "About", href: "/about", bengali: "পরিচিতি" },
 ];

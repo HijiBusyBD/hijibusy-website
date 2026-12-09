@@ -14,6 +14,7 @@ export default function Footer() {
     { label: t("Academy", "একাডেমি"), href: "/academy" },
     { label: t("Automation Lab", "অটোমেশন ল্যাব"), href: "/automation" },
     { label: t("Digital Products", "ডিজিটাল পণ্য"), href: "/digital-products" },
+    { label: t("Software", "সফটওয়্যার"), href: "/software" },
     { label: t("Resources", "রিসোর্স"), href: "/resources" },
   ];
 
