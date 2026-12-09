@@ -77,28 +77,13 @@ NEXT_PUBLIC_PADDLE_PRICE_ID=       # from Paddle dashboard > Catalog > Prices
 
 ### 2. Server-side webhook handler
 
-**Path:** `app/api/webhooks/paddle/route.ts`
+**Path:** `docs/paddle-worker/src/index.ts` (Cloudflare Worker — separate from the Next.js site)
 
-```ts
-// POST /api/webhooks/paddle
-// Receives Paddle webhook events
-// MUST verify signature before processing
-//
-// Required server env vars:
-// PADDLE_WEBHOOK_SECRET=    # from Paddle dashboard > Notifications > Webhook
-// PADDLE_API_KEY=           # from Paddle dashboard > Developer Tools > Authentication (server-side key)
-//
-// Paddle webhook signature verification:
-// https://developer.paddle.com/webhooks/signature-verification
-//
-// Key logic:
-// 1. Read raw request body (not parsed JSON — needed for signature verification)
-// 2. Verify HMAC-SHA256 signature using PADDLE_WEBHOOK_SECRET
-// 3. Parse event type and data
-// 4. For transaction.completed: create order, generate download URL, send email
-// 5. Return 200 immediately — Paddle will retry on non-200
-// 6. Use idempotency check on transaction.id to prevent duplicate delivery
-```
+**Critical constraint:** The HijiBusy website uses `output: "export"` in `next.config.js`, which produces a static site with no Node.js server. Next.js Route Handlers (`app/api/*/route.ts`) are **not supported** in static export — adding one causes the build to fail. The webhook handler therefore runs as a **standalone Cloudflare Worker** at `api.hijibusy.com.bd`, not inside the main website repo.
+
+The Worker handles:
+- `POST /webhooks/paddle` — signature verification, idempotency check, order creation, download link generation, delivery email
+- `GET /download/:token` — secure file delivery from Cloudflare R2
 
 ### 3. Download link generation
 
