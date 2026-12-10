@@ -1,0 +1,32 @@
+name = "hijibusy-commerce-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Route — served from api.hijibusy.com.bd
+# Requires a DNS CNAME: api.hijibusy.com.bd → <worker>.workers.dev
+# Set in Cloudflare dashboard > Workers & Pages > Custom Domains
+# Uncomment and fill in after account is verified:
+# routes = [
+#   { pattern = "api.hijibusy.com.bd/*", zone_name = "hijibusy.com.bd" }
+# ]
+
+# D1 database — order records
+# Create with: wrangler d1 create hijibusy-orders
+# Then paste the returned database_id below:
+[[d1_databases]]
+binding = "DB"
+database_name = "hijibusy-orders"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# R2 bucket — product files
+# Create with: wrangler r2 bucket create hijibusy-products
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "hijibusy-products"
+
+# Secrets — set via CLI, never in this file:
+#   wrangler secret put PADDLE_WEBHOOK_SECRET
+#   wrangler secret put PADDLE_API_KEY
+#   wrangler secret put RESEND_API_KEY
+#   wrangler secret put EMAIL_FROM
