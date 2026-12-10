@@ -1,0 +1,175 @@
+{
+  "name": "HijiBusy Starter Kit - Document Extraction & Summarisation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "doc-extraction",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "c3d2e000-0000-4000-8000-000000000001",
+      "name": "Receive Document (Webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "doc-extraction-webhook"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "data",
+        "options": {}
+      },
+      "id": "c3d2e000-0000-4000-8000-000000000002",
+      "name": "Extract PDF Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.OPENAI_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"temperature\": 0,\n  \"response_format\": { \"type\": \"json_object\" },\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Extract structured data from the document text. Respond ONLY with a JSON object matching this schema: { \\\"documentType\\\": string, \\\"title\\\": string, \\\"date\\\": string (ISO if present, else empty), \\\"parties\\\": array of strings, \\\"amounts\\\": array of { \\\"value\\\": number, \\\"currency\\\": string }, \\\"keyTerms\\\": array of strings, \\\"summary\\\": string (max 40 words), \\\"missingFields\\\": array of strings (schema fields not found in the document) }. Use empty strings or empty arrays for anything not present. Do not guess values that are not in the text.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $json.text }}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "c3d2e000-0000-4000-8000-000000000003",
+      "name": "Extract Structured Data (OpenAI)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const required = ['documentType', 'title', 'date', 'parties', 'amounts', 'keyTerms', 'summary', 'missingFields'];\nconst raw = $input.first().json;\nlet extracted;\ntry {\n  extracted = JSON.parse(raw.choices[0].message.content);\n} catch (err) {\n  throw new Error('LLM did not return valid JSON: ' + err.message);\n}\nconst problems = required.filter((k) => !(k in extracted));\nif (problems.length > 0) {\n  throw new Error('Schema validation failed, missing keys: ' + problems.join(', '));\n}\nif (!Array.isArray(extracted.parties) || !Array.isArray(extracted.amounts) || !Array.isArray(extracted.keyTerms) || !Array.isArray(extracted.missingFields)) {\n  throw new Error('Schema validation failed: parties, amounts, keyTerms, missingFields must be arrays');\n}\nreturn [{ json: { schemaValid: true, data: extracted, validatedAt: new Date().toISOString() } }];"
+      },
+      "id": "c3d2e000-0000-4000-8000-000000000004",
+      "name": "Validate Schema",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.OPENAI_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"temperature\": 0.3,\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Write a plain-language summary of the following extracted document data for a non-technical reader. 4-6 sentences, no jargon, and clearly flag anything listed in missingFields as not found in the document.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ JSON.stringify($json.data) }}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "c3d2e000-0000-4000-8000-000000000005",
+      "name": "Plain Language Summary (OpenAI)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ schemaValid: $('Validate Schema').item.json.schemaValid, extracted: $('Validate Schema').item.json.data, plainLanguageSummary: $json.choices[0].message.content, receivedAt: $('Validate Schema').item.json.validatedAt }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "c3d2e000-0000-4000-8000-000000000006",
+      "name": "Respond With Results",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1100, 0]
+    }
+  ],
+  "connections": {
+    "Receive Document (Webhook)": {
+      "main": [
+        [
+          {
+            "node": "Extract PDF Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract PDF Text": {
+      "main": [
+        [
+          {
+            "node": "Extract Structured Data (OpenAI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Structured Data (OpenAI)": {
+      "main": [
+        [
+          {
+            "node": "Validate Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Schema": {
+      "main": [
+        [
+          {
+            "node": "Plain Language Summary (OpenAI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plain Language Summary (OpenAI)": {
+      "main": [
+        [
+          {
+            "node": "Respond With Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "starter-kit"
+  },
+  "tags": [
+    {
+      "name": "hijibusy-starter-kit"
+    },
+    {
+      "name": "document-extraction"
+    }
+  ]
+}

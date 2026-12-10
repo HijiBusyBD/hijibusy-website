@@ -1,0 +1,256 @@
+{
+  "name": "HijiBusy Starter Kit - AI Research Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "b2e1d000-0000-4000-8000-000000000001",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "topic",
+              "name": "topic",
+              "value": "REPLACE_WITH_YOUR_RESEARCH_TOPIC",
+              "type": "string"
+            },
+            {
+              "id": "resultCount",
+              "name": "resultCount",
+              "value": 5,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b2e1d000-0000-4000-8000-000000000002",
+      "name": "Set Research Topic",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "url": "https://api.tavily.com/search",
+        "method": "POST",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"api_key\": \"{{$env.TAVILY_API_KEY}}\",\n  \"query\": \"{{ $json.topic }}\",\n  \"max_results\": {{ $json.resultCount }},\n  \"include_raw_content\": false\n}",
+        "options": {}
+      },
+      "id": "b2e1d000-0000-4000-8000-000000000003",
+      "name": "Search Web (Tavily)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "operation": "itemLists",
+        "fieldToSplitOut": "results",
+        "options": {}
+      },
+      "id": "b2e1d000-0000-4000-8000-000000000004",
+      "name": "Split Results",
+      "type": "n8n-nodes-base.itemLists",
+      "typeVersion": 3,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.OPENAI_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"temperature\": 0.2,\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Summarise the following search result for a research report. Respond with 2-4 sentences: what the source says, how reliable it appears, and one key takeaway. Cite the source URL inside the summary as (source: URL). Do not fabricate facts.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Title: {{ $json.title }}\nURL: {{ $json.url }}\nContent: {{ $json.content }}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "b2e1d000-0000-4000-8000-000000000005",
+      "name": "Summarise Source (OpenAI)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 0]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "id": "b2e1d000-0000-4000-8000-000000000006",
+      "name": "Aggregate Summaries",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [1100, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.OPENAI_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"temperature\": 0.3,\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a research assistant. Combine the per-source summaries below into ONE structured markdown report with these sections: ## Key Findings (3-6 bullets), ## Source Notes (one line per source with its URL), ## Open Questions (2-3). Base every statement only on the supplied summaries and keep each source URL visible as a citation. Do not invent citations.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Topic: {{ $('Set Research Topic').item.json.topic }}\n\nSummaries:\n{{ $items('Summarise Source (OpenAI)').map(s => s.json.choices[0].message.content).join('\n\n---\n\n') }}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "b2e1d000-0000-4000-8000-000000000007",
+      "name": "Synthesise Report (OpenAI)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1320, 0]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $env.REPORT_RECIPIENT_EMAIL }}",
+        "subject": "=Research report: {{ $('Set Research Topic').item.json.topic }}",
+        "message": "={{ $json.choices[0].message.content }}",
+        "options": {}
+      },
+      "id": "b2e1d000-0000-4000-8000-000000000008",
+      "name": "Email Report",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1540, 0],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Set Research Topic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Research Topic": {
+      "main": [
+        [
+          {
+            "node": "Search Web (Tavily)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Web (Tavily)": {
+      "main": [
+        [
+          {
+            "node": "Split Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Results": {
+      "main": [
+        [
+          {
+            "node": "Summarise Source (OpenAI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarise Source (OpenAI)": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Summaries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Summaries": {
+      "main": [
+        [
+          {
+            "node": "Synthesise Report (OpenAI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthesise Report (OpenAI)": {
+      "main": [
+        [
+          {
+            "node": "Email Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "starter-kit"
+  },
+  "tags": [
+    {
+      "name": "hijibusy-starter-kit"
+    },
+    {
+      "name": "research-automation"
+    }
+  ]
+}
