@@ -1,0 +1,10 @@
+{
+  "name": "hijibusy-commerce-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HijiBusy commerce Cloudflare Worker (Paddle webhook + secure downloads)",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  }
+}

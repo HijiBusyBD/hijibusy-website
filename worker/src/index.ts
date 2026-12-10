@@ -9,6 +9,9 @@
  * Database:   Cloudflare D1 (SQLite at the edge) — zero additional cost on free tier
  * Storage:    Cloudflare R2 for product files — zero egress fees
  *
+ * Product catalogue lives in the D1 `products` table (product_id → r2_key),
+ * so downloads resolve without a redeploy. See schema.sql.
+ *
  * Required Worker secrets (set via wrangler secret put <NAME>):
  *   PADDLE_WEBHOOK_SECRET   — from Paddle dashboard > Notifications > Webhook endpoint
  *   PADDLE_API_KEY          — from Paddle dashboard > Developer Tools > Authentication
@@ -28,6 +31,9 @@ export interface Env {
   RESEND_API_KEY: string;
   EMAIL_FROM: string;
 }
+
+/** Reject webhooks whose signature timestamp is older than this (replay window). */
+const WEBHOOK_MAX_AGE_MS = 5 * 60 * 1000;
 
 // ─── Router ──────────────────────────────────────────────────────────────────
 
@@ -53,7 +59,7 @@ export default {
 async function handlePaddleWebhook(request: Request, env: Env): Promise<Response> {
   const rawBody = await request.text();
 
-  // 1. Verify Paddle webhook signature BEFORE processing anything
+  // 1. Verify Paddle webhook signature (HMAC + 5-minute replay window) BEFORE anything else
   const signatureHeader = request.headers.get("paddle-signature");
   if (!signatureHeader) {
     return new Response("Missing signature", { status: 401 });
@@ -81,21 +87,42 @@ async function handlePaddleWebhook(request: Request, env: Env): Promise<Response
 
   const txn = event.data;
 
-  // 4. Idempotency check — prevent double-processing on Paddle retries
+  // 4. Idempotency check — Paddle retries the same event on any non-200.
+  //    If the order exists but the delivery email was never sent, resend it here
+  //    (Paddle's retry is the recovery path for a failed Resend call).
   const existing = await env.DB.prepare(
-    "SELECT id FROM orders WHERE transaction_id = ?"
-  ).bind(txn.id).first();
+    "SELECT * FROM orders WHERE transaction_id = ?"
+  ).bind(txn.id).first<Order>();
 
   if (existing) {
-    // Already processed — return 200 so Paddle stops retrying
-    console.log(`Duplicate webhook for transaction ${txn.id} — skipping`);
+    if (existing.email_sent === 0) {
+      try {
+        await sendDeliveryEmail({
+          to: existing.customer_email,
+          productName: existing.product_name,
+          downloadToken: existing.download_token,
+          downloadExpiry: existing.download_expiry,
+          env,
+        });
+        await env.DB.prepare(
+          "UPDATE orders SET email_sent = 1, updated_at = datetime('now') WHERE id = ?"
+        ).bind(existing.id).run();
+        console.log(`Email resent on retry for transaction ${txn.id}`);
+      } catch (err) {
+        console.error(`Email resend failed again for transaction ${txn.id}:`, err);
+      }
+    } else {
+      console.log(`Duplicate webhook for transaction ${txn.id} — skipping`);
+    }
+    // Return 200 either way so Paddle stops retrying; a later retry can still
+    // pick up the email if it keeps failing.
     return new Response("OK", { status: 200 });
   }
 
-  // 5. Extract customer details
-  const customerEmail = txn.customer?.email ?? txn.billing_details?.email;
+  // 5. Extract customer details (payload, else Paddle API)
+  const customerEmail = await resolveCustomerEmail(txn, env);
   if (!customerEmail) {
-    console.error("No customer email in transaction", txn.id);
+    console.error(`No customer email for transaction ${txn.id} in payload or Paddle API`);
     return new Response("No customer email", { status: 400 });
   }
 
@@ -103,19 +130,32 @@ async function handlePaddleWebhook(request: Request, env: Env): Promise<Response
   const productId = txn.items?.[0]?.price?.product_id ?? "";
   const amountUsd = Number(txn.details?.totals?.subtotal ?? 0) / 100; // Paddle amounts are in cents
 
-  // 6. Generate secure download token
+  // 6. Look up the product so we fail early and clearly on an unmapped product
+  const product = await env.DB.prepare(
+    "SELECT name, r2_key FROM products WHERE product_id = ? AND active = 1"
+  ).bind(productId).first<Product>();
+
+  if (!product) {
+    // Log with the id so the operator can add the product row / fix the Paddle product.
+    console.error(`Unknown or inactive product_id "${productId}" for transaction ${txn.id} — not in D1 products table`);
+    return new Response("Unknown product", { status: 404 });
+  }
+
+  // 7. Generate secure download token
   const tokenBytes = new Uint8Array(32);
   crypto.getRandomValues(tokenBytes);
   const downloadToken = Array.from(tokenBytes).map(b => b.toString(16).padStart(2, "0")).join("");
 
   const downloadExpiry = new Date(Date.now() + 72 * 60 * 60 * 1000).toISOString(); // 72h
 
-  // 7. Create order record in D1
+  // 8. Create order record in D1 (BEFORE the email, so a Resend failure
+  //    never loses the order; email_sent stays 0 until the email succeeds)
   await env.DB.prepare(`
     INSERT INTO orders
       (transaction_id, customer_email, product_id, product_name, amount_usd,
-       currency, paddle_status, download_token, download_count, download_limit, download_expiry)
-    VALUES (?, ?, ?, ?, ?, ?, 'completed', ?, 0, 3, ?)
+       currency, paddle_status, download_token, download_count, download_limit,
+       download_expiry, email_sent)
+    VALUES (?, ?, ?, ?, ?, ?, 'completed', ?, 0, 3, ?, 0)
   `).bind(
     txn.id,
     customerEmail,
@@ -127,16 +167,25 @@ async function handlePaddleWebhook(request: Request, env: Env): Promise<Response
     downloadExpiry
   ).run();
 
-  // 8. Send delivery email
-  await sendDeliveryEmail({
-    to: customerEmail,
-    productName,
-    downloadToken,
-    downloadExpiry,
-    env,
-  });
+  // 9. Send delivery email — failure is logged, never fatal.
+  try {
+    await sendDeliveryEmail({
+      to: customerEmail,
+      productName: product.name || productName,
+      downloadToken,
+      downloadExpiry,
+      env,
+    });
+    await env.DB.prepare(
+      "UPDATE orders SET email_sent = 1, updated_at = datetime('now') WHERE transaction_id = ?"
+    ).bind(txn.id).run();
+  } catch (err) {
+    // Order is saved with email_sent = 0. Paddle will retry the webhook and
+    // the idempotency branch above resends the email.
+    console.error(`Delivery email failed for transaction ${txn.id} — will retry on next webhook:`, err);
+  }
 
-  console.log(`Order created for transaction ${txn.id}, email sent to ${customerEmail}`);
+  console.log(`Order created for transaction ${txn.id}, email to ${customerEmail}`);
   return new Response("OK", { status: 200 });
 }
 
@@ -166,16 +215,21 @@ async function handleDownload(token: string, env: Env): Promise<Response> {
     return new Response("Download limit reached. Contact support@hijibusy.com.bd if you need assistance.", { status: 403 });
   }
 
-  // Map product_id to R2 file key
-  const fileKey = getFileKey(order.product_id);
-  if (!fileKey) {
-    return new Response("Product file not found", { status: 404 });
+  // Resolve the R2 file key from the D1 products table
+  const product = await env.DB.prepare(
+    "SELECT r2_key FROM products WHERE product_id = ? AND active = 1"
+  ).bind(order.product_id).first<Product>();
+
+  if (!product?.r2_key) {
+    console.error(`Download requested for order of product_id "${order.product_id}" but no active row exists in the products table (transaction ${order.transaction_id})`);
+    return new Response("Product file not found — this purchase has no file mapping. Contact support@hijibusy.com.bd.", { status: 404 });
   }
 
   // Fetch file from R2
-  const object = await env.ASSETS.get(fileKey);
+  const object = await env.ASSETS.get(product.r2_key);
   if (!object) {
-    return new Response("File not found in storage", { status: 404 });
+    console.error(`R2 object "${product.r2_key}" for product_id "${order.product_id}" missing`);
+    return new Response("File not found in storage — contact support@hijibusy.com.bd.", { status: 404 });
   }
 
   // Increment download count
@@ -184,7 +238,7 @@ async function handleDownload(token: string, env: Env): Promise<Response> {
   ).bind(token).run();
 
   // Stream file to customer
-  const filename = fileKey.split("/").pop() ?? "hijibusy-product.zip";
+  const filename = product.r2_key.split("/").pop() ?? "hijibusy-product.zip";
   return new Response(object.body, {
     headers: {
       "Content-Type": object.httpMetadata?.contentType ?? "application/zip",
@@ -198,6 +252,8 @@ async function handleDownload(token: string, env: Env): Promise<Response> {
 
 /**
  * Verify Paddle webhook HMAC-SHA256 signature.
+ * - Rejects signatures older than WEBHOOK_MAX_AGE_MS (replay protection).
+ * - Compares digests in constant time (XOR accumulate, no early exit).
  * https://developer.paddle.com/webhooks/signature-verification
  */
 async function verifyPaddleSignature(
@@ -213,6 +269,14 @@ async function verifyPaddleSignature(
     const { ts, h1 } = parts;
     if (!ts || !h1) return false;
 
+    // Replay window: a captured webhook cannot be replayed after 5 minutes.
+    const tsMs = Number(ts);
+    if (!Number.isFinite(tsMs)) return false;
+    if (Date.now() - tsMs > WEBHOOK_MAX_AGE_MS) {
+      console.error("Paddle webhook rejected: signature timestamp older than 5 minutes");
+      return false;
+    }
+
     const payload = `${ts}:${rawBody}`;
     const key = await crypto.subtle.importKey(
       "raw",
@@ -222,30 +286,72 @@ async function verifyPaddleSignature(
       ["sign"]
     );
     const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
-    const computed = Array.from(new Uint8Array(signature))
-      .map(b => b.toString(16).padStart(2, "0"))
-      .join("");
+    const computed = new Uint8Array(signature);
 
-    return computed === h1;
+    const expected = new Uint8Array(h1.length / 2);
+    for (let i = 0; i < expected.length; i++) {
+      expected[i] = parseInt(h1.substring(i * 2, i * 2 + 2), 16);
+    }
+
+    // Constant-time compare: XOR every byte into a diff accumulator.
+    if (computed.length !== expected.length) return false;
+    let diff = 0;
+    for (let i = 0; i < computed.length; i++) {
+      diff |= computed[i] ^ expected[i];
+    }
+    return diff === 0;
   } catch {
     return false;
   }
 }
 
 /**
- * Map Paddle product_id to R2 file key.
- * Update this map when products are created in Paddle dashboard.
+ * Resolve the customer email: webhook payload first, then the Paddle API
+ * (the default transaction.completed webhook does not always expand customer).
+ * Returns null when neither source has an email.
  */
-function getFileKey(productId: string): string | null {
-  const map: Record<string, string> = {
-    // "pro_<paddle_product_id>": "products/hijibusy-ai-automation-starter-kit-v1.0.zip",
-    // Add entries here when Paddle products are created
-  };
-  return map[productId] ?? null;
+async function resolveCustomerEmail(txn: PaddleEvent["data"], env: Env): Promise<string | null> {
+  const payloadEmail = txn.customer?.email ?? txn.billing_details?.email;
+  if (payloadEmail) return payloadEmail;
+
+  try {
+    const res = await fetch(`https://api.paddle.com/transactions/${txn.id}`, {
+      headers: { Authorization: `Bearer ${env.PADDLE_API_KEY}` },
+    });
+    if (!res.ok) {
+      console.error(`Paddle API transaction fetch failed (${res.status}) for ${txn.id}`);
+      return null;
+    }
+    const body = await res.json() as {
+      data?: {
+        customer?: { email?: string };
+        customer_id?: string;
+      };
+    };
+    const apiEmail = body.data?.customer?.email;
+    if (apiEmail) return apiEmail;
+
+    // Not expanded: resolve via the customer endpoint.
+    const customerId = body.data?.customer_id;
+    if (!customerId) return null;
+    const custRes = await fetch(`https://api.paddle.com/customers/${customerId}`, {
+      headers: { Authorization: `Bearer ${env.PADDLE_API_KEY}` },
+    });
+    if (!custRes.ok) {
+      console.error(`Paddle API customer fetch failed (${custRes.status}) for ${customerId}`);
+      return null;
+    }
+    const cust = await custRes.json() as { data?: { email?: string } };
+    return cust.data?.email ?? null;
+  } catch (err) {
+    console.error(`Paddle API email lookup errored for ${txn.id}:`, err);
+    return null;
+  }
 }
 
 /**
- * Send delivery email via Resend.
+ * Send delivery email via Resend. Throws on transport/HTTP error so the
+ * caller can log and leave email_sent = 0 for the retry path.
  */
 async function sendDeliveryEmail({
   to, productName, downloadToken, downloadExpiry, env,
@@ -279,7 +385,7 @@ async function sendDeliveryEmail({
     </div>
   `;
 
-  await fetch("https://api.resend.com/emails", {
+  const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${env.RESEND_API_KEY}`,
@@ -292,6 +398,9 @@ async function sendDeliveryEmail({
       html,
     }),
   });
+  if (!res.ok) {
+    throw new Error(`Resend API returned ${res.status}`);
+  }
 }
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -310,6 +419,11 @@ interface PaddleEvent {
   };
 }
 
+interface Product {
+  name: string;
+  r2_key: string;
+}
+
 interface Order {
   id: string;
   transaction_id: string;
@@ -320,4 +434,5 @@ interface Order {
   download_count: number;
   download_limit: number;
   download_expiry: string;
+  email_sent: number;
 }

@@ -11,7 +11,7 @@ compatibility_flags = ["nodejs_compat"]
 #   { pattern = "api.hijibusy.com.bd/*", zone_name = "hijibusy.com.bd" }
 # ]
 
-# D1 database — order records
+# D1 database — order records AND the product catalogue (products table)
 # Create with: wrangler d1 create hijibusy-orders
 # Then paste the returned database_id below:
 [[d1_databases]]
